@@ -122,7 +122,7 @@ NetworkConfigurator.setReconfigurePin(DISABLE_PIN); // disable the procedure
 Two ways to clear saved credentials without setting new ones:
 
 - **Reconfiguration procedure**: follow [Resetting the Board Configuration](#resetting-the-board-configuration).
-- **`DeleteConfiguration` sketch**: in Arduino IDE, install the [`Arduino_NetworkConfigurator`](https://github.com/arduino-libraries/Arduino_NetworkConfigurator) library from the Library Manager, open **File > Examples > Arduino_NetworkConfigurator > Utility > DeleteConfiguration**, select your board and port, and upload it. Progress is shown in the Serial Monitor.
+- **`DeleteConfiguration` sketch**: in Arduino IDE, install the [`Arduino_NetworkConfigurator`](https://github.com/arduino-libraries/Arduino_NetworkConfigurator) library from the Library Manager, open **File > Examples > Arduino_NetworkConfigurator > utility > DeleteConfiguration**, select your board and port, and upload it. Progress is shown in the Serial Monitor.
 
 ## Related Articles
 
