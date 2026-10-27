@@ -261,7 +261,7 @@ Below is a summary of the most important technical specifications of the Arduino
 > [!NOTE]
 > **Note:** For detailed information about the Arduino Modulino® Light module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino® Light Official Documentation](https://docs.arduino.cc/hardware/modulino-light/) **[6]**
 
-#### Arduino USB-C® Cable (24-pin) (SKU: TPX00243)
+#### Arduino USB-C® Cable (24-Pin) (SKU: TPX00243)
 
 The Arduino USB-C® Cable (24-pin) is a 1 m braided USB-C® to USB-C® cable, used in this kit to connect the Arduino UNO Q to a host computer or to a power source.
 
