@@ -1,0 +1,16 @@
+software:
+  - app-lab
+  - arduino-ide
+hardware:
+  boards:
+    - uno-q
+  carriers: ~
+  shields: ~
+  accessories:
+    - usb-c-cable-24-pin
+    - usb-c-hub-8-in-1
+    - modulino-buttons
+    - modulino-buzzer
+    - modulino-light
+    - modulino-movement
+    - modulino-thermo
