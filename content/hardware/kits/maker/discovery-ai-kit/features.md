@@ -49,7 +49,7 @@ Applications are built in Arduino App Lab by stacking together ready-to-use Ardu
   </Feature>
 
   <Feature title="Arduino App Lab" image="display">
-    A unified, low-friction environment for building applications by stacking together ready-to-use Arduino Bricks or writing raw Python and C++ code, combining Arduino sketches, Linux applications and AI models in one workflow.
+    A unified, low-friction environment for building applications by stacking together ready-to-use Arduino Bricks or writing raw Python and C++ code, combining Arduino sketches, Linux applications, and AI models in one workflow.
   </Feature>
 
   <Feature title="Standards-Aligned Curriculum" image="world-map">
