@@ -296,7 +296,7 @@ Below is a summary of the most important technical specifications of the Arduino
 
 ### AI Curriculum
 
-The Arduino UNO Q Discovery Kit +AI includes access to a structured AI curriculum hosted on the Arduino courses platform **[13]**, designed to help you master edge AI. The curriculum is organized as a core track covering AI fundamentals, followed by vertical tracks that apply those fundamentals to specific domains. The core track targets a minimum of 30 hours of lessons, with practical lab hours counted separately to support integration across different markets.
+The Arduino UNO Q Discovery Kit +AI includes access to a structured AI curriculum hosted on the Arduino courses platform **[13]**, designed to help you master edge AI. The curriculum is organized as a core track covering AI fundamentals, followed by vertical tracks that apply those fundamentals to specific domains. The core track requires at least 30 hours of lessons, with practical lab hours counted separately to support integration across different markets.
 
 The core track covers digital citizenship and the relationship between humans and AI, sensing and data collection, data representation, block programming, Linux fundamentals, MicroPython programming, library abstraction using Modulino nodes, and the ethical impacts of AI systems.
 
