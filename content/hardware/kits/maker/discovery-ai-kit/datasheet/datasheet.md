@@ -21,7 +21,7 @@ Edge AI education, STEM and STEAM curriculum delivery, vocational and technical 
 
 ## Application Examples
 
-The Arduino UNO Q Discovery Kit +AI is designed to teach and apply edge AI in classrooms, vocational training and professional upskilling. With Linux and real-time control on a single board and a curriculum aligned with international standards, this kit enables educators to guide learners from basic digital literacy through to deployed AI applications on the same hardware.
+The Arduino UNO Q Discovery Kit +AI is designed to teach and apply edge AI in classrooms, vocational training, and professional upskilling. With Linux and real-time control on a single board, plus a curriculum aligned with international standards, this kit lets educators guide learners from basic digital literacy to deployed AI applications on the same hardware.
 
 Discover how the Arduino UNO Q Discovery Kit +AI can support your teaching and development work through the following application examples:
 
