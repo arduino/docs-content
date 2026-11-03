@@ -485,7 +485,7 @@ When the Arduino UNO Q operates as a USB host or OTG host, it sources 5 V on `VB
 
 ### Getting Started - Arduino App Lab
 
-Arduino App Lab **[10]** is the primary environment for the kit. It provides a unified workspace where applications are assembled from ready-to-use Arduino Bricks or written directly in Python and C++, combining Arduino sketches, Linux applications and AI models in one project. App Lab runs directly on the UNO Q or from a connected computer.
+Arduino App Lab **[10]** is the kit's primary environment. It provides a unified workspace where you assemble applications from ready-to-use Arduino Bricks or write them directly in Python and C++, combining Arduino sketches, Linux applications, and AI models in one project. App Lab runs directly on the UNO Q or from a connected computer.
 
 The supported host operating systems are the following:
 
