@@ -461,7 +461,7 @@ Through USB Power Delivery negotiation, the board requests a 5 V at 3 A contract
 The USB-C® VBUS input and the 5 V output of the 7 to 24 V buck converter are diode-OR'd into the system 5 V bus, `5V_SYS`. The VIN path feeds a step-down converter to 5 V whose output reaches the same `5V_SYS` node through a Schottky rectifier. Diode-OR'ing connects multiple power sources through diodes, selecting the higher-voltage source while preventing reverse current flow.
 
 > [!WARNING]
-> **Important Note:** Use a stable 5 V at 3 A source. If the supply current-limits during activity peaks, such as wireless bursts or display bring-up, the resulting voltage hang may cause resets. Use a cable rated for the same current so connector droop does not occur.
+> **Important Note:** Use a stable 5 V at 3 A source. If the supply current exceeds the limits during activity peaks, such as wireless bursts or display bring-up, the resulting voltage sag may cause resets. Use a cable rated for the same current to prevent connector droop.
 
 A power supply is not included in the kit.
 
