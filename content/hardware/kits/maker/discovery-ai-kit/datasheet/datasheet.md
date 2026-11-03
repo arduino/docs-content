@@ -469,7 +469,7 @@ A power supply is not included in the kit.
 
 The Arduino Modulino® nodes are powered from the UNO Q through the Qwiic chain, so no separate supply is required for them. Data and power travel through the same daisy-chain connection regardless of whether a node is a sensor or an actuator.
 
-The Arduino USB Camera is powered entirely through its USB connection at +5 VDC.
+The Arduino USB Camera draws all power through its USB connection at +5 VDC.
 
 The Arduino USB-C® Hub (8 in 1) requires external power delivery through its own USB-C® PD port, supplying at least 5 V at 3 A. A 65 W Power Delivery charger is recommended when a display, keyboard, mouse and the camera are connected at the same time.
 
