@@ -509,7 +509,7 @@ Applications for the Arduino UNO Q Discovery Kit +AI are built in Arduino App La
 
 ### Online Resources
 
-Explore the endless possibilities of the Arduino UNO Q Discovery Kit +AI by checking projects on Arduino Project Hub **[15]**, the Arduino Library Reference **[16]** and the courses platform **[13]**.
+Explore the endless possibilities of the Arduino UNO Q Discovery Kit +AI by checking projects on Arduino Project Hub **[15]**, the Arduino Library Reference **[16]**, and the courses platform **[13]**.
 
 ## Mechanical Information
 
