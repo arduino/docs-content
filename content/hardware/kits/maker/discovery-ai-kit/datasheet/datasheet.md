@@ -31,7 +31,7 @@ Discover how the Arduino UNO Q Discovery Kit +AI can support your teaching and d
 
 - **Secondary School and University**: Move learners from browsing the web to building it, integrating Arduino sensors into small web dashboards, training compact machine learning models directly on the device, deploying object detection or sensor-fusion AI, and building embedded systems with real-time constraints.
 
-- **Professional Upskilling and Tech Academies**: Support adult learners, career switchers and self-taught makers through tiered learning paths that progress from computer literacy and block programming into Arduino projects, Linux exploration, Python, JavaScript, IoT and embedded systems.
+- **Professional Upskilling and Tech Academies**: Support adult learners, career switchers, and self-taught makers through tiered learning paths that progress from computer literacy and block programming to Arduino projects, Linux exploration, Python, JavaScript, IoT, and embedded systems.
 
 - **Research and Prototyping**: Allow engineering and R&D teams to build and test proof-of-concept solutions involving AI, computer vision or advanced control systems.
 
