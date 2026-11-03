@@ -11,7 +11,7 @@ author: Taddy Ho Chung
 
 # Description
 
-Master edge AI hands-on with the Arduino® UNO Q Discovery Kit +AI, an all-in-one STEAM-aligned learning solution written and tested specifically for educators. At the core of this kit is the Arduino UNO Q (4 GB), which pairs a Qualcomm® Dragonwing™ QRB2210 microprocessor running Debian Linux with an STMicroelectronics STM32U585 microcontroller for real-time control. Combined with the Arduino USB Camera with built-in microphone, the Arduino USB-C® Hub (8 in 1), five Arduino® Modulino™ nodes and a standards-aligned AI curriculum, this kit simplifies setup and enables educators to deploy real-world AI applications directly in the classroom.
+Master edge AI hands-on with the Arduino® UNO Q Discovery Kit +AI, an all-in-one STEAM-aligned learning solution written and tested specifically for educators. At the core of this kit is the Arduino UNO Q (4 GB), which pairs a Qualcomm® Dragonwing™ QRB2210 microprocessor running Debian Linux with an STMicroelectronics STM32U585 microcontroller for real-time control. Combined with the Arduino USB Camera with built-in microphone, the Arduino USB-C® Hub (8-in-1), five Arduino® Modulino™ nodes, and a standards-aligned AI curriculum, this kit simplifies setup and enables educators to deploy real-world AI applications directly in the classroom.
 
 # Target Areas
 
