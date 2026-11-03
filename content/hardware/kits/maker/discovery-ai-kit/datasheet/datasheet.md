@@ -27,7 +27,7 @@ Discover how the Arduino UNO Q Discovery Kit +AI can support your teaching and d
 
 - **Edge AI Applications**: Deploy face detection, person classification, sound recognition, anomaly detection, image classification, and keyword spotting, all running on the device in a school environment.
 
-- **Primary Education and Digital Literacy**: Teach basic computer operations, guided block-based programming, netiquette alongside hands-on computing tasks, simple Arduino input and output activities with LEDs, buttons and sensors, and the creation of simple web pages and JavaScript applications.
+- **Primary Education and Digital Literacy**: Teach basic computer operations, guided block-based programming, netiquette, hands-on computing tasks, simple Arduino input and output activities with LEDs, buttons, and sensors, and the creation of simple web pages and JavaScript applications.
 
 - **Secondary School and University**: Move learners from browsing the web to building it, integrating Arduino sensors into small web dashboards, training compact machine learning models directly on the device, deploying object detection or sensor-fusion AI, and building embedded systems with real-time constraints.
 
