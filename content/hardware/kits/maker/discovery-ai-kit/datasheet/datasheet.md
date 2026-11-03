@@ -476,7 +476,7 @@ The Arduino USB-C® Hub (8-in-1) requires external power delivery through its ow
 When the Arduino UNO Q operates as a USB host or OTG host, it sources 5 V on `VBUS` to power the connected peripheral. This back-drive path is gated so that `VBUS` is not driven unless the board's rails are valid.
 
 > [!CAUTION]
-> **Safety Note:** The Arduino USB Camera is powered exclusively through its USB connection. Do not attempt to supply external power to the camera. When connecting the camera through the hub, make sure the hub can supply enough current for the camera and for any other connected peripheral.
+> **Safety Note:** The Arduino USB Camera is powered exclusively through its USB connection. Do not attempt to supply external power to the camera. When connecting the camera through the hub, make sure the hub can supply enough current for the camera and any other connected peripherals.
 
 > [!CAUTION]
 > **Safety Note:** Always disconnect power before making hardware changes to the kit.
