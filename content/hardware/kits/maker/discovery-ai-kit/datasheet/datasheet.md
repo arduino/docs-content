@@ -471,7 +471,7 @@ The Arduino Modulino® nodes are powered from the UNO Q through the Qwiic chain,
 
 The Arduino USB Camera draws all power through its USB connection at +5 VDC.
 
-The Arduino USB-C® Hub (8 in 1) requires external power delivery through its own USB-C® PD port, supplying at least 5 V at 3 A. A 65 W Power Delivery charger is recommended when a display, keyboard, mouse and the camera are connected at the same time.
+The Arduino USB-C® Hub (8-in-1) requires external power delivery through its own USB-C® PD port, supplying at least 5 V at 3 A. We recommend a 65 W Power Delivery charger when you connect a display, keyboard, mouse, and camera at the same time.
 
 When the Arduino UNO Q operates as a USB host or OTG host, it sources 5 V on `VBUS` to power the connected peripheral. This back-drive path is gated so that `VBUS` is not driven unless the board's rails are valid.
 
