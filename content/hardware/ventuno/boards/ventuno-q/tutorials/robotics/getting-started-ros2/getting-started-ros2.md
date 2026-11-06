@@ -115,7 +115,53 @@ Before installing ROS 2, it is good practice to make sure the system package lis
 sudo apt update && sudo apt upgrade
 ```
 
-The `apt update` command refreshes the list of available packages from the configured repositories, and `apt upgrade` installs any pending updates for packages already on the system. Once this completes, you are ready to proceed with the ROS 2 installation.
+The `apt update` command refreshes the list of available packages from the configured repositories, and `apt upgrade` installs any pending updates for packages already on the system.
+
+If the upgrade ends with an error that mentions `qcom-adreno-common1`, complete it as described in the [Troubleshooting](#troubleshooting) section before continuing.
+
+### Aligning the ALSA Packages
+
+The VENTUNO Q receives system updates from the Arduino package repository, which can include newer versions of the ALSA audio libraries than the ones in Ubuntu 24.04.
+
+The ROS 2 Jazzy desktop packages depend on `libasound2-dev`, which is only available in the Ubuntu 24.04 version and must match the installed ALSA library exactly.
+
+Before installing ROS 2, set the ALSA library, its data package, and the development package to the Ubuntu 24.04 version:
+
+```bash
+sudo apt install libasound2t64=1.2.11-1ubuntu0.3 libasound2-data=1.2.11-1ubuntu0.3 libasound2-dev=1.2.11-1ubuntu0.3
+```
+
+If the board has the newer ALSA packages, apt lists them as packages to be downgraded and asks for confirmation. Type `Y` to continue.
+
+<Alert type="info">
+
+If apt reports that version `1.2.11-1ubuntu0.3` was not found, Ubuntu has published a newer update for these packages.
+
+Run `apt-cache policy libasound2t64` and use the version listed for `ports.ubuntu.com` under `noble-updates` in the command above.
+
+</Alert>
+
+Then hold the three packages so later system updates keep them at this version:
+
+```bash
+sudo apt-mark hold libasound2t64 libasound2-data libasound2-dev
+```
+
+You can check the hold with the following command:
+
+```bash
+apt-mark showhold
+```
+
+The output lists the three ALSA packages along with any packages already held by the system image.
+
+Without the hold, a later full system upgrade (`sudo apt full-upgrade`) replaces the ALSA packages with the newer versions. It removes `ros-jazzy-desktop` and the packages that depend on it.
+
+<Alert type="info">
+
+To release the hold later, run `sudo apt-mark unhold libasound2t64 libasound2-data libasound2-dev`.
+
+</Alert>
 
 ### Installing ROS 2 Jazzy
 
@@ -693,6 +739,37 @@ ros2 topic info /vntq_topic
 ![Creating First ROS 2 Project (8)](assets/21q_ros2_project_base_8.png)
 
 ## Troubleshooting
+
+If `sudo apt upgrade` ends with an error that mentions `qcom-adreno-common1`, similar to the following:
+
+```bash
+dpkg: error processing archive .../qcom-adreno-common1_1.855.3+rev3+repack1-0ubuntu1_arm64.deb (--unpack):
+trying to overwrite '/usr/lib/aarch64-linux-gnu/libadreno_utils.so.1.0.0', which is also in package qcom-adreno-cl1 1.855.3+rev2+repack1
+```
+
+The upgrade leaves the remaining packages unconfigured. Complete it with the following command:
+
+```bash
+sudo apt --fix-broken install
+```
+
+Then check that no package problems remain:
+
+```bash
+sudo apt-get check
+```
+
+The command returns without errors when the system is consistent.
+
+If `sudo apt install ros-jazzy-desktop` stops with the following error, the ALSA packages on the board are newer than the version ROS 2 Jazzy expects:
+
+```bash
+The following packages have unmet dependencies:
+libasound2-dev : Depends: libasound2t64 (= 1.2.11-1ubuntu0.3) but 1.2.16.1-1~bpo13+1 is to be installed
+E: Unable to correct problems, you have held broken packages.
+```
+
+Follow the steps in [Aligning the ALSA Packages](#aligning-the-alsa-packages), then run the ROS 2 install command again.
 
 If the `ros2` command is not found, make sure you have sourced the ROS 2 setup file with `source /opt/ros/jazzy/setup.bash`, or that this line is present in your `.bashrc`. Refer to the [Making the Environment Persistent](#making-the-environment-persistent) section if you have not done this yet.
 
