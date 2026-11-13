@@ -32,7 +32,7 @@ The goals of this tutorial are the following:
 ## Hardware Requirements
 
 - [UNO Q (SKU: ABX00162 or ABX00173)](https://store.arduino.cc/pages/uno-q) (x1)
-- UNO Q Enclosure (SKU: TPX00247) (x1) <!-- TODO(store: add final Store URL once published) -->
+- UNO Q Enclosure (SKU: TPX00247) (x1)
 
 ## Enclosure Overview
 
@@ -77,8 +77,6 @@ Disconnect all cables, shields, and carriers from the UNO Q before installing it
 2. Align the UNO Q over the bottom acrylic base so that the `JMEDIA` and `JMISC` connectors on the underside match the two bottom rectangular cutouts, then seat the board flat onto the internal standoffs.
 3. Align the top acrylic cover over the board—matching the top-left button actuator with the onboard push button and the header slots with `JANALOG`, `JDIGITAL`, `JCTL`, and `JSPI`—and press down evenly until the side clips snap into place.
 4. Stretch the silicone bumper around the perimeter of the acrylic shell, aligning the larger side opening with the USB-C port on the left and the smaller side opening with the Qwiic connector on the right.
-
-<!-- TODO(verify snap-clip release method on production sample). -->
 
 **Note:** Make sure the silicone bumper sits flush around the edges of the acrylic shell so that USB-C and Qwiic plugs can be inserted fully without obstruction.
 
