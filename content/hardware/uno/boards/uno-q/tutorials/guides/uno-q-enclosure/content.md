@@ -63,6 +63,12 @@ With the silicone bumper installed, the assembled enclosure measures **75.00 × 
 
 For detailed multi-view measurements and part materials, download the [UNO Q Enclosure Mechanical Drawing (PDF)](/resources/datasheets/TPX00247-mechanical-drawing.pdf).
 
+### Package Contents
+
+The UNO Q Enclosure ships pre-assembled in the box with the top cover, bottom base, and silicone bumper fitted together. The UNO Q board is sold separately.
+
+![UNO Q Enclosure retail package with the pre-assembled enclosure](assets/uno-q-enclosure-unboxing.jpg)
+
 ## Assembling the Enclosure
 
 Disconnect all cables, shields, and carriers from the UNO Q before installing it in the enclosure, then follow these steps:
