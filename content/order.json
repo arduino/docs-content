@@ -55,7 +55,9 @@
         "guides": [
           "single-board-computer",
           "arduino-cloud",
-          "host-mode"
+          "host-mode",
+          "llama-cpp",
+          "uno-q-enclosure"
         ],
         "linux": [
           "ssh",
