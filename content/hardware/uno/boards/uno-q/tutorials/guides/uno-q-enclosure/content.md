@@ -19,8 +19,6 @@ The **Arduino® UNO™ Q Enclosure** is a protective three-piece case designed s
 
 ![Top view of the UNO Q installed inside the UNO Q Enclosure](assets/uno-q-enclosure-top-view.jpg)
 
-<!-- TODO(assets: replace uno-q-enclosure-top-view.jpg and uno-q-enclosure-components.jpg with final retouched exports). -->
-
 The transparent shell keeps the onboard status LEDs and the 8 × 13 LED matrix visible while leaving every expansion interface accessible, including the top headers, bottom high-speed carrier connectors, USB-C® port, and Qwiic connector.
 
 ## Goals
