@@ -1,6 +1,6 @@
 <FeatureDescription>
 
-The **Arduino® UNO Q Discovery Kit +AI** is an all-in-one platform for teaching and learning edge AI. At its core is the Arduino UNO Q, which pairs the Qualcomm® Dragonwing™ QRB2210 Microprocessor (MPU) running Debian Linux with the STMicroelectronics® STM32U585 Microcontroller (MCU) built on Arm® Cortex®-M33 architecture. The kit adds an Arduino USB Camera with a built-in microphone, an Arduino USB-C® Hub (8-in-1), and a set of Modulino® nodes, so you can add vision, audio, and physical sensing without wiring.
+The **Arduino® UNO Q Discovery Kit +AI** is an all-in-one platform for teaching and learning edge AI. At its core is the Arduino UNO Q, which pairs the Qualcomm® Dragonwing™ QRB2210 Microprocessor (MPU) running Debian Linux with the STMicroelectronics® STM32U585 Microcontroller (MCU) built on Arm® Cortex®-M33 architecture. The kit adds an Arduino USB Camera with a built-in microphone, an Arduino USB-C® Hub (8-in-1), and a set of Modulino® nodes so that you can add vision, audio, and physical sensing without wiring.
 
 Applications are built in Arduino App Lab by stacking together ready-to-use Arduino Bricks or by writing Python and C++ directly. The kit includes a structured AI curriculum aligned with international standards and simplifies setup, so educators can deploy real-world AI applications in the classroom.
 
@@ -53,7 +53,7 @@ Applications are built in Arduino App Lab by stacking together ready-to-use Ardu
   </Feature>
 
   <Feature title="Standards-Aligned Curriculum" image="world-map">
-    An AI curriculum with a broader core plus vertical application tracks, mapped to international curriculum frameworks:
+    An AI core curriculum mapped to international curriculum frameworks:
     <ul>
       <li>CSTA / AI4K12</li>
       <li>NGSS</li>
@@ -63,7 +63,6 @@ Applications are built in Arduino App Lab by stacking together ready-to-use Ardu
       <li>LOMLOE Spain</li>
       <li>CBSE India - AI Curriculum</li>
     </ul>
-    Learners can earn a certification through an online multiple-choice exam, with a downloadable certificate.
   </Feature>
 
 </FeatureList>

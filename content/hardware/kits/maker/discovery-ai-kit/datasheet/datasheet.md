@@ -11,7 +11,7 @@ author: Taddy Ho Chung
 
 # Description
 
-Master edge AI hands-on with the Arduino® UNO Q Discovery Kit +AI, an all-in-one STEAM-aligned learning solution written and tested specifically for educators. At the core of this kit is the Arduino UNO Q (4 GB), which pairs a Qualcomm® Dragonwing™ QRB2210 microprocessor running Debian Linux with an STMicroelectronics STM32U585 microcontroller for real-time control. Combined with the Arduino USB Camera with built-in microphone, the Arduino USB-C® Hub (8-in-1), five Arduino® Modulino™ nodes, and a standards-aligned AI curriculum, this kit simplifies setup and enables educators to deploy real-world AI applications directly in the classroom.
+Master edge AI hands-on with the Arduino® UNO Q Discovery Kit +AI, an all-in-one STEAM-aligned learning solution written and tested specifically for educators. At the core of this kit is the Arduino UNO Q (4 GB), which pairs a Qualcomm® Dragonwing™ QRB2210 microprocessor running Debian Linux with an STMicroelectronics STM32U585 microcontroller for real-time control. Combined with the Arduino USB Camera with built-in microphone, the Arduino USB-C® Hub (8 in 1), five Arduino Modulino® nodes, and a standards-aligned AI curriculum, this kit simplifies setup. It allows educators to deploy real-world AI applications directly in the classroom.
 
 # Target Areas
 
@@ -48,11 +48,11 @@ The Arduino UNO Q Discovery Kit +AI includes all the hardware components you nee
 - Arduino UNO Q, 4 GB RAM and 32 GB eMMC (SKU: ABX00173) (x1)
 - Arduino USB Camera (SKU: TPX00246) (x1)
 - Arduino USB-C® Hub (8 in 1) (SKU: TPX00241) (x1)
-- Arduino® Modulino™ Buttons (SKU: ABX00110) (x1)
-- Arduino® Modulino™ Buzzer (SKU: ABX00108) (x1)
-- Arduino® Modulino™ Thermo (SKU: ABX00103) (x1)
-- Arduino® Modulino™ Movement (SKU: ABX00101) (x1)
-- Arduino® Modulino™ Light (SKU: ABX00111) (x1)
+- Arduino Modulino® Buttons (SKU: ABX00110) (x1)
+- Arduino Modulino® Buzzer (SKU: ABX00108) (x1)
+- Arduino Modulino® Thermo (SKU: ABX00103) (x1)
+- Arduino Modulino® Movement (SKU: ABX00101) (x1)
+- Arduino Modulino® Light (SKU: ABX00111) (x1)
 - Arduino USB-C® Cable (24-pin, 1 m) (SKU: TPX00243) (x1)
 - Qwiic cables (x5), one per Arduino Modulino® node
 
@@ -116,7 +116,7 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Weight**               | 105 g                                                                                 |
 
 > [!NOTE]
-> **Note:** The Arduino USB Camera uses a USB-A connector. The Arduino UNO Q provides a single USB-C® port, so the camera connects to the UNO Q through the included Arduino USB-C® Hub (8-in-1).
+> **Note:** The Arduino USB Camera uses a USB-A connector. The Arduino UNO Q provides a single USB-C® port, so the camera connects to the UNO Q through the included Arduino USB-C® Hub (8 in 1).
 
 > [!NOTE]
 > **Note:** For detailed information about the Arduino USB Camera, including the full list of supported resolutions and frame rates, please refer to its corresponding documentation available on Arduino Docs: [Arduino USB Camera Official Documentation](https://docs.arduino.cc/hardware/usb-camera/) **[7]**
@@ -127,7 +127,7 @@ The Arduino USB-C® Hub (8 in 1) is a compact multiport adapter that expands a s
 
 ![The Arduino USB-C® Hub (8 in 1)](assets/TPX00241.png)
 
-Below is a summary of the most important technical specifications of the Arduino USB-C® Hub (8-in-1):
+Below is a summary of the most important technical specifications of the Arduino USB-C® Hub (8 in 1):
 
 | **Feature**          | **Specification**                                         |
 |----------------------|-----------------------------------------------------------|
@@ -146,7 +146,7 @@ Below is a summary of the most important technical specifications of the Arduino
 > **Important Note:** The hub requires external power delivery through its USB-C® PD port. Use a power supply that provides at least 5 V at 3 A for stable operation of connected peripherals. For use with multiple high-power devices, a 65 W Power Delivery charger is recommended.
 
 > [!NOTE]
-> **Note:** For detailed information about the Arduino USB-C® Hub (8-in-1), please refer to its corresponding documentation available on Arduino Docs: [Arduino USB-C® Hub (8-in-1) Official Documentation](https://docs.arduino.cc/hardware/usb-c-hub/) **[8]**
+> **Note:** For detailed information about the Arduino USB-C® Hub (8 in 1), please refer to its corresponding documentation available on Arduino Docs: [Arduino USB-C® Hub (8 in 1) Official Documentation](https://docs.arduino.cc/hardware/usb-c-hub/) **[8]**
 
 #### Arduino Modulino® Buttons (SKU: ABX00110)
 
@@ -285,6 +285,7 @@ Below is a summary of the most important technical specifications of the Arduino
 
 ### Kit Related Products
 
+- Multi-band Wi-Fi® router
 - Monitor, power supply and other desktop setup equipment
 - Localized keyboard
 - USB peripherals
@@ -296,24 +297,26 @@ Below is a summary of the most important technical specifications of the Arduino
 
 ### AI Curriculum
 
-The Arduino UNO Q Discovery Kit +AI includes access to a structured AI curriculum hosted on the Arduino courses platform **[13]**, designed to help you master edge AI. The curriculum is organized as a core track covering AI fundamentals, followed by vertical tracks that apply those fundamentals to specific domains. The core track requires at least 30 hours of lessons, with practical lab hours counted separately to support integration across different markets.
+The Arduino UNO Q Discovery Kit +AI includes access to a structured AI curriculum hosted on the Arduino courses platform **[13]**, designed to help you master edge AI. The first release delivers the core AI curriculum, designed for secondary school, with vertical tracks that apply its fundamentals to specific domains planned for future releases.
 
-The core track covers digital citizenship and the relationship between humans and AI, sensing and data collection, data representation, block programming, Linux fundamentals, MicroPython programming, library abstraction using Modulino nodes, and the ethical impacts of AI systems.
+The core curriculum targets at least 30 hours of lessons, with practical lab hours counted separately to support integration across different markets.
 
-The vertical tracks are the following:
+The core curriculum starts with getting started with the kit and an introduction to edge AI, then covers machine learning, neural networks, computer vision, audio classification, and generative AI, and closes with a set of hands-on projects.
+
+Future releases will add vertical tracks that apply the core material to specific domains:
 
 - Green technology
 - Industrial automation
-- Media, covering text, voice and sound
+- Media, covering text, voice, and sound
 
-Each vertical track combines theory with projects, allowing learners to apply the core material to a specific AI domain while supporting the verticalization of secondary school and vocational curricula.
+Each vertical track will combine theory with projects, allowing learners to apply the core material to a specific AI domain while supporting the verticalization of secondary school and vocational curricula.
 
 Additional content and vertical tracks can be developed on the same hardware, extending the kit's use to subjects not directly related to AI and to year-over-year teaching curricula.
 
-### Learning Path
- 
-The curriculum is delivered in two tracks. Modules A1 to A4 make up the first track, and modules B1 to B4 make up the second. Each module below lists the curriculum framework codes it maps to.
- 
+### Curriculum Alignment
+
+The following first release modules show how the lessons map to curriculum frameworks:
+
 #### A1: Digital Citizenship and Humans and AI
  
 - **CSTA**: 1A-CS-01, 1A-AP-08, 1A-IC-16, 1A-IC-18
@@ -327,41 +330,6 @@ The curriculum is delivered in two tracks. Modules A1 to A4 make up the first tr
 - **NGSS**: K-PS3-1, K-ESS2-1, K-2-ETS1-2
 - **ISTE**: 4 Innovative Designer, 5 Computational Thinker
 - **UK Key Stage**: KS1 Maths (measurement), KS1 Science (seasonal changes), Computing
-
-#### A3: Creating Representations
- 
-- **CSTA**: 1A-AP-11, 1A-AP-12, 1A-DA-06
-- **NGSS**: K-2-ETS1 (all), K-ESS2-2
-- **ISTE**: 6 Creative Communicator, 4 Innovative Designer
-- **UK Key Stage**: KS1 Computing (data representation), Geography (maps)
-
-#### A4: Scratch Decisions, Introduction to Block Programming
- 
-- **CSTA**: 1A-AP-10, 1A-AP-14, 1A-AP-15, 1A-AP-09
-- **NGSS**: K-2-ETS1-3
-- **ISTE**: 5 Computational Thinker, 4 Innovative Designer
-- **UK Key Stage**: KS1 to KS2 Computing (Programming A/B)
-
-#### B1: Linux Basics and Data Habits
- 
-- **CSTA**: 1B-CS-01, 1B-CS-03, 1B-DA-06, 1B-DA-07, 1B-IC-21
-- **NGSS**: 3-5-ETS1 (design and test), 3-ESS3-1 (risk and impact)
-- **ISTE**: 1 Digital Citizen, 5 Computational Thinker, 7 Global Collaborator
-- **UK Key Stage**: KS2 Computing (Digital Literacy, IT, data), PSHE
-
-#### B2: MicroPython Programming
- 
-- **CSTA**: 1B-AP-09, 1B-AP-10, 1B-AP-11, 1B-AP-15
-- **NGSS**: 3-5-ETS1-1/2/3 (design and test), 4-PS3-4
-- **ISTE**: 5 Computational Thinker, 4 Innovative Designer
-- **UK Key Stage**: KS2 Computing (programming, physical computing)
-
-#### B3: Library Abstraction and Functions (Modulino)
- 
-- **CSTA**: 1B-AP-12, 1B-AP-13, 1B-AP-16, 1B-AP-17
-- **NGSS**: 3-5-ETS1-2/3, 4-PS4-3
-- **ISTE**: 4 Innovative Designer, 5 Computational Thinker
-- **UK Key Stage**: KS2 Computing (use of libraries, modularity)
 
 #### B4: Ethics and AI Impacts
  
@@ -384,7 +352,7 @@ Lessons are mapped to international curriculum frameworks to support adoption in
 
 ### Certification
 
-Learners can earn a certification by passing an online multiple-choice exam and receiving a downloadable certificate.
+A certification path, consisting of an online multiple-choice exam and a downloadable certificate, is planned for a future release.
 
 ### AI Models
 
@@ -407,9 +375,9 @@ The table below provides a comprehensive guideline for the optimal use of the Ar
 
 ² Input voltage via the `VIN` pin on the Arduino UNO Q board, available on the JANALOG and JMEDIA headers.
 
-³ The operating temperature represents the range for the entire kit, not just an individual component. The range is bounded by the Arduino USB-C® Hub (8-in-1), which operates from 0 °C to 50 °C.
+³ The operating temperature represents the range for the entire kit, not just an individual component. The range is bounded by the Arduino USB-C® Hub (8 in 1), which operates from 0 °C to 50 °C.
 
-⁴ The storage temperature is likewise bounded by the Arduino USB-C® Hub (8-in-1).
+⁴ The storage temperature is likewise bounded by the Arduino USB-C® Hub (8 in 1).
 
 The table below summarizes the operating and storage temperature ranges of each component included in the kit:
 
@@ -424,7 +392,7 @@ The table below summarizes the operating and storage temperature ranges of each 
 | Arduino Modulino® Movement  | -40               | 85                | -               | -               | °C       |
 | Arduino Modulino® Light     | -30               | 70                | -               | -               | °C       |
 
-The kit-level temperature range is set by the Arduino USB-C® Hub (8-in-1), which has the narrowest operating and storage ranges among the included components.
+The kit-level temperature range is set by the Arduino USB-C® Hub (8 in 1), which has the narrowest operating and storage ranges among the included components.
 
 The table below summarizes the typical current consumption of the peripherals included in the kit, for reference when sizing the power supply:
 
@@ -461,7 +429,7 @@ Through USB Power Delivery negotiation, the board requests a 5 V at 3 A contract
 The USB-C® VBUS input and the 5 V output of the 7 to 24 V buck converter are diode-OR'd into the system 5 V bus, `5V_SYS`. The VIN path feeds a step-down converter to 5 V whose output reaches the same `5V_SYS` node through a Schottky rectifier. Diode-OR'ing connects multiple power sources through diodes, selecting the higher-voltage source while preventing reverse current flow.
 
 > [!WARNING]
-> **Important Note:** Use a stable 5 V at 3 A source. If the supply current exceeds the limits during activity peaks, such as wireless bursts or display bring-up, the resulting voltage sag may cause resets. Use a cable rated for the same current to prevent connector droop.
+> **Important Note:** Use a stable 5 V at 3 A source. If the supply reaches its current limit during activity peaks, such as wireless bursts or display bring-up, the resulting voltage sag may cause resets. Use a cable rated for the same current to prevent connector droop.
 
 A power supply is not included in the kit.
 
@@ -471,7 +439,7 @@ The Arduino Modulino® nodes draw power from the UNO Q through the Qwiic chain, 
 
 The Arduino USB Camera draws all power through its USB connection at +5 VDC.
 
-The Arduino USB-C® Hub (8-in-1) requires external power delivery through its own USB-C® PD port, supplying at least 5 V at 3 A. We recommend a 65 W Power Delivery charger when you connect a display, keyboard, mouse, and camera at the same time.
+The Arduino USB-C® Hub (8 in 1) requires external power delivery through its own USB-C® PD port, supplying at least 5 V at 3 A. We recommend a 65 W Power Delivery charger when you connect a display, keyboard, mouse, and camera at the same time.
 
 When the Arduino UNO Q operates as a USB host or OTG host, it sources 5 V on `VBUS` to power the connected peripheral. This back-drive path is gated so that `VBUS` is not driven unless the board's rails are valid.
 
