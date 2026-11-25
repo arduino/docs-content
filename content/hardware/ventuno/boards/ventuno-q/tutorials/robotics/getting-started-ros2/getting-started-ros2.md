@@ -48,7 +48,7 @@ You will install ROS 2 Jazzy Jalisco based on the official ROS environment setup
 
 Before you begin, verify that your VENTUNO Q has the latest system image installed. We will also need:
 
-- Terminal access to the VENTUNO Q via ADB, SSH, or SBC mode. If you are not familiar with either method, refer to the [VENTUNO Q User Manual](/tutorials/ventuno-q/user-manual/).
+- Terminal access to the VENTUNO Q via ADB, SSH, or SBC mode. If you are not familiar with these methods, refer to the [VENTUNO Q User Manual](/tutorials/ventuno-q/user-manual/).
 - An active internet connection on the board.
 
 ## What Is ROS 2
@@ -165,7 +165,7 @@ To release the hold later, run `sudo apt-mark unhold libasound2t64 libasound2-da
 
 ### Installing ROS 2 Jazzy
 
-The VENTUNO Q runs Ubuntu 24.04 on its main processor, which is one of the officially supported platforms for ROS 2 Jazzy Jalisco. This means you can follow the standard ROS 2 installation procedure without any board-specific modifications.
+The VENTUNO Q runs Ubuntu 24.04 on its main processor, which is one of the officially supported platforms for ROS 2 Jazzy Jalisco. With the ALSA packages aligned, you can follow the standard ROS 2 installation procedure.
 
 The installation process involves three main steps: making sure the locale is correctly configured, adding the official ROS 2 apt repository to the system, and then installing the packages. Follow the steps below in your terminal.
 
@@ -780,7 +780,7 @@ export ROS_DOMAIN_ID=0
 echo "export ROS_DOMAIN_ID=0" >> ~/.bashrc
 ```
 
-If the `turtlesim` window does not appear, check whether you are connected via SSH without a display attached. The turtlesim window requires a local display to render
+If the `turtlesim` window does not appear, check whether you are connected via SSH without a display attached. The turtlesim window requires a local display to render.
 
 Connecting an HDMI display to the HDMI port and a keyboard and mouse to the USB-A ports or switching to SBC mode will resolve this. The node itself will still run and publish topics over SSH even without a display.
 
