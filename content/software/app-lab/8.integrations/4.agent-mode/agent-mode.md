@@ -31,7 +31,7 @@ Agent Mode supports **Claude Code™** (by Anthropic) and **OpenCode** as a **Pr
      - **Sign in**: Select **Sign in with Anthropic**. Your browser opens the Anthropic sign-in page. When the page shows a sign-in token, copy it, paste it in the **Paste token** field in App Lab, and confirm. If the browser does not open, select **Copy link** and open the link manually.
      - **API Key**: Paste your Anthropic API key and select **Verify**.
    - **OpenCode**: OpenCode connects automatically after installation and can use **OpenCode free models** right away (**No API key needed**). To add models from another provider, select **Add provider** and choose a **Provider** (Google Gemini, OpenCode, Anthropic, OpenAI, OpenRouter, or GitHub Copilot):
-     - For an API key provider: paste your **API key** and select **Verify** (or **Cancel** to go back). App Lab checks the key with the provider before saving it.
+     - For an API key provider: paste your **API key** and select **Verify** (or **Cancel** to go back). App Lab checks the key with the provider before saving it. If App Lab cannot reach the provider right away, it saves the key with a warning and checks it when you send your first message.
      - For **GitHub Copilot**, your browser opens the GitHub device activation page and App Lab shows a **Device code** (**Copy sign-in page** and **Copy device code**). Enter the code on GitHub to authorize OpenCode.
      - Select **Start building** when you are ready. You can add or remove providers at any time under **AI model providers** in **Settings**.
 4. When the card shows **Connected**, the agent is ready.
@@ -83,7 +83,7 @@ To return to the editor, select **Editor mode** in the same place. The agent kee
 
 The agent works through a set of tools that App Lab provides for your board. With these tools, the agent can:
 
-- **Read, edit, rename, and delete App files**: The agent edits a local copy of your App, and App Lab syncs changes to the board at the end of each turn. It can also rename, move, and delete files and folders inside your App. `app.yaml` and `sketch/sketch.yaml` stay managed through the App Lab tools.
+- **Read, edit, rename, and delete App files**: The agent edits a local copy of your App, and App Lab syncs changes to the board at the end of each turn. It can also rename, move, and delete files and folders inside your App. On a rename or move, App Lab reports stale Python imports and file paths so the agent updates them. The `app.yaml` and `sketch/sketch.yaml` files stay managed through the App Lab tools.
 - **Manage Apps**: List, create, duplicate, rename, start, and stop Apps, and read their logs.
 - **Manage Bricks, models, and libraries**: Add, configure, and remove Bricks, install AI models, and add or remove sketch libraries.
 - **Check the board and carriers**: Read the board status, system resources, Wi-Fi status, and carrier configuration (such as camera and display slots on the UNO Media Carrier). To connect to a new Wi-Fi network, the agent opens the App Lab Wi-Fi dialog, and you type the password yourself.

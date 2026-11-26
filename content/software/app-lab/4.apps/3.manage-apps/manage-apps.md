@@ -124,10 +124,10 @@ An App release is a packaged, read-only version of an App, saved as an `.ard` fi
    ![Screenshot of the App menu in Arduino App Lab, highlighting the Create release option.](../../assets/playwright/editor/app-actions-menu-release-hl.png)
 1. The first time, App Lab explains what a release is. Select **Continue**. Check **Don't show it anymore** to skip this step next time.
 1. Fill in the release details:
-   - **Release label** (optional): A label made of numbers or letters that identifies this release, such as `1.0`.
+   - **Release label** (optional): A label of up to 15 letters or numbers (spaces and `._-` are also allowed) that identifies this release, such as `1.0`. Special characters aren't allowed.
    - **Target**: The board the release runs on.
    - **Release note** (optional): A description of the release, shown in **Release info** when the release is installed.
-   - **Include data associated with the App** (optional): Adds the App's `data/` folder to the release. This option is unavailable while the App is running.
+   - **Include data associated with the App** (optional): Enabled by default. Adds the App's `data/` folder to the release. This option is unavailable while the App is running.
    ![Screenshot of the App release dialog in Arduino App Lab.](../../assets/playwright/editor/create-release-dialog.png)
 1. Select **Save and download**, then choose where to save the `.ard` file on your computer.
 
@@ -160,6 +160,8 @@ You can also build and install releases from the board's terminal with the [`app
 1. Drag and drop the `.ard` file into the import area, or select **Import from computer** to browse for the file.
 1. Review the release details. Keep **Install app dependencies** enabled to download the Bricks, containers, and AI models the release needs right away. Installing dependencies requires an internet connection.
 1. Select **Install**. If you install the dependencies, a card in the corner of the screen shows the download progress, and App Lab notifies you when the App is ready.
+
+If a release with the same name is already installed, App Lab shows **Release already exists**. For a corrupted or incomplete archive, App Lab shows **This release is invalid**.
 
 <Alert type="warning">
 

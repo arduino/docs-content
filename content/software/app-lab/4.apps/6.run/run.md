@@ -59,7 +59,7 @@ When an App is running, you can monitor its execution through the **Console** pa
 - **Serial Monitor:** Displays logs from your microcontroller's sketch. Standard `Serial.print()` commands are automatically routed here.
 - **Brick logs:** Each Brick container gets a separate tab, labeled with the Brick ID and the container name, such as `arduino:object_detection [ei-obj-detection-runner]`. A Brick that runs several containers gets one tab for each. Bricks that run inside your Python script, and containers that don't belong to a Brick, log to the **Python** tab instead. Check these tabs to troubleshoot a Brick.
 
-Use the buttons in the console toolbar to turn autoscroll on or off, show or hide timestamps, clear the log, and maximize or minimize the panel.
+Use the console toolbar to toggle autoscroll (**Enable autoscroll** or **Disable autoscroll**), toggle timestamps (**Show timestamp** or **Hide timestamp**), or select **Clear log**. You can also **Maximize**, **Minimize**, or **Close** the panel at any time (even while the App starts or stops) and select **Open console** to reopen it.
 
 ### Send Input to the Sketch
 

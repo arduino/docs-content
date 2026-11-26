@@ -69,6 +69,8 @@ A terminal window will open on the desktop where you can run `arduino-app-cli` a
 | Build a release | `arduino-app-cli app build user:my-app` |
 | Install a release | `arduino-app-cli app install my-app.ard` |
 | List Bricks | `arduino-app-cli brick list` |
+| Search the Bricks index | `arduino-app-cli brick search [keywords...]` |
+| Install a Brick from the index | `arduino-app-cli brick install <id>[@<version>]` |
 | List AI models | `arduino-app-cli model list` |
 | Update the system | `arduino-app-cli system update` |
 | Free disk space | `arduino-app-cli system cleanup` |
@@ -107,7 +109,7 @@ arduino-app-cli app new "test"
 
 This creates an App at `/home/arduino/ArduinoApps/test`, with the `app.yaml` file and the `python` and `sketch` folders. Useful options:
 
-- `--bricks arduino:web_ui`: Add Bricks to the new App.
+- `--bricks arduino:web_ui,arduino:dbstorage_sqlstore`: Add one or more Bricks to the new App (comma-separated or repeated).
 - `--no-sketch`: Create a Python-only App without a sketch.
 - `--from-app examples:inspirational/blink`: Start from a copy of an existing App, example, or release.
 
@@ -253,6 +255,27 @@ arduino-app-cli brick details arduino:<brick>
 The output looks like this:
 
 ![List Bricks](assets/list-bricks.png)
+
+To search and install third-party Bricks from a Bricks index, first set `ARDUINO_APP_CLI__BRICKS_INDEX_URL` to the index URL. Then run the `brick` index commands:
+
+```sh
+export ARDUINO_APP_CLI__BRICKS_INDEX_URL="https://example.com/brick-index.json"
+
+# Download the latest Bricks index
+arduino-app-cli brick update-index
+
+# Search Bricks in the index (or list all without keywords)
+arduino-app-cli brick search camera
+
+# Install the latest compatible version, or a specific version
+arduino-app-cli brick install acme:camera
+arduino-app-cli brick install acme:camera@1.0.0
+
+# Uninstall an installed Brick (all versions, or one version)
+arduino-app-cli brick uninstall acme:camera
+```
+
+`brick list` lists both built-in Bricks and Bricks installed from the index, together with their version.
 
 To set the variables or the AI model of a Brick in an App, use `app brick config`:
 

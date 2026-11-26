@@ -38,7 +38,7 @@ You can add any other files and folders your App needs, such as web assets, imag
 
 1. **Right-click** an empty area in the **Files** section, or a specific folder where you want to add the new file or folder.
 1. Select one of the following:
-   - **Create new file**
+   - **Create file**
    - **Create new folder**
    - **Import file**: Upload files from your computer. Any file type is supported.
    - **Import folder**: Upload a folder from your computer.

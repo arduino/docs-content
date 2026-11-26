@@ -225,7 +225,7 @@ Creates a new Arduino App
 
 **Options:**
 
-* `-b, --bricks`: List of bricks to include in the app
+* `-b, --bricks`: Comma-separated list of bricks to include in the app (can be repeated)
 * `-d, --description`: Description for the app
 * `--from-app`: Create the new app from an existing app, example or App Release (path or ID)
 * `-i, --icon`: Icon for the app
@@ -290,7 +290,11 @@ Manage Arduino Bricks
 **Subcommands:**
 
 * [details](#brick-details)
+* [install](#brick-install)
 * [list](#brick-list)
+* [search](#brick-search)
+* [uninstall](#brick-uninstall)
+* [update-index](#brick-update-index)
 
 ## brick details
 
@@ -299,12 +303,58 @@ Details of a specific brick
 **Usage:**
 `arduino-app-cli brick details <brick_id>`
 
+## brick install
+
+Install bricks from the bricks index. Without a version, the latest one that supports the board is installed.
+Several versions of the same brick can be installed side by side.
+
+**Usage:**
+`arduino-app-cli brick install ID[@VERSION]...`
+
+**Example:**
+```text
+  arduino-app-cli brick install acme:camera
+  arduino-app-cli brick install acme:camera@1.0.0 acme:camera@1.1.0
+```
+
 ## brick list
 
-List all available bricks
+List all available bricks: the built-in ones and those installed from the bricks index.
 
 **Usage:**
 `arduino-app-cli brick list`
+
+## brick search
+
+Search bricks in the bricks index. Without keywords, all the bricks are listed.
+
+**Usage:**
+`arduino-app-cli brick search [keywords...]`
+
+**Example:**
+```text
+  arduino-app-cli brick search camera usb
+```
+
+## brick uninstall
+
+Uninstall bricks installed from the bricks index. Without a version, all the installed versions of the brick are uninstalled.
+
+**Usage:**
+`arduino-app-cli brick uninstall ID[@VERSION]...`
+
+**Example:**
+```text
+  arduino-app-cli brick uninstall acme:camera
+  arduino-app-cli brick uninstall acme:camera@1.0.0 acme:camera@1.1.0
+```
+
+## brick update-index
+
+Download the latest bricks index
+
+**Usage:**
+`arduino-app-cli brick update-index`
 
 ## completion
 
