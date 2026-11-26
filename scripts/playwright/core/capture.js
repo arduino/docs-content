@@ -5,27 +5,296 @@ const CONFIG = {
     baseUrl: 'http://localhost:34115',
     viewport: { width: 1282, height: 720 },
     repoRoot: path.resolve(__dirname, '../../..'),
-    ledgerPath: path.resolve(__dirname, '../capture-ledger.json')
+    ledgerPath: path.resolve(__dirname, '../capture-ledger.json'),
+    // Default DOM values applied during capture so volatile board telemetry, network details,
+    // and console timestamps stay pixel-consistent across runs. Overridable globally via
+    // `_defaults` in capture-ledger.json, per-image via `{ "date": ..., "values": { ... } }`
+    // in capture-ledger.json, or per-call via `options.values`.
+    defaultValues: {
+        disk: '7/13 GB',
+        ram: '0.35/1.70 GB',
+        cpu: '3%',
+        wifiSsid: 'whisper',
+        ipAddress: '10.0.0.248',
+        settingsDiskUsage: 'Used: 7.26 GB of 13.31 GB',
+        consoleTimestamp: '2026-11-05 15:42:27.010',
+        releaseTimestamp: '2026-11-05 16:42'
+    },
+    // Set by runner.js (`--record-values` -> 'defaults', `--record-values=per-image` -> 'per-image').
+    recordValuesMode: null
 };
 
-function recordCaptureDate(fullPath, dateStr) {
-    const ledgerPath = CONFIG.ledgerPath;
-    let ledger = {};
-    if (fs.existsSync(ledgerPath)) {
-        try {
-            ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
-        } catch (e) {
-            ledger = {};
-        }
+function readLedger() {
+    if (!fs.existsSync(CONFIG.ledgerPath)) return {};
+    try {
+        return JSON.parse(fs.readFileSync(CONFIG.ledgerPath, 'utf8'));
+    } catch (e) {
+        return {};
     }
-    const relPath = path.relative(CONFIG.repoRoot, path.resolve(fullPath)).split(path.sep).join('/');
-    const day = dateStr || new Date().toISOString().slice(0, 10);
-    ledger[relPath] = day;
+}
+
+function writeLedger(ledger) {
     const sorted = {};
-    for (const k of Object.keys(ledger).sort()) {
-        sorted[k] = ledger[k];
+    const keys = Object.keys(ledger);
+    for (const k of keys.filter(x => x.startsWith('_')).sort()) sorted[k] = ledger[k];
+    for (const k of keys.filter(x => !x.startsWith('_')).sort()) sorted[k] = ledger[k];
+    fs.writeFileSync(CONFIG.ledgerPath, JSON.stringify(sorted, null, 2) + '\n', 'utf8');
+}
+
+function toRelRepoPath(fullPath) {
+    return path.relative(CONFIG.repoRoot, path.resolve(fullPath)).split(path.sep).join('/');
+}
+
+function resolveCaptureValues(fullPath, callOverrides = {}) {
+    const ledger = readLedger();
+    const relPath = toRelRepoPath(fullPath);
+    const entry = ledger[relPath];
+    const entryValues = entry && typeof entry === 'object' && entry.values ? entry.values : {};
+    return {
+        ...CONFIG.defaultValues,
+        ...(ledger._defaults || {}),
+        ...entryValues,
+        ...callOverrides
+    };
+}
+
+function recordCaptureDate(fullPath, dateStr, recordedValues = null, recordMode = null) {
+    const ledger = readLedger();
+    const relPath = toRelRepoPath(fullPath);
+    const day = dateStr || new Date().toISOString().slice(0, 10);
+    const prev = ledger[relPath];
+    const existingValues = prev && typeof prev === 'object' && prev.values ? prev.values : undefined;
+
+    if (recordMode === 'defaults' && recordedValues && Object.keys(recordedValues).length > 0) {
+        ledger._defaults = {
+            ...CONFIG.defaultValues,
+            ...(ledger._defaults || {}),
+            ...recordedValues
+        };
     }
-    fs.writeFileSync(ledgerPath, JSON.stringify(sorted, null, 2) + '\n', 'utf8');
+
+    if (recordMode === 'per-image' && recordedValues && Object.keys(recordedValues).length > 0) {
+        ledger[relPath] = {
+            date: day,
+            values: { ...(existingValues || {}), ...recordedValues }
+        };
+    } else if (existingValues && Object.keys(existingValues).length > 0) {
+        ledger[relPath] = { date: day, values: existingValues };
+    } else {
+        ledger[relPath] = day;
+    }
+
+    writeLedger(ledger);
+}
+
+async function applyDomNormalization(page, values) {
+    return await page.evaluate((vals) => {
+        const undo = [];
+        const live = {};
+
+        const setText = (node, next) => {
+            if (!node || next === undefined || next === null) return;
+            const prev = node.nodeValue;
+            if (prev !== next) {
+                undo.push({ kind: 'text', node, prev });
+                node.nodeValue = next;
+            }
+        };
+
+        // 1. Footer status bar telemetry (disk, RAM, NPU, CPU) and transient warning state
+        const footerCenter = document.querySelector('div[class*="_footer-section--center"]');
+        if (footerCenter) {
+            const badges = Array.from(footerCenter.querySelectorAll('div[class*="board-hardware"]'));
+            const percentBadges = [];
+            for (const badge of badges) {
+                const warnClasses = Array.from(badge.classList).filter(c => c.includes('warning'));
+                if (warnClasses.length > 0) {
+                    undo.push({ kind: 'classes', el: badge, add: warnClasses });
+                    warnClasses.forEach(c => badge.classList.remove(c));
+                }
+                const titleEl = badge.querySelector('span[class*="board-hardware-title"]');
+                const textNode = titleEl && titleEl.firstChild && titleEl.firstChild.nodeType === Node.TEXT_NODE
+                    ? titleEl.firstChild
+                    : null;
+                if (!textNode) continue;
+                const raw = (textNode.nodeValue || '').trim();
+                if (/^\d+\/\d+\s*GB$/i.test(raw)) {
+                    live.disk = raw;
+                    if (vals.disk) setText(textNode, vals.disk);
+                } else if (/^\d+\.\d+\/\d+\.\d+\s*GB$/i.test(raw)) {
+                    live.ram = raw;
+                    if (vals.ram) setText(textNode, vals.ram);
+                } else if (/^\d+%$/.test(raw)) {
+                    percentBadges.push({ textNode, raw });
+                }
+            }
+            if (percentBadges.length === 1) {
+                live.cpu = percentBadges[0].raw;
+                if (vals.cpu) setText(percentBadges[0].textNode, vals.cpu);
+            } else if (percentBadges.length >= 2) {
+                live.npu = percentBadges[0].raw;
+                live.cpu = percentBadges[percentBadges.length - 1].raw;
+                if (vals.npu) setText(percentBadges[0].textNode, vals.npu);
+                if (vals.cpu) setText(percentBadges[percentBadges.length - 1].textNode, vals.cpu);
+            }
+        }
+
+        // 2. Settings: Disk storage summary and bar fill
+        const storageTitle = document.querySelector('[class*="device-storage-title"]');
+        if (storageTitle) {
+            const raw = (storageTitle.textContent || '').trim();
+            if (raw) {
+                live.settingsDiskUsage = raw;
+                if (vals.settingsDiskUsage && raw !== vals.settingsDiskUsage) {
+                    undo.push({ kind: 'html', el: storageTitle, prev: storageTitle.innerHTML });
+                    storageTitle.textContent = vals.settingsDiskUsage;
+                }
+                if (vals.settingsDiskUsage) {
+                    const m = vals.settingsDiskUsage.match(/([\d.]+)\s*GB\s+of\s+([\d.]+)\s*GB/i);
+                    const barFill = document.querySelector('[class*="device-storage"] [class*="progress-bar"] > div');
+                    if (m && barFill) {
+                        const pct = Math.min(100, Math.max(0, Math.floor((parseFloat(m[1]) / parseFloat(m[2])) * 100)));
+                        const prevWidth = barFill.style.width;
+                        undo.push({ kind: 'styleWidth', el: barFill, prevWidth });
+                        barFill.style.setProperty('width', `${pct}%`, 'important');
+                    }
+                }
+            }
+        }
+
+        // 3. Settings: Wi-Fi SSID and IP address (#network section)
+        const networkSection = document.getElementById('network');
+        if (networkSection) {
+            const ssidContainer = networkSection.querySelector('[class*="selected-network"]');
+            if (ssidContainer) {
+                for (const child of Array.from(ssidContainer.childNodes)) {
+                    if (child.nodeType === Node.TEXT_NODE && (child.nodeValue || '').trim().length > 0) {
+                        live.wifiSsid = child.nodeValue.trim();
+                        if (vals.wifiSsid) setText(child, vals.wifiSsid);
+                        break;
+                    }
+                }
+            }
+            const rows = Array.from(networkSection.querySelectorAll('div[class*="_settings-section-row"]'));
+            for (const row of rows) {
+                const labelEl = row.firstElementChild;
+                const valEl = row.lastElementChild;
+                if (labelEl && valEl && valEl !== labelEl && (labelEl.textContent || '').trim() === 'IP') {
+                    const tn = Array.from(valEl.childNodes).find(
+                        n => n.nodeType === Node.TEXT_NODE && (n.nodeValue || '').trim().length > 0
+                    ) || (valEl.firstElementChild && valEl.firstElementChild.firstChild);
+                    if (tn && tn.nodeType === Node.TEXT_NODE) {
+                        live.ipAddress = (tn.nodeValue || '').trim();
+                        if (vals.ipAddress) setText(tn, vals.ipAddress);
+                    }
+                }
+            }
+        }
+
+        // 4. Console timestamps: CodeMirror 6 reverts direct mutations to .cm-content, so swap in a
+        //    static clone during page.screenshot() and restore the live .cm-editor right after.
+        const tsRegex = /\b\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3}\b/g;
+        const consoleEl = document.getElementById('console');
+        if (consoleEl) {
+            const editors = Array.from(consoleEl.querySelectorAll('.cm-editor'));
+            for (const ed of editors) {
+                if (ed.offsetParent === null) continue;
+                const fullText = ed.textContent || '';
+                const match = fullText.match(tsRegex);
+                if (!match) continue;
+                if (!live.consoleTimestamp) live.consoleTimestamp = match[0];
+                if (!vals.consoleTimestamp) continue;
+
+                const clone = ed.cloneNode(true);
+                clone.setAttribute('data-playwright-cm-clone', 'true');
+                const origScroller = ed.querySelector('.cm-scroller');
+                const cloneScroller = clone.querySelector('.cm-scroller');
+                const walker = document.createTreeWalker(clone, NodeFilter.SHOW_TEXT);
+                let n;
+                while ((n = walker.nextNode())) {
+                    if (n.nodeValue && /\b\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3}\b/.test(n.nodeValue)) {
+                        n.nodeValue = n.nodeValue.replace(
+                            /\b\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3}\b/g,
+                            vals.consoleTimestamp
+                        );
+                    }
+                }
+                const prevDisplay = ed.style.getPropertyValue('display');
+                const prevPriority = ed.style.getPropertyPriority('display');
+                ed.parentNode.insertBefore(clone, ed.nextSibling);
+                if (origScroller && cloneScroller) {
+                    cloneScroller.scrollTop = origScroller.scrollTop;
+                    cloneScroller.scrollLeft = origScroller.scrollLeft;
+                }
+                ed.style.setProperty('display', 'none', 'important');
+                undo.push({ kind: 'cmClone', ed, clone, prevDisplay, prevPriority });
+            }
+        }
+
+        // 5. Release dialog timestamp (e.g. "2026-11-05 16:42" next to AwesomeApp)
+        const dialogTsRegex = /^\s*\d{4}-\d{2}-\d{2} \d{2}:\d{2}\s*$/;
+        for (const dlg of Array.from(document.querySelectorAll('[role="dialog"]'))) {
+            const walker = document.createTreeWalker(dlg, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = walker.nextNode())) {
+                if (n.nodeValue && dialogTsRegex.test(n.nodeValue)) {
+                    live.releaseTimestamp = n.nodeValue.trim();
+                    if (vals.releaseTimestamp) setText(n, vals.releaseTimestamp);
+                }
+            }
+        }
+
+        // 6. Hide personal account-linked Edge Impulse projects in AI Models tab
+        for (const titleEl of Array.from(document.querySelectorAll('[class*="ai-models"] [class*="title"], [class*="section"] [class*="title"]'))) {
+            if ((titleEl.textContent || '').trim() === 'Train new AI Model on Edge Impulse') {
+                const headerEl = titleEl.closest('[class*="header"]');
+                const sectionEl = headerEl && headerEl.parentElement;
+                if (!sectionEl) continue;
+                const hasTrainBtn = Array.from(headerEl.querySelectorAll('button')).some(
+                    b => /Train new AI Model/i.test(b.textContent || '')
+                );
+                const toHide = hasTrainBtn
+                    ? Array.from(sectionEl.children).filter(ch => ch !== headerEl)
+                    : [sectionEl];
+                for (const el of toHide) {
+                    const prevDisplay = el.style.getPropertyValue('display');
+                    const prevPriority = el.style.getPropertyPriority('display');
+                    undo.push({ kind: 'styleDisplay', el, prevDisplay, prevPriority });
+                    el.style.setProperty('display', 'none', 'important');
+                }
+            }
+        }
+
+        window.__playwrightRestoreDom = undo;
+        return live;
+    }, values);
+}
+
+async function restoreDomNormalization(page) {
+    await page.evaluate(() => {
+        const undo = window.__playwrightRestoreDom || [];
+        for (let i = undo.length - 1; i >= 0; i--) {
+            const item = undo[i];
+            if (item.kind === 'text') {
+                item.node.nodeValue = item.prev;
+            } else if (item.kind === 'html') {
+                item.el.innerHTML = item.prev;
+            } else if (item.kind === 'classes') {
+                item.add.forEach(c => item.el.classList.add(c));
+            } else if (item.kind === 'styleWidth') {
+                if (item.prevWidth) item.el.style.width = item.prevWidth;
+                else item.el.style.removeProperty('width');
+            } else if (item.kind === 'styleDisplay') {
+                if (item.prevDisplay) item.el.style.setProperty('display', item.prevDisplay, item.prevPriority || '');
+                else item.el.style.removeProperty('display');
+            } else if (item.kind === 'cmClone') {
+                if (item.prevDisplay) item.ed.style.setProperty('display', item.prevDisplay, item.prevPriority || '');
+                else item.ed.style.removeProperty('display');
+                item.clone.remove();
+            }
+        }
+        window.__playwrightRestoreDom = [];
+    }).catch(() => {});
 }
 
 async function highlightElement(page, highlightDefs, isInsetGlobal = false) {
@@ -429,18 +698,34 @@ async function capture(page, pathname, outDir, options = {}) {
     const dir = path.dirname(fullPath);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
-    await page.screenshot({
-        path: fullPath,
-        omitBackground,
-        clip: {
-            x: Math.max(0, rect.x),
-            y: Math.max(0, rect.y),
-            width: Math.max(1, rect.width),
-            height: Math.max(1, rect.height)
-        }
-    });
+    const recordMode = options.recordValuesMode !== undefined ? options.recordValuesMode : CONFIG.recordValuesMode;
+    // When recording values from the current run, keep live values on screen rather than overwriting them with old defaults.
+    const targetValues = recordMode ? {} : resolveCaptureValues(fullPath, options.values || {});
+    let liveValues = {};
+    if (options.normalizeDom !== false) {
+        liveValues = await applyDomNormalization(page, targetValues).catch(() => ({}));
+    }
 
-    recordCaptureDate(fullPath, options.captureDate);
+    try {
+        await page.screenshot({
+            path: fullPath,
+            omitBackground,
+            animations: 'disabled',
+            caret: 'hide',
+            clip: {
+                x: Math.max(0, rect.x),
+                y: Math.max(0, rect.y),
+                width: Math.max(1, rect.width),
+                height: Math.max(1, rect.height)
+            }
+        });
+    } finally {
+        if (options.normalizeDom !== false) {
+            await restoreDomNormalization(page);
+        }
+    }
+
+    recordCaptureDate(fullPath, options.captureDate, liveValues, recordMode);
 
     console.log(`📸 Captured: ${pathname}`);
     if (shouldClear) await clearHighlights(page);
@@ -462,11 +747,20 @@ async function suppressToasts(page) {
             div[class*="sonner"],
             #message-dialog-container,
             dialog.message-dialog,
-            div[role="status"] { 
+            div[role="status"],
+            .cm-cursor,
+            .cm-dropCursor { 
                 display: none !important; 
                 opacity: 0 !important;
                 visibility: hidden !important;
                 pointer-events: none !important; 
+            }
+            div[class*="progress-bar"] div[class*="fast"] {
+                left: 30% !important;
+                animation: none !important;
+            }
+            div[class*="progress-bar"] div[class*="slow"] {
+                display: none !important;
             }
         `
     }).catch(() => {});
