@@ -1,6 +1,6 @@
 <FeatureDescription>
 
-The **Arduino® UNO Q Discovery Kit +AI** is an all-in-one platform for teaching and learning edge AI. At its core is the Arduino UNO Q, which pairs the Qualcomm® Dragonwing™ QRB2210 Microprocessor (MPU) running Debian Linux with the STMicroelectronics® STM32U585 Microcontroller (MCU) built on Arm® Cortex®-M33 architecture. The kit adds an Arduino® USB Camera with a built-in microphone, an Arduino USB-C Hub (8-in-1), and a set of Arduino® Modulino™ nodes so that you can add vision, audio, and physical sensing without wiring.
+The **Arduino® UNO Q Discovery Kit +AI** is an all-in-one platform for teaching and learning edge AI. At its core is the Arduino UNO Q, which pairs the Qualcomm® Dragonwing™ QRB2210 Microprocessor (MPU) running Debian Linux with the STMicroelectronics® STM32U585 Microcontroller (MCU) built on Arm® Cortex®-M33 architecture. The kit adds an Arduino® USB Camera with a built-in microphone, an Arduino USB-C® Hub (8-in-1), and a set of Arduino® Modulino™ nodes so that you can add vision, audio, and physical sensing without wiring.
 
 Applications are built in Arduino App Lab by stacking together ready-to-use Arduino Bricks or by writing Python and C++ directly. The kit includes a structured AI curriculum aligned with international standards and simplifies setup, so educators can deploy real-world AI applications in the classroom.
 
@@ -21,7 +21,7 @@ Applications are built in Arduino App Lab by stacking together ready-to-use Ardu
   </Feature>
 
   <Feature title="Powered by the Arduino UNO Q" image="uno-form-factor">
-    The kit is built around the Arduino UNO Q (4 GB) featuring:
+    The kit is built around the UNO Q (4 GB) featuring:
     <ul>
       <li>Qualcomm® Dragonwing™ QRB2210: quad-core Arm® Cortex®-A53 at 2.0 GHz</li>
       <li>STM32U585: Arm® Cortex®-M33 up to 160 MHz</li>
@@ -38,14 +38,14 @@ Applications are built in Arduino App Lab by stacking together ready-to-use Ardu
     <ul>
       <li>Arduino UNO Q (4 GB)</li>
       <li>Arduino USB Camera with built-in microphone</li>
-      <li>Arduino USB-C® Hub (8 in 1)</li>
-      <li>A set of Modulino® nodes</li>
-      <li>USB-C® and Qwiic cables</li>
+      <li>Arduino USB-C Hub (8-in-1)</li>
+      <li>A set of Modulino nodes</li>
+      <li>USB-C and Qwiic cables</li>
     </ul>
   </Feature>
 
-  <Feature title="Modulino® Nodes" image="connection">
-    Modulino® nodes make it easy to build and expand projects thanks to their daisy-chain connection system. Link each node to the next with Qwiic cables, and data and power travel through the same chain, whether the node is a sensor or an actuator.
+  <Feature title="Modulino Nodes" image="connection">
+    Modulino nodes make it easy to build and expand projects thanks to their daisy-chain connection system. Link each node to the next with Qwiic cables, and data and power travel through the same chain, whether the node is a sensor or an actuator.
   </Feature>
 
   <Feature title="Arduino App Lab" image="display">

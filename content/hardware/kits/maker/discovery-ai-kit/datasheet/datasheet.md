@@ -11,7 +11,7 @@ author: Taddy Ho Chung
 
 # Description
 
-Master edge AI hands-on with the Arduino® UNO Q Discovery Kit +AI, an all-in-one STEAM-aligned learning solution written and tested specifically for educators. At the core of this kit is the Arduino UNO Q (4 GB), which pairs a Qualcomm® Dragonwing™ QRB2210 microprocessor running Debian Linux with an STMicroelectronics STM32U585 microcontroller for real-time control. Combined with the Arduino USB Camera with built-in microphone, the Arduino USB-C® Hub (8 in 1), five Arduino Modulino® nodes, and a standards-aligned AI curriculum, this kit simplifies setup. It allows educators to deploy real-world AI applications directly in the classroom.
+Master edge AI hands-on with the Arduino® UNO Q Discovery Kit +AI, an all-in-one STEAM-aligned learning solution written and tested specifically for educators. At the core of this kit is the Arduino UNO Q (4 GB), which pairs a Qualcomm® Dragonwing™ QRB2210 microprocessor running Debian Linux with an STMicroelectronics STM32U585 microcontroller for real-time control. Combined with the Arduino USB Camera with built-in microphone, the Arduino USB-C® Hub (8-in-1), five Arduino® Modulino™ nodes, and a standards-aligned AI curriculum, this kit simplifies setup. It allows educators to deploy real-world AI applications directly in the classroom.
 
 # Target Areas
 
@@ -47,14 +47,14 @@ The Arduino UNO Q Discovery Kit +AI includes all the hardware components you nee
 
 - Arduino UNO Q, 4 GB RAM and 32 GB eMMC (SKU: ABX00173) (x1)
 - Arduino USB Camera (SKU: TPX00246) (x1)
-- Arduino USB-C® Hub (8 in 1) (SKU: TPX00241) (x1)
-- Arduino Modulino® Buttons (SKU: ABX00110) (x1)
-- Arduino Modulino® Buzzer (SKU: ABX00108) (x1)
-- Arduino Modulino® Thermo (SKU: ABX00103) (x1)
-- Arduino Modulino® Movement (SKU: ABX00101) (x1)
-- Arduino Modulino® Light (SKU: ABX00111) (x1)
-- Arduino USB-C® Cable (24-pin, 1 m) (SKU: TPX00243) (x1)
-- Qwiic cables (x5), one per Arduino Modulino® node
+- Arduino USB-C Hub (8-in-1) (SKU: TPX00241) (x1)
+- Arduino Modulino Buttons (SKU: ABX00110) (x1)
+- Arduino Modulino Buzzer (SKU: ABX00108) (x1)
+- Arduino Modulino Thermo (SKU: ABX00103) (x1)
+- Arduino Modulino Movement (SKU: ABX00101) (x1)
+- Arduino Modulino Light (SKU: ABX00111) (x1)
+- Arduino USB-C Cable (24-pin, 1 m) (SKU: TPX00243) (x1)
+- Qwiic cables (x5), one per Arduino Modulino node
 
 #### Arduino UNO Q (SKU: ABX00173)
 
@@ -74,15 +74,15 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Memory**            | 4 GB LPDDR4X SDRAM, 2 MB Flash and 786 kB SRAM on the microcontroller       |
 | **Storage**           | 32 GB eMMC                                                                  |
 | **Connectivity**      | Wi-Fi® 5 dual-band 2.4 GHz and 5 GHz, Bluetooth® 5.1, on-board antenna      |
-| **USB Connector**     | USB-C® with host and device role switching, power role switch, video output |
+| **USB Connector**     | USB-C with host and device role switching, power role switch, video output  |
 | **Camera**            | USB camera support, MIPI CSI-2 lanes on JMEDIA header                       |
-| **Video**             | DisplayPort Alt Mode over USB-C®, MIPI DSI lanes on JMEDIA header           |
+| **Video**             | DisplayPort Alt Mode over USB-C, MIPI DSI lanes on JMEDIA header            |
 | **Audio**             | Microphone in, headphone out and line out on JMISC header                   |
 | **Interfaces**        | I²C, I3C, SPI, UART, PWM, CAN, PSSI, GPIO, ADC, JTAG                        |
 | **User Interface**    | RGB LEDs (x4), 8 x 13 blue LED matrix, power button                         |
 | **Operating Systems** | Debian Linux on the MPU, Arduino Core on Zephyr OS on the MCU               |
 | **Containerization**  | Docker and Docker Compose support                                           |
-| **Input Voltage**     | +5 VDC at 3 A via USB-C®, +7 to +24 VDC via VIN                             |
+| **Input Voltage**     | +5 VDC at 3 A via USB-C, +7 to +24 VDC via VIN                              |
 | **Board Dimensions**  | 68.58 mm x 53.34 mm                                                         |
 
 > [!NOTE]
@@ -116,45 +116,45 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Weight**               | 105 g                                                                                 |
 
 > [!NOTE]
-> **Note:** The Arduino USB Camera uses a USB-A connector. The Arduino UNO Q provides a single USB-C® port, so the camera connects to the UNO Q through the included Arduino USB-C® Hub (8 in 1).
+> **Note:** The Arduino USB Camera uses a USB-A connector. The UNO Q provides a single USB-C port, so the camera connects to the UNO Q through the included Arduino USB-C Hub (8-in-1).
 
 > [!NOTE]
 > **Note:** For detailed information about the Arduino USB Camera, including the full list of supported resolutions and frame rates, please refer to its corresponding documentation available on Arduino Docs: [Arduino USB Camera Official Documentation](https://docs.arduino.cc/hardware/usb-camera/) **[7]**
 
-#### Arduino USB-C® Hub (8 in 1) (SKU: TPX00241)
+#### Arduino USB-C Hub (8-in-1) (SKU: TPX00241)
 
-The Arduino USB-C® Hub (8 in 1) is a compact multiport adapter that expands a single USB-C® port into eight functional interfaces, including power delivery, USB data ports, HDMI video output, Ethernet connectivity, and SD/TF card readers. In this kit, it connects the USB-A camera to the Arduino UNO Q. In desktop mode, the hub lets you connect a display, keyboard, mouse, and camera simultaneously.
+The Arduino USB-C Hub (8-in-1) is a compact multiport adapter that expands a single USB-C port into eight functional interfaces, including power delivery, USB data ports, HDMI video output, Ethernet connectivity, and SD/TF card readers. In this kit, it connects the USB-A camera to the UNO Q. In desktop mode, the hub lets you connect a display, keyboard, mouse, and camera simultaneously.
 
-![The Arduino USB-C® Hub (8 in 1)](assets/TPX00241.png)
+![The Arduino USB-C Hub (8-in-1)](assets/TPX00241.png)
 
-Below is a summary of the most important technical specifications of the Arduino USB-C® Hub (8 in 1):
+Below is a summary of the most important technical specifications of the Arduino USB-C Hub (8-in-1):
 
-| **Feature**          | **Specification**                                         |
-|----------------------|-----------------------------------------------------------|
-| **Upstream Port**    | USB-C®                                                    |
-| **USB-C® PD Port**   | 65 W Power Delivery (x1)                                  |
-| **USB-C® Data Port** | 480 Mbps (x1)                                             |
-| **USB-A Ports**      | USB-A 2.0 at 480 Mbps (x1), USB-A 3.0 at 5 Gbps (x1)      |
-| **HDMI Port**        | 4K at 30 Hz, 3840 x 2160 (x1)                             |
-| **Ethernet Port**    | RJ45, 10/100 Mbps (x1)                                    |
-| **Card Readers**     | SD card reader (x1), TF microSD card reader (x1), USB 2.0 |
-| **Cable Length**     | 175 mm                                                    |
-| **Dimensions**       | 119 mm x 27.8 mm x 16 mm                                  |
-| **Weight**           | 60 g                                                      |
+| **Feature**         | **Specification**                                         |
+|---------------------|-----------------------------------------------------------|
+| **Upstream Port**   | USB-C                                                     |
+| **USB-C PD Port**   | 65 W Power Delivery (x1)                                  |
+| **USB-C Data Port** | 480 Mbps (x1)                                             |
+| **USB-A Ports**     | USB-A 2.0 at 480 Mbps (x1), USB-A 3.0 at 5 Gbps (x1)      |
+| **HDMI Port**       | 4K at 30 Hz, 3840 x 2160 (x1)                             |
+| **Ethernet Port**   | RJ45, 10/100 Mbps (x1)                                    |
+| **Card Readers**    | SD card reader (x1), TF microSD card reader (x1), USB 2.0 |
+| **Cable Length**    | 175 mm                                                    |
+| **Dimensions**      | 119 mm x 27.8 mm x 16 mm                                  |
+| **Weight**          | 60 g                                                      |
 
 > [!WARNING]
-> **Important Note:** The hub requires external power delivery through its USB-C® PD port. Use a power supply that provides at least 5 V at 3 A for stable operation of connected peripherals. For use with multiple high-power devices, a 65 W Power Delivery charger is recommended.
+> **Important Note:** The hub requires external power delivery through its USB-C PD port. Use a power supply that provides at least 5 V at 3 A for stable operation of connected peripherals. For use with multiple high-power devices, a 65 W Power Delivery charger is recommended.
 
 > [!NOTE]
-> **Note:** For detailed information about the Arduino USB-C® Hub (8 in 1), please refer to its corresponding documentation available on Arduino Docs: [Arduino USB-C® Hub (8 in 1) Official Documentation](https://docs.arduino.cc/hardware/usb-c-hub/) **[8]**
+> **Note:** For detailed information about the Arduino USB-C Hub (8-in-1), please refer to its corresponding documentation available on Arduino Docs: [Arduino USB-C Hub (8-in-1) Official Documentation](https://docs.arduino.cc/hardware/usb-c-hub/) **[8]**
 
-#### Arduino Modulino® Buttons (SKU: ABX00110)
+#### Arduino Modulino Buttons (SKU: ABX00110)
 
-The Arduino Modulino® Buttons is a compact input module featuring three SPST push-buttons and three indicator LEDs, driven by an on-board STM32C011F4 microcontroller. It is designed for projects that require user interaction, menu navigation, or quick control inputs. The module connects via the Qwiic interface for simple integration with the Arduino UNO Q and can be daisy-chained with other Arduino Modulino® nodes.
+The Arduino Modulino Buttons is a compact input module featuring three SPST push-buttons and three indicator LEDs, driven by an on-board STM32C011F4 microcontroller. It is designed for projects that require user interaction, menu navigation, or quick control inputs. The module connects via the Qwiic interface for simple integration with the UNO Q and can be daisy-chained with other Arduino Modulino nodes.
 
-![The Arduino Modulino® Buttons module](assets/ABX00110.png)
+![The Arduino Modulino Buttons module](assets/ABX00110.png)
 
-Below is a summary of the most important technical specifications of the Arduino Modulino® Buttons module:
+Below is a summary of the most important technical specifications of the Arduino Modulino Buttons module:
 
 | **Feature**               | **Specification**                                                   |
 |---------------------------|---------------------------------------------------------------------|
@@ -169,15 +169,15 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Dimensions**            | 41 mm x 25.36 mm                                                    |
 
 > [!NOTE]
-> **Note:** For detailed information about the Arduino Modulino® Buttons module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino® Buttons Official Documentation](https://docs.arduino.cc/hardware/modulino-buttons/) **[2]**
+> **Note:** For detailed information about the Arduino Modulino Buttons module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino Buttons Official Documentation](https://docs.arduino.cc/hardware/modulino-buttons/) **[2]**
 
-#### Arduino Modulino® Buzzer (SKU: ABX00108)
+#### Arduino Modulino Buzzer (SKU: ABX00108)
 
-The Arduino Modulino® Buzzer is a compact actuator module that generates sound alerts and tones through I²C control, driven by an on-board STM32C011F4 microcontroller. It is designed for audible notifications, alarm systems, and simple musical applications. The module connects via the Qwiic interface for simple integration with the Arduino UNO Q and can be daisy-chained with other Arduino Modulino® nodes.
+The Arduino Modulino Buzzer is a compact actuator module that generates sound alerts and tones through I²C control, driven by an on-board STM32C011F4 microcontroller. It is designed for audible notifications, alarm systems, and simple musical applications. The module connects via the Qwiic interface for simple integration with the UNO Q and can be daisy-chained with other Arduino Modulino nodes.
 
-![The Arduino Modulino® Buzzer module](assets/ABX00108.png)
+![The Arduino Modulino Buzzer module](assets/ABX00108.png)
 
-Below is a summary of the most important technical specifications of the Arduino Modulino® Buzzer module:
+Below is a summary of the most important technical specifications of the Arduino Modulino Buzzer module:
 
 | **Feature**               | **Specification**                                                   |
 |---------------------------|---------------------------------------------------------------------|
@@ -190,15 +190,15 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Dimensions**            | 41 mm x 25.36 mm                                                    |
 
 > [!NOTE]
-> **Note:** For detailed information about the Arduino Modulino® Buzzer module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino® Buzzer Official Documentation](https://docs.arduino.cc/hardware/modulino-buzzer/) **[3]**
+> **Note:** For detailed information about the Arduino Modulino Buzzer module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino Buzzer Official Documentation](https://docs.arduino.cc/hardware/modulino-buzzer/) **[3]**
 
-#### Arduino Modulino® Thermo (SKU: ABX00103)
+#### Arduino Modulino Thermo (SKU: ABX00103)
 
-The Arduino Modulino® Thermo is a compact environmental-sensing module featuring the HS3003 temperature and humidity sensor. It is designed for environmental monitoring, indoor climate control, and IoT applications. The module connects via the Qwiic interface for simple integration with the Arduino UNO Q and can be daisy-chained with other Arduino Modulino® nodes.
+The Arduino Modulino Thermo is a compact environmental-sensing module featuring the HS3003 temperature and humidity sensor. It is designed for environmental monitoring, indoor climate control, and IoT applications. The module connects via the Qwiic interface for simple integration with the UNO Q and can be daisy-chained with other Arduino Modulino nodes.
 
-![The Arduino Modulino® Thermo module](assets/ABX00103.png)
+![The Arduino Modulino Thermo module](assets/ABX00103.png)
 
-Below is a summary of the most important technical specifications of the Arduino Modulino® Thermo module:
+Below is a summary of the most important technical specifications of the Arduino Modulino Thermo module:
 
 | **Feature**               | **Specification**                             |
 |---------------------------|-----------------------------------------------|
@@ -213,15 +213,15 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Dimensions**            | 41 mm x 25.36 mm                              |
 
 > [!NOTE]
-> **Note:** For detailed information about the Arduino Modulino® Thermo module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino® Thermo Official Documentation](https://docs.arduino.cc/hardware/modulino-thermo/) **[4]**
+> **Note:** For detailed information about the Arduino Modulino Thermo module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino Thermo Official Documentation](https://docs.arduino.cc/hardware/modulino-thermo/) **[4]**
 
-#### Arduino Modulino® Movement (SKU: ABX00101)
+#### Arduino Modulino Movement (SKU: ABX00101)
  
-The Arduino Modulino® Movement is a compact motion-sensing module featuring the LSM6DSOXTR sensor, which measures acceleration and rotation. It is designed for gesture recognition, pedometer, and vibration monitoring applications. The module connects via the Qwiic interface for simple integration with the Arduino UNO Q and can be daisy-chained with other Arduino Modulino® nodes.
+The Arduino Modulino Movement is a compact motion-sensing module featuring the LSM6DSOXTR sensor, which measures acceleration and rotation. It is designed for gesture recognition, pedometer, and vibration monitoring applications. The module connects via the Qwiic interface for simple integration with the UNO Q and can be daisy-chained with other Arduino Modulino nodes.
  
-![The Arduino Modulino® Movement module](assets/ABX00101.png)
+![The Arduino Modulino Movement module](assets/ABX00101.png)
  
-Below is a summary of the most important technical specifications of the Arduino Modulino® Movement module:
+Below is a summary of the most important technical specifications of the Arduino Modulino Movement module:
  
 | **Feature**               | **Specification**                                                                                 |
 |---------------------------|---------------------------------------------------------------------------------------------------|
@@ -236,15 +236,15 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Dimensions**            | 41 mm x 25.36 mm                                                                                  |
  
 > [!NOTE]
-> **Note:** For detailed information about the Arduino Modulino® Movement module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino® Movement Official Documentation](https://docs.arduino.cc/hardware/modulino-movement/) **[5]**
+> **Note:** For detailed information about the Arduino Modulino Movement module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino Movement Official Documentation](https://docs.arduino.cc/hardware/modulino-movement/) **[5]**
  
-#### Arduino Modulino® Light (SKU: ABX00111)
+#### Arduino Modulino Light (SKU: ABX00111)
  
-The Arduino Modulino® Light is a compact optical-sensing module featuring the LTR-381RGB-01 ambient light, RGB, and infrared sensor. It is designed for color recognition, ambient light measurement, and infrared detection applications. The module connects via the Qwiic interface for simple integration with the Arduino UNO Q and can be daisy-chained with other Arduino Modulino® nodes.
+The Arduino Modulino Light is a compact optical-sensing module featuring the LTR-381RGB-01 ambient light, RGB, and infrared sensor. It is designed for color recognition, ambient light measurement, and infrared detection applications. The module connects via the Qwiic interface for simple integration with the UNO Q and can be daisy-chained with other Arduino Modulino nodes.
  
-![The Arduino Modulino® Light module](assets/ABX00111.png)
+![The Arduino Modulino Light module](assets/ABX00111.png)
  
-Below is a summary of the most important technical specifications of the Arduino Modulino® Light module:
+Below is a summary of the most important technical specifications of the Arduino Modulino Light module:
  
 | **Feature**               | **Specification**                                          |
 |---------------------------|------------------------------------------------------------|
@@ -259,29 +259,29 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Dimensions**            | 41 mm x 25.36 mm                                           |
  
 > [!NOTE]
-> **Note:** For detailed information about the Arduino Modulino® Light module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino® Light Official Documentation](https://docs.arduino.cc/hardware/modulino-light/) **[6]**
+> **Note:** For detailed information about the Arduino Modulino Light module, please refer to its corresponding documentation available on Arduino Docs: [Arduino Modulino Light Official Documentation](https://docs.arduino.cc/hardware/modulino-light/) **[6]**
 
-#### Arduino USB-C® Cable (24-Pin) (SKU: TPX00243)
+#### Arduino USB-C Cable (24-Pin) (SKU: TPX00243)
 
-The Arduino USB-C® Cable (24-pin) is a 1 m braided USB-C® to USB-C® cable, used in this kit to connect the Arduino UNO Q to a host computer or to a power source.
+The Arduino USB-C Cable (24-pin) is a 1 m braided USB-C to USB-C cable, used in this kit to connect the UNO Q to a host computer or to a power source.
 
-![The Arduino USB-C® Cable (24-pin)](assets/TPX00243.png)
+![The Arduino USB-C Cable (24-pin)](assets/TPX00243.png)
 
-Below is a summary of the most important technical specifications of the Arduino USB-C® Cable (24-pin):
+Below is a summary of the most important technical specifications of the Arduino USB-C Cable (24-pin):
 
-| **Feature**            | **Specification**                    |
-|------------------------|--------------------------------------|
-| **Connectors**         | USB Type-C® male to USB Type-C® male |
-| **Data Transfer**      | USB 3.0, up to 5 Gbps                |
-| **Power Delivery**     | Up to 60 W, 20 V at 3 A              |
-| **Cable Length**       | 1000 mm                              |
-| **Cable Construction** | Braided with PVC outer jacket        |
-| **Weight**             | 37 g                                 |
+| **Feature**            | **Specification**                  |
+|------------------------|------------------------------------|
+| **Connectors**         | USB Type-C male to USB Type-C male |
+| **Data Transfer**      | USB 3.0, up to 5 Gbps              |
+| **Power Delivery**     | Up to 60 W, 20 V at 3 A            |
+| **Cable Length**       | 1000 mm                            |
+| **Cable Construction** | Braided with PVC outer jacket      |
+| **Weight**             | 37 g                               |
 
 ### Kit Included Accessories
 
-- Arduino USB-C® Cable (24-pin, 1 m) (SKU: TPX00243) (x1)
-- Qwiic cables (x5), one per Arduino Modulino® node
+- Arduino USB-C Cable (24-pin, 1 m) (SKU: TPX00243) (x1)
+- Qwiic cables (x5), one per Arduino Modulino node
 
 ### Kit Related Products
 
@@ -366,40 +366,40 @@ The table below provides a comprehensive guideline for the optimal use of the Ar
 
 | **Parameter**          | **Symbol**  | **Min** | **Typ** | **Max** | **Unit** |
 |------------------------|-------------|---------|---------|---------|----------|
-| USB-C® Input Voltage¹  | `VBUS_USBC` | 4.5     | 5.0     | 5.5     | VDC      |
+| USB-C Input Voltage¹   | `VBUS_USBC` | 4.5     | 5.0     | 5.5     | VDC      |
 | VIN Input Voltage²     | `DC_IN`     | 7.0     | -       | 24.0    | VDC      |
 | Operating Temperature³ | `T_OP`      | 0       | -       | 50      | °C       |
 | Storage Temperature⁴   | -           | -20     | -       | 60      | °C       |
 
-¹ Input voltage via the USB-C® connector on the Arduino UNO Q board.
+¹ Input voltage via the USB-C connector on the UNO Q board.
 
-² Input voltage via the `VIN` pin on the Arduino UNO Q board, available on the JANALOG and JMEDIA headers.
+² Input voltage via the `VIN` pin on the UNO Q board, available on the JANALOG and JMEDIA headers.
 
-³ The operating temperature represents the range for the entire kit, not just an individual component. The range is bounded by the Arduino USB-C® Hub (8 in 1), which operates from 0 °C to 50 °C.
+³ The operating temperature represents the range for the entire kit, not just an individual component. The range is bounded by the Arduino USB-C Hub (8-in-1), which operates from 0 °C to 50 °C.
 
-⁴ The storage temperature is likewise bounded by the Arduino USB-C® Hub (8 in 1).
+⁴ The storage temperature is likewise bounded by the Arduino USB-C Hub (8-in-1).
 
 The table below summarizes the operating and storage temperature ranges of each component included in the kit:
 
-| **Component**               | **Operating Min** | **Operating Max** | **Storage Min** | **Storage Max** | **Unit** |
-|-----------------------------|-------------------|-------------------|-----------------|-----------------|----------|
-| Arduino UNO Q               | -10               | 60                | -               | -               | °C       |
-| Arduino USB Camera          | 0                 | 70                | -20             | 75              | °C       |
-| Arduino USB-C Hub (8 in 1) | 0                 | 50                | -20             | 60              | °C       |
+| **Component**              | **Operating Min** | **Operating Max** | **Storage Min** | **Storage Max** | **Unit** |
+|----------------------------|-------------------|-------------------|-----------------|-----------------|----------|
+| Arduino UNO Q              | -10               | 60                | -               | -               | °C       |
+| Arduino USB Camera         | 0                 | 70                | -20             | 75              | °C       |
+| Arduino USB-C Hub (8-in-1) | 0                 | 50                | -20             | 60              | °C       |
 | Arduino Modulino Buttons   | -40               | 85                | -               | -               | °C       |
 | Arduino Modulino Buzzer    | -40               | 85                | -               | -               | °C       |
 | Arduino Modulino Thermo    | -40               | 125               | -               | -               | °C       |
 | Arduino Modulino Movement  | -40               | 85                | -               | -               | °C       |
 | Arduino Modulino Light     | -30               | 70                | -               | -               | °C       |
 
-The kit-level temperature range is set by the Arduino USB-C® Hub (8 in 1), which has the narrowest operating and storage ranges among the included components.
+The kit-level temperature range is set by the Arduino USB-C Hub (8-in-1), which has the narrowest operating and storage ranges among the included components.
 
 The table below summarizes the typical current consumption of the peripherals included in the kit, for reference when sizing the power supply:
 
-| **Component**              | **Typical Current** | **Maximum Current** | **Measurement Condition**           | **Unit** |
-|----------------------------|---------------------|---------------------|-------------------------------------|----------|
-| Arduino USB Camera         | 250                 | 290                 | LED ring light off                  | mA       |
-| Arduino USB Camera         | 410                 | 450                 | LED ring light on                   | mA       |
+| **Component**             | **Typical Current** | **Maximum Current** | **Measurement Condition**           | **Unit** |
+|---------------------------|---------------------|---------------------|-------------------------------------|----------|
+| Arduino USB Camera        | 250                 | 290                 | LED ring light off                  | mA       |
+| Arduino USB Camera        | 410                 | 450                 | LED ring light on                   | mA       |
 | Arduino Modulino Buttons  | 3.4                 | -                   | Microcontroller idle, LEDs off      | mA       |
 | Arduino Modulino Buttons  | 10.9                | -                   | Microcontroller idle, three LEDs on | mA       |
 | Arduino Modulino Buzzer   | 6.4                 | -                   | Buzzer active                       | mA       |
@@ -412,21 +412,21 @@ The table below summarizes the typical current consumption of the peripherals in
 > **Note:** The Arduino Modulino nodes are powered by the UNO Q through the Qwiic chain and do not require a separate supply.
 
 > [!WARNING]
-> **Important Note:** Over USB Power Delivery, the Arduino UNO Q requests a 5 V at 3 A contract only and does not request higher-voltage profiles. Use a supply and cable rated for 5 V at 3 A to avoid undervoltage during short activity peaks such as wireless bursts or display initialization.
+> **Important Note:** Over USB Power Delivery, the UNO Q requests a 5 V at 3 A contract only and does not request higher-voltage profiles. Use a supply and cable rated for 5 V at 3 A to avoid undervoltage during short activity peaks such as wireless bursts or display initialization.
 
 ## Kit Power Supply
 
-The Arduino UNO Q Discovery Kit +AI is powered by the Arduino UNO Q, which can be supplied through the following methods:
+The Arduino UNO Q Discovery Kit +AI is powered by the UNO Q, which can be supplied through the following methods:
 
 | **Source**   | **Voltage Range** | **Recommended Current** | **Connector**          |
 |--------------|-------------------|-------------------------|------------------------|
-| USB-C® VBUS  | 5 V               | ≥ 3 A                   | USB-C® connector       |
+| USB-C VBUS   | 5 V               | ≥ 3 A                   | USB-C connector        |
 | VIN (DC IN)  | 7 V to 24 V       | Sized to the 5 V budget | JMEDIA, JANALOG        |
 | `5V_SYS` pin | 5 V               | ≥ 3 A                   | JANALOG, JMISC or JSPI |
 
 Through USB Power Delivery negotiation, the board requests a 5 V at 3 A contract only and does not request higher-voltage Power Delivery profiles. A regulated external 5 V DC source can also supply the board through the `5V_SYS` pin on the JANALOG, JMISC, or JSPI headers.
 
-The USB-C® VBUS input and the 5 V output of the 7 to 24 V buck converter are diode-OR'd into the system 5 V bus, `5V_SYS`. The VIN path feeds a step-down converter to 5 V whose output reaches the same `5V_SYS` node through a Schottky rectifier. Diode-OR'ing connects multiple power sources through diodes, selecting the higher-voltage source while preventing reverse current flow.
+The USB-C VBUS input and the 5 V output of the 7 to 24 V buck converter are diode-OR'd into the system 5 V bus, `5V_SYS`. The VIN path feeds a step-down converter to 5 V whose output reaches the same `5V_SYS` node through a Schottky rectifier. Diode-OR'ing connects multiple power sources through diodes, selecting the higher-voltage source while preventing reverse current flow.
 
 > [!WARNING]
 > **Important Note:** Use a stable 5 V at 3 A source. If the supply reaches its current limit during activity peaks, such as wireless bursts or display bring-up, the resulting voltage sag may cause resets. Use a cable rated for the same current to prevent connector droop.
@@ -435,13 +435,13 @@ A power supply is not included in the kit.
 
 ### Powering the Peripherals
 
-The Arduino Modulino® nodes draw power from the UNO Q through the Qwiic chain, so they don't need a separate supply. Data and power travel through the same daisy-chain connection, whether a node is a sensor or an actuator.
+The Arduino Modulino nodes draw power from the UNO Q through the Qwiic chain, so they don't need a separate supply. Data and power travel through the same daisy-chain connection, whether a node is a sensor or an actuator.
 
 The Arduino USB Camera draws all power through its USB connection at +5 VDC.
 
-The Arduino USB-C® Hub (8 in 1) requires external power delivery through its own USB-C® PD port, supplying at least 5 V at 3 A. We recommend a 65 W Power Delivery charger when you connect a display, keyboard, mouse, and camera at the same time.
+The Arduino USB-C Hub (8-in-1) requires external power delivery through its own USB-C PD port, supplying at least 5 V at 3 A. We recommend a 65 W Power Delivery charger when you connect a display, keyboard, mouse, and camera at the same time.
 
-When the Arduino UNO Q operates as a USB host or OTG host, it sources 5 V on `VBUS` to power the connected peripheral. This back-drive path is gated so that `VBUS` is not driven unless the board's rails are valid.
+When the UNO Q operates as a USB host or OTG host, it sources 5 V on `VBUS` to power the connected peripheral. This back-drive path is gated so that `VBUS` is not driven unless the board's rails are valid.
 
 > [!CAUTION]
 > **Safety Note:** The Arduino USB Camera is powered exclusively through its USB connection. Do not attempt to supply external power to the camera. When connecting the camera through the hub, make sure the hub can supply enough current for the camera and any other connected peripherals.
@@ -465,7 +465,7 @@ The supported host operating systems are the following:
 
 ### Getting Started - Arduino IDE
 
-To program the Arduino UNO Q microcontroller offline, install the Arduino Desktop IDE **[11]**. Connect the Arduino UNO Q to your computer using the included USB-C® cable.
+To program the UNO Q microcontroller offline, install the Arduino Desktop IDE **[11]**. Connect the UNO Q to your computer using the included USB-C cable.
 
 ### Accounts and Services
 
@@ -473,7 +473,7 @@ The learning flow requires an Arduino account and an Edge Impulse account **[14]
 
 ### Sample Applications
 
-Applications for the Arduino UNO Q Discovery Kit +AI are built in Arduino App Lab by stacking together ready-to-use Arduino Bricks, or by writing Python and C++ directly. Examples for the Arduino Modulino® nodes are available through the official Modulino library.
+Applications for the Arduino UNO Q Discovery Kit +AI are built in Arduino App Lab by stacking together ready-to-use Arduino Bricks, or by writing Python and C++ directly. Examples for the Arduino Modulino nodes are available through the official Modulino library.
 
 ### Online Resources
 
@@ -487,10 +487,10 @@ The Arduino UNO Q Discovery Kit +AI offers mechanical flexibility, supporting mu
 
 The table below summarizes the dimensions of each component included in the kit:
 
-| **Component**                  | **Width** | **Length** | **Height** | **Weight** |
-|--------------------------------|-----------|------------|------------|------------|
-| Arduino UNO Q                  | 53.34 mm  | 68.58 mm   | -          | -          |
-| Arduino USB Camera¹            | 40 mm     | 70 mm      | 90 mm      | 105 g      |
+| **Component**                 | **Width** | **Length** | **Height** | **Weight** |
+|-------------------------------|-----------|------------|------------|------------|
+| Arduino UNO Q                 | 53.34 mm  | 68.58 mm   | -          | -          |
+| Arduino USB Camera¹           | 40 mm     | 70 mm      | 90 mm      | 105 g      |
 | Arduino USB-C Hub (8-in-1)²   | 27.8 mm   | 119 mm     | 16 mm      | 60 g       |
 | Arduino Modulino Buttons³     | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
 | Arduino Modulino Buzzer³      | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
@@ -503,7 +503,7 @@ The table below summarizes the dimensions of each component included in the kit:
 
 ² Dimensions refer to the hub body only. The attached cable is 175 mm long.
 
-³ The Arduino Modulino® nodes share a common form factor with a board thickness of 1.6 mm (±0.2 mm) and four mounting holes of ⌀ 3.2 mm, spaced 16 mm vertically and 32 mm horizontally.
+³ The Arduino Modulino nodes share a common form factor with a board thickness of 1.6 mm (±0.2 mm) and four mounting holes of ⌀ 3.2 mm, spaced 16 mm vertically and 32 mm horizontally.
 
 ⁴ Cable diameter is ⌀ 4.5 mm (±0.15 mm).
 
@@ -512,14 +512,14 @@ The table below summarizes the dimensions of each component included in the kit:
 The Arduino UNO Q Discovery Kit +AI consists of multiple individual Arduino products, each of which complies with specific regulations and certifications. For detailed product compliance information, please refer to the corresponding datasheets of each component included in the kit:
 
 - [Arduino UNO Q Documentation](https://docs.arduino.cc/hardware/uno-q/) **[1]**
-- [Arduino Modulino® Buttons Documentation](https://docs.arduino.cc/hardware/modulino-buttons/) **[2]**
-- [Arduino Modulino® Buzzer Documentation](https://docs.arduino.cc/hardware/modulino-buzzer/) **[3]**
-- [Arduino Modulino® Thermo Documentation](https://docs.arduino.cc/hardware/modulino-thermo/) **[4]**
-- [Arduino Modulino® Movement Documentation](https://docs.arduino.cc/hardware/modulino-movement/) **[5]**
-- [Arduino Modulino® Light Documentation](https://docs.arduino.cc/hardware/modulino-light/) **[6]**
+- [Arduino Modulino Buttons Documentation](https://docs.arduino.cc/hardware/modulino-buttons/) **[2]**
+- [Arduino Modulino Buzzer Documentation](https://docs.arduino.cc/hardware/modulino-buzzer/) **[3]**
+- [Arduino Modulino Thermo Documentation](https://docs.arduino.cc/hardware/modulino-thermo/) **[4]**
+- [Arduino Modulino Movement Documentation](https://docs.arduino.cc/hardware/modulino-movement/) **[5]**
+- [Arduino Modulino Light Documentation](https://docs.arduino.cc/hardware/modulino-light/) **[6]**
 - [Arduino USB Camera Documentation](https://docs.arduino.cc/hardware/usb-camera/) **[7]**
-- [Arduino USB-C® Hub (8 in 1) Documentation](https://docs.arduino.cc/hardware/usb-c-hub/) **[8]**
-- [Arduino USB-C® Cable (24-pin) Documentation](https://docs.arduino.cc/hardware/usb-c-cable/) **[9]**
+- [Arduino USB-C Hub (8-in-1) Documentation](https://docs.arduino.cc/hardware/usb-c-hub/) **[8]**
+- [Arduino USB-C Cable (24-pin) Documentation](https://docs.arduino.cc/hardware/usb-c-cable/) **[9]**
 
 ## FCC Caution
 
@@ -544,14 +544,14 @@ The components of the Arduino UNO Q Discovery Kit +AI are subject to individual 
 | **No.** | **Reference**                                 | **Link**                                              |
 |---------|-----------------------------------------------|-------------------------------------------------------|
 | 1       | Arduino UNO Q Documentation                   | https://docs.arduino.cc/hardware/uno-q/               |
-| 2       | Arduino Modulino® Buttons Documentation       | https://docs.arduino.cc/hardware/modulino-buttons/    |
-| 3       | Arduino Modulino® Buzzer Documentation        | https://docs.arduino.cc/hardware/modulino-buzzer/     |
-| 4       | Arduino Modulino® Thermo Documentation        | https://docs.arduino.cc/hardware/modulino-thermo/     |
-| 5       | Arduino Modulino® Movement Documentation      | https://docs.arduino.cc/hardware/modulino-movement/   |
-| 6       | Arduino Modulino® Light Documentation         | https://docs.arduino.cc/hardware/modulino-light/      |
+| 2       | Arduino Modulino Buttons Documentation        | https://docs.arduino.cc/hardware/modulino-buttons/    |
+| 3       | Arduino Modulino Buzzer Documentation         | https://docs.arduino.cc/hardware/modulino-buzzer/     |
+| 4       | Arduino Modulino Thermo Documentation         | https://docs.arduino.cc/hardware/modulino-thermo/     |
+| 5       | Arduino Modulino Movement Documentation       | https://docs.arduino.cc/hardware/modulino-movement/   |
+| 6       | Arduino Modulino Light Documentation          | https://docs.arduino.cc/hardware/modulino-light/      |
 | 7       | Arduino USB Camera Documentation              | https://docs.arduino.cc/hardware/usb-camera/          |
-| 8       | Arduino USB-C® Hub (8 in 1) Documentation     | https://docs.arduino.cc/hardware/usb-c-hub/           |
-| 9       | Arduino USB-C® Cable (24-pin) Documentation   | https://docs.arduino.cc/hardware/usb-c-cable/         |
+| 8       | Arduino USB-C Hub (8-in-1) Documentation      | https://docs.arduino.cc/hardware/usb-c-hub/           |
+| 9       | Arduino USB-C Cable (24-pin) Documentation    | https://docs.arduino.cc/hardware/usb-c-cable/         |
 | 10      | Arduino App Lab                               | https://docs.arduino.cc/software/app-lab/             |
 | 11      | Arduino IDE (Desktop)                         | https://www.arduino.cc/en/software                    |
 | 12      | Arduino UNO Q Discovery Kit +AI Documentation | https://docs.arduino.cc/hardware/uno-q-discovery-kit/ |
@@ -564,4 +564,4 @@ The components of the Arduino UNO Q Discovery Kit +AI are subject to individual 
 
 | **Date**   | **Revision** | **Changes**   |
 |------------|--------------|---------------|
-| 08/09/2026 | 1            | First release |
+| 22/01/2027 | 1            | First release |
