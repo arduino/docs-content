@@ -1063,7 +1063,7 @@ Visit the [VENTUNO Q MIPI-CSI Camera Guide](/tutorials/ventuno-q/mipi-csi-camera
 
 <Alert type="info">
 
-**Note:** Currently, only the IMX577 camera module is supported.
+**Note:** The following camera sensors are currently supported: **IMX577** and **IMX219** (2-lane and 4-lane variants). See the [MIPI-CSI Camera Guide](/tutorials/ventuno-q/mipi-csi-camera#compatible-camera-modules) for the supported resolutions of each sensor.
 
 </Alert>
 
@@ -1091,6 +1091,15 @@ sudo apt upgrade -y
 sudo apt install gstreamer1.0-plugins-qcom -y
 ```
 
+If you already installed the camera support before, the `apt upgrade` step updates it to the latest version (required for IMX219 support). Then reload the camera driver and restart the camera server, or simply reboot the board:
+
+```bash
+sudo systemctl stop cam-server
+sudo modprobe -r camera_qcs8300
+sudo modprobe camera_qcs8300
+sudo systemctl start cam-server
+```
+
 Connect the camera to your board, and **reboot** the board after the installation. Then open a new shell on the board, and run:
 
 ```bash
@@ -1107,7 +1116,7 @@ You should see something akin to:
 [   28.688703] CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1250: Probe failed for cmk_imx577 slot:27, slave_addr:0x34, sensor_id:0x577
 ```
 
-Look for the `Probe success` line (in this case, the 4th entry).
+Look for the `Probe success` line (in this case, the 4th entry). The sensor name in this line shows which camera was detected, for example `cmk_imx577` for an IMX577 or `rpi_imx219` for an IMX219.
 
 This means the camera is identified and is working.
 
@@ -1115,11 +1124,25 @@ This means the camera is identified and is working.
 
 With the above steps completed, we can now test out recording a video stream.
 
-Run the following command. This will start a recording. End the recording with `CTRL + C`. The video file will be found in the same directory the command was run from (or if specified differently with the `location` flag).
+Run the command for your camera sensor. This will start a recording. End the recording with `CTRL + C`, and wait for the `Freeing pipeline ...` message. The video file will be found in the same directory the command was run from (or if specified differently with the `location` flag).
+
+**IMX577 (4K):**
 
 ```bash
 gst-launch-1.0 -e qtiqmmfsrc camera=0 name=camsrc video_0::type=preview ! video/x-raw,format=NV12_Q08C,width=3840,height=2160,framerate=30/1,interlace-mode=progressive,colorimetry=bt601 ! queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! h264parse ! mp4mux ! queue ! filesink location=capture.mp4
 ```
+
+**IMX219 (720p):**
+
+```bash
+gst-launch-1.0 -e qtiqmmfsrc camera=0 ! video/x-raw,format=NV12,width=1280,height=720,framerate=30/1 ! queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! queue ! h264parse ! mp4mux ! queue ! filesink location=capture.mp4
+```
+
+<Alert type="warning">
+
+Only request resolutions supported by your sensor. For example, the IMX219 does not support 1920x1080: the pipeline hangs with an `un-recovarable error`, and a reboot may be needed to recover the camera.
+
+</Alert>
 
 ### Live Stream on Board
 
@@ -1163,9 +1186,14 @@ else:
     )
     _SINK = "fakesink name=sink sync=false"
 
+# Capture resolution. 1280x720 works with all supported sensors.
+# An IMX577 can also use 1920x1080. The IMX219 does NOT support 1920x1080.
+WIDTH = 1280
+HEIGHT = 720
+
 PIPELINE_DESC = (
     "qtiqmmfsrc camera=0 name=camsrc video_0::type=preview ! "
-    "video/x-raw,format=NV12_Q08C,width=1920,height=1080,framerate=30/1,"
+    f"video/x-raw,format=NV12_Q08C,width={WIDTH},height={HEIGHT},framerate=30/1,"
     "interlace-mode=progressive,colorimetry=bt601 ! "
     "queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! h264parse ! "
     "v4l2h264dec ! video/x-raw,format=NV12 ! "

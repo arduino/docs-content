@@ -23,9 +23,18 @@ This guide covers how to connect, detect and stream video from a **MIPI-CSI came
 
 ![VENTUNO Q MIPI / CSI connector](assets/ventuno-camera-connector.png)
 
+## Compatible Camera Modules
+
+The following camera sensors are currently supported and tested on the VENTUNO Q:
+
+| Sensor | Example module                                                                                                | Sensor name in `dmesg` | Tested resolution (30 fps) |
+| ------ | ------------------------------------------------------------------------------------------------------------- | ---------------------- | -------------------------- |
+| IMX577 | [Arducam IMX577 Mini](https://www.arducam.com/arducam-imx577-mini-camera-module-for-qualcomm-rb3g2.html)      | `cmk_imx577`           | Up to 3840x2160            |
+| IMX219 | IMX219-based modules (2-lane and 4-lane variants)                                                             | `rpi_imx219`           | 1280x720                   |
+
 <Alert type="info">
 
-**Note:** Currently, only the IMX577 camera module is supported.
+**Note:** Support for the IMX219 sensor requires the latest version of the camera packages. If you installed the camera support before, follow the steps in [Update an Existing Installation](#update-an-existing-installation).
 
 </Alert>
 
@@ -59,7 +68,7 @@ The camera hardware is managed by a single background service, `cam-server` (the
 
 - [Arduino® VENTUNO™ Q](https://store.arduino.cc/products/ventuno-q) (1x)
 - [Arduino® USB-C Power Supply (65W)](https://store.arduino.cc/products/usb-c-power-supply-65w) (1x)
-- MIPI-CSI camera module based on the IMX577 sensor, such as the [Arducam IMX577 Mini](https://www.arducam.com/arducam-imx577-mini-camera-module-for-qualcomm-rb3g2.html) (1x)
+- MIPI-CSI camera module based on a [compatible sensor](#compatible-camera-modules) (IMX577 or IMX219) (1x)
 - HDMI display + cable (only required for the [Local Display Stream](#local-display-stream) section)
 - A second computer or phone on the same network as the VENTUNO Q (only required for the [VLC Stream](#vlc-stream-rtsp) and [Browser Stream](#browser-stream-mjpeg) sections)
 
@@ -115,7 +124,7 @@ For more alternatives to remotely access your board, please see the [VENTUNO Q U
 
 </Alert>
 
-Connect your IMX577-based camera module to any of the three CAMERA connectors (CAMERA0, CAMERA1 or CAMERA2), making sure the flex cable's contacts face the correct direction as indicated by the connector's latch. Once connected, power on the board.
+Connect your [compatible camera module](#compatible-camera-modules) to any of the three CAMERA connectors (CAMERA0, CAMERA1 or CAMERA2), making sure the flex cable's contacts face the correct direction as indicated by the connector's latch. Once connected, power on the board.
 
 ## Install GStreamer
 
@@ -134,6 +143,30 @@ Reboot the board after the installation:
 ```bash
 sudo reboot
 ```
+
+### Update an Existing Installation
+
+If you have already installed the camera support on your board, update the packages to get support for the latest camera sensors:
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+```
+
+Then reload the camera kernel module and restart the camera server:
+
+```bash
+sudo systemctl stop cam-server
+sudo modprobe -r camera_qcs8300
+sudo modprobe camera_qcs8300
+sudo systemctl start cam-server
+```
+
+<Alert type="info">
+
+If the module reload fails (for example `modprobe: FATAL: Module camera_qcs8300 is in use`), or the camera is not detected afterwards, reboot the board with `sudo reboot` instead. A reboot always loads the updated camera stack cleanly.
+
+</Alert>
 
 ## Detect the Camera
 
@@ -155,9 +188,38 @@ You should see something akin to:
 
 Look for the `Probe success` line (in this case, the 4th entry). This means the camera is identified and is working.
 
+The sensor name in the `Probe success` line tells you which camera was detected. For example, an IMX219 camera module shows up as:
+
+```bash
+[   27.117409] CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1290: Probe success for rpi_imx219 slot:24,slave_addr:0x20,sensor_id:0x219
+```
+
 <Alert type="note">
 
-The `Probe failed` lines are expected. The kernel scans several sensor driver slots before finding the one that matches your connected camera, only the `Probe success` line confirms a working connection.
+The `Probe failed` lines are expected. The kernel scans several sensor driver slots, for every supported sensor, before finding the one that matches your connected camera, only the `Probe success` line confirms a working connection.
+
+</Alert>
+
+<Alert type="warning">
+
+If the output contains a line with `kobject_add_internal failed ... with -EEXIST`, the camera driver is in a faulty state (typically after a crash or an incomplete module reload). Reboot the board with `sudo reboot` before continuing.
+
+</Alert>
+
+## Supported Resolutions
+
+The camera is configured through the **caps filter** in each GStreamer pipeline (for example `video/x-raw,format=NV12,width=1280,height=720,framerate=30/1`). The resolution you request must be one the sensor supports, as requesting an unsupported resolution does not produce a clean error. Instead, the pipeline typically hangs or the camera server crashes, and a reboot may be needed to recover (see [Troubleshooting](#pipeline-hangs-or-un-recoverable-error)).
+
+| Sensor | Recommended caps                                              | Notes                                                                                     |
+| ------ | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| IMX577 | `width=1920,height=1080,framerate=30/1` or `width=3840,height=2160,framerate=30/1` | 1280x720 can also be used.                                           |
+| IMX219 | `width=1280,height=720,framerate=30/1`                        | Both `NV12` and `NV12_Q08C` formats can be used. **1920x1080 is not supported**, and causes the camera to stop with an `un-recovarable error`. |
+
+The scripts in this guide are set to **1280x720** by default, which works with all supported sensors. If you use an IMX577, you can increase the resolution by changing the `WIDTH` and `HEIGHT` values at the top of each script.
+
+<Alert type="info">
+
+When using more than one camera, the `camera=N` index does not necessarily match the physical connector number. Run `journalctl -b -u cam-server --no-pager | grep sensorName` to see which sensor is assigned to each camera index (`cameraId`).
 
 </Alert>
 
@@ -165,15 +227,31 @@ The `Probe failed` lines are expected. The kernel scans several sensor driver sl
 
 To test the camera, we can record a video stream sample, and save it locally.
 
-Run the following command, which will start a recording. End the recording with `CTRL + C`. The video file will be found in the same directory the command was run from (or in a different location if specified with the `location` flag).
+Run the command for your camera sensor, which will start a recording. End the recording with `CTRL + C`. The video file will be found in the same directory the command was run from (or in a different location if specified with the `location` flag).
+
+**IMX577 (4K):**
 
 ```bash
 gst-launch-1.0 -e qtiqmmfsrc camera=0 name=camsrc video_0::type=preview ! video/x-raw,format=NV12_Q08C,width=3840,height=2160,framerate=30/1,interlace-mode=progressive,colorimetry=bt601 ! queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! h264parse ! mp4mux ! queue ! filesink location=capture.mp4
 ```
 
+**IMX219 (720p):**
+
+```bash
+gst-launch-1.0 -e qtiqmmfsrc camera=0 ! video/x-raw,format=NV12,width=1280,height=720,framerate=30/1 ! queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! queue ! h264parse ! mp4mux ! queue ! filesink location=capture.mp4
+```
+
+Always stop the recording with `CTRL + C` and wait for the `Freeing pipeline ...` message. The `-e` flag makes GStreamer finish the file properly when you press `CTRL + C`, otherwise the MP4 file cannot be played.
+
 <Alert type="info">
 
-The `camera=0` parameter selects CAMERA0. Use `camera=1` or `camera=2` to record from CAMERA1 or CAMERA2 instead.
+To record a fixed duration instead (for example 10 seconds), prefix the command with `timeout -s INT 10`. The `-s INT` part is required: it sends the same signal as `CTRL + C`. A plain `timeout 10` stops the recording without finishing the file, leaving it unplayable.
+
+</Alert>
+
+<Alert type="info">
+
+The `camera=0` parameter selects the first detected camera. Use `camera=1` or `camera=2` to record from additional cameras instead.
 
 </Alert>
 
@@ -261,9 +339,14 @@ else:
     )
     _SINK = "fakesink name=sink sync=false"
 
+# Capture resolution. 1280x720 works with all supported sensors.
+# An IMX577 can also use 1920x1080. The IMX219 does NOT support 1920x1080.
+WIDTH = 1280
+HEIGHT = 720
+
 PIPELINE_DESC = (
     "qtiqmmfsrc camera=0 name=camsrc video_0::type=preview ! "
-    "video/x-raw,format=NV12_Q08C,width=1920,height=1080,framerate=30/1,"
+    f"video/x-raw,format=NV12_Q08C,width={WIDTH},height={HEIGHT},framerate=30/1,"
     "interlace-mode=progressive,colorimetry=bt601 ! "
     "queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! h264parse ! "
     "v4l2h264dec ! video/x-raw,format=NV12 ! "
@@ -409,12 +492,17 @@ from gi.repository import Gst, GstRtspServer, GLib
 RTSP_PORT = "8554"
 RTSP_MOUNT = "/test"
 
+# Capture resolution. 1280x720 works with all supported sensors.
+# An IMX577 can also use 1920x1080. The IMX219 does NOT support 1920x1080.
+WIDTH = 1280
+HEIGHT = 720
+
 # Same qtiqmmfsrc capture + hardware h264 encode as camera_test.py, but
 # payloaded as RTP instead of decoded back to a local waylandsink — the
 # remote client does its own decoding.
 PIPELINE_DESC = (
     "qtiqmmfsrc camera=0 name=camsrc video_0::type=preview ! "
-    "video/x-raw,format=NV12_Q08C,width=1920,height=1080,framerate=30/1,"
+    f"video/x-raw,format=NV12_Q08C,width={WIDTH},height={HEIGHT},framerate=30/1,"
     "interlace-mode=progressive,colorimetry=bt601 ! "
     "queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! h264parse ! "
     "rtph264pay name=pay0 pt=96"
@@ -483,6 +571,8 @@ hostname -I
 2. Enter the stream URL `rtsp://<board-ip>:8554/test`, replacing `<board-ip>` with your board's IP address, and click **Open**:
 
    ![VLC playing the RTSP camera stream](assets/cam-vlc-access-2.png)
+
+The camera only starts when the first client connects, so the first second of the stream may look distorted (color banding or wrong colors) while the camera adjusts its exposure and white balance. The image settles after a moment.
 
 <Alert type="info">
 
@@ -554,11 +644,15 @@ HTTP_PORT = 8080
 BOUNDARY = "frame"
 
 # qtiqmmfsrc's video pad can emit hardware-encoded JPEG directly — no
-# software jpegenc/videoconvert needed. Lower resolution/framerate than the
-# H264 pipeline since each MJPEG frame is a full independent JPEG.
+# software jpegenc/videoconvert needed. Lower framerate than the H264
+# pipelines since each MJPEG frame is a full independent JPEG.
+# 1280x720 works with all supported sensors.
+WIDTH = 1280
+HEIGHT = 720
+
 PIPELINE_DESC = (
     "qtiqmmfsrc camera=0 name=camsrc video_0::type=preview ! "
-    "image/jpeg,width=1280,height=720,framerate=15/1 ! "
+    f"image/jpeg,width={WIDTH},height={HEIGHT},framerate=15/1 ! "
     "appsink name=sink emit-signals=true max-buffers=1 drop=true sync=false"
 )
 
@@ -695,9 +789,41 @@ You can also embed the stream in a web page with a plain `<img>` tag:
 
 If you cannot find a `Probe success` line, verify that:
 
-- The camera module is based on the IMX577 sensor. Other sensors are not currently supported (more modules will be added)
+- The camera module is based on one of the [compatible sensors](#compatible-camera-modules). Other sensors are not currently supported (more modules will be added)
 - The flex cable is fully inserted and locked in the connector's latch. Note that even the slightest misalignment may be enough for a faulty connection. Also, ensure the orientation of the cable is correct.
 - The board was rebooted **after** installing `gstreamer1.0-plugins-qcom`.
+- The camera packages are up to date. Support for the IMX219 was added in a later package version, see [Update an Existing Installation](#update-an-existing-installation).
+
+### Pipeline Hangs or "Un-Recoverable Error"
+
+If a pipeline or script prints `Camera device encountered an un-recovarable error`, or gets stuck without producing any video, the requested resolution is most likely not supported by your sensor. For example, the IMX219 does not support 1920x1080. Check the [Supported Resolutions](#supported-resolutions) table and adjust the caps (or the `WIDTH` / `HEIGHT` values in the scripts).
+
+After such an error, the camera stack is often left in a faulty state, and following pipelines may also hang. To recover, try the following steps in order:
+
+1. Restart the camera server:
+
+   ```bash
+   sudo systemctl restart cam-server
+   ```
+
+2. If the camera still does not work, reload the camera kernel module:
+
+   ```bash
+   sudo systemctl stop cam-server
+   sudo modprobe -r camera_qcs8300
+   sudo modprobe camera_qcs8300
+   sudo systemctl start cam-server
+   ```
+
+3. If the problem persists, reboot the board. This always restores the camera stack to a clean state:
+
+   ```bash
+   sudo reboot
+   ```
+
+### Recorded MP4 File Cannot Be Played
+
+The recording was stopped without finishing the file. Stop recordings with `CTRL + C` (and keep the `-e` flag in the command), or use `timeout -s INT <seconds>` for fixed-length recordings. A plain `timeout` or `kill` stops the pipeline without writing the end of the file.
 
 ### Local Stream Shows a Black Screen
 
