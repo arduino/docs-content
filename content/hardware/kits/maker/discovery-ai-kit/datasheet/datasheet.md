@@ -385,12 +385,12 @@ The table below summarizes the operating and storage temperature ranges of each 
 |-----------------------------|-------------------|-------------------|-----------------|-----------------|----------|
 | Arduino UNO Q               | -10               | 60                | -               | -               | °C       |
 | Arduino USB Camera          | 0                 | 70                | -20             | 75              | °C       |
-| Arduino USB-C® Hub (8 in 1) | 0                 | 50                | -20             | 60              | °C       |
-| Arduino Modulino® Buttons   | -40               | 85                | -               | -               | °C       |
-| Arduino Modulino® Buzzer    | -40               | 85                | -               | -               | °C       |
-| Arduino Modulino® Thermo    | -40               | 125               | -               | -               | °C       |
-| Arduino Modulino® Movement  | -40               | 85                | -               | -               | °C       |
-| Arduino Modulino® Light     | -30               | 70                | -               | -               | °C       |
+| Arduino USB-C Hub (8 in 1) | 0                 | 50                | -20             | 60              | °C       |
+| Arduino Modulino Buttons   | -40               | 85                | -               | -               | °C       |
+| Arduino Modulino Buzzer    | -40               | 85                | -               | -               | °C       |
+| Arduino Modulino Thermo    | -40               | 125               | -               | -               | °C       |
+| Arduino Modulino Movement  | -40               | 85                | -               | -               | °C       |
+| Arduino Modulino Light     | -30               | 70                | -               | -               | °C       |
 
 The kit-level temperature range is set by the Arduino USB-C® Hub (8 in 1), which has the narrowest operating and storage ranges among the included components.
 
