@@ -409,7 +409,7 @@ The table below summarizes the typical current consumption of the peripherals in
 | Arduino Modulino Light    | 0.2                 | -                   | Active measurement                  | mA       |
 
 > [!NOTE]
-> **Note:** The Arduino Modulino® nodes are powered by the Arduino UNO Q through the Qwiic chain and do not require a separate supply.
+> **Note:** The Arduino Modulino nodes are powered by the UNO Q through the Qwiic chain and do not require a separate supply.
 
 > [!WARNING]
 > **Important Note:** Over USB Power Delivery, the Arduino UNO Q requests a 5 V at 3 A contract only and does not request higher-voltage profiles. Use a supply and cable rated for 5 V at 3 A to avoid undervoltage during short activity peaks such as wireless bursts or display initialization.
