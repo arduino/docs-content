@@ -400,13 +400,13 @@ The table below summarizes the typical current consumption of the peripherals in
 |----------------------------|---------------------|---------------------|-------------------------------------|----------|
 | Arduino USB Camera         | 250                 | 290                 | LED ring light off                  | mA       |
 | Arduino USB Camera         | 410                 | 450                 | LED ring light on                   | mA       |
-| Arduino Modulino® Buttons  | 3.4                 | -                   | Microcontroller idle, LEDs off      | mA       |
-| Arduino Modulino® Buttons  | 10.9                | -                   | Microcontroller idle, three LEDs on | mA       |
-| Arduino Modulino® Buzzer   | 6.4                 | -                   | Buzzer active                       | mA       |
-| Arduino Modulino® Thermo   | 0.0244              | -                   | 14-bit resolution at 3.3 V          | mA       |
-| Arduino Modulino® Movement | 0.17                | -                   | Accelerometer                       | mA       |
-| Arduino Modulino® Movement | 0.55                | -                   | Gyroscope                           | mA       |
-| Arduino Modulino® Light    | 0.2                 | -                   | Active measurement                  | mA       |
+| Arduino Modulino Buttons  | 3.4                 | -                   | Microcontroller idle, LEDs off      | mA       |
+| Arduino Modulino Buttons  | 10.9                | -                   | Microcontroller idle, three LEDs on | mA       |
+| Arduino Modulino Buzzer   | 6.4                 | -                   | Buzzer active                       | mA       |
+| Arduino Modulino Thermo   | 0.0244              | -                   | 14-bit resolution at 3.3 V          | mA       |
+| Arduino Modulino Movement | 0.17                | -                   | Accelerometer                       | mA       |
+| Arduino Modulino Movement | 0.55                | -                   | Gyroscope                           | mA       |
+| Arduino Modulino Light    | 0.2                 | -                   | Active measurement                  | mA       |
 
 > [!NOTE]
 > **Note:** The Arduino Modulino® nodes are powered by the Arduino UNO Q through the Qwiic chain and do not require a separate supply.
