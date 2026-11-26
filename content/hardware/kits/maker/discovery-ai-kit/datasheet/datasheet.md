@@ -491,13 +491,13 @@ The table below summarizes the dimensions of each component included in the kit:
 |--------------------------------|-----------|------------|------------|------------|
 | Arduino UNO Q                  | 53.34 mm  | 68.58 mm   | -          | -          |
 | Arduino USB Camera¹            | 40 mm     | 70 mm      | 90 mm      | 105 g      |
-| Arduino USB-C® Hub (8 in 1)²   | 27.8 mm   | 119 mm     | 16 mm      | 60 g       |
-| Arduino Modulino® Buttons³     | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
-| Arduino Modulino® Buzzer³      | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
-| Arduino Modulino® Thermo³      | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
-| Arduino Modulino® Movement³    | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
-| Arduino Modulino® Light³       | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
-| Arduino USB-C® Cable (24-pin)⁴ | -         | 1000 mm    | -          | 37 g       |
+| Arduino USB-C Hub (8-in-1)²   | 27.8 mm   | 119 mm     | 16 mm      | 60 g       |
+| Arduino Modulino Buttons³     | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
+| Arduino Modulino Buzzer³      | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
+| Arduino Modulino Thermo³      | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
+| Arduino Modulino Movement³    | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
+| Arduino Modulino Light³       | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
+| Arduino USB-C Cable (24-pin)⁴ | -         | 1000 mm    | -          | 37 g       |
 
 ¹ Dimensions refer to the camera body only, excluding the USB-A cable. The included USB-A cable is 1 m long.
 
