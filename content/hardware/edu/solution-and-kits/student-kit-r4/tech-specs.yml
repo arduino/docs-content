@@ -1,0 +1,49 @@
+Arduino Student Kit R4:
+  Name: Arduino® Student Kit R4
+  SKU: AKX00086
+  Intended for: Self-directed learning and homeschooling
+  Recommended use: 1 kit per 1-2 students
+Arduino Education Starter Kit R4:
+  Name: Arduino® Education Starter Kit R4
+  SKU: AKX00087
+  Intended for: Classroom use
+  Contents: 4x Arduino Student Kit R4 component sets, storage box for each work group
+  Recommended use: 1 kit per 8+ students
+Board:
+  Name: Arduino® UNO R4 Minima
+  SKU: ABX00080
+  Microcontroller: Renesas RA4M1 (Arm® Cortex®-M4)
+Learning:
+  Course: 9 step-by-step lessons, 2 open-ended projects
+  Programming language: Arduino C++
+  Course languages: EN, ES, DE, HR, IT, FR, ZH, PT, TH
+  Target audience: 11+
+  Certification: Arduino Junior Certification (recommended age 14+)
+Components (per Arduino Student Kit R4):
+  Arduino UNO R4 Minima: 1x
+  USB-C® cable: 1x
+  Board mounting base: 1x
+  Multimeter: 1x
+  9V battery snap: 1x
+  9V battery: 1x
+  LEDs (5 red, 5 green, 5 yellow, 5 blue): 20x
+  Resistors (470 Ω): 5x
+  Resistors (560 Ω): 5x
+  Resistors (1 kΩ): 1x
+  Resistors (4.7 kΩ): 2x
+  Resistors (10 kΩ): 1x
+  Breadboard (400 points): 1x
+  Small servo motor: 1x
+  Potentiometers (10 kΩ): 2x
+  Knob potentiometers: 2x
+  Capacitors (100 µF): 2x
+  Solid core jumper wires: Included
+  Pushbuttons: 5x
+  Phototransistor: 1x
+  Temperature sensor: 1x
+  Piezo: 1x
+  Jumper wire (black): 1x
+  Jumper wire (red): 1x
+  Jumper wire female to male (red): 1x
+  Jumper wire female to male (black): 1x
+  Nuts and bolts: 3x
