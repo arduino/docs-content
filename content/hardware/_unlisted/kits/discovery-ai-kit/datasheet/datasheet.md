@@ -1,6 +1,6 @@
 ---
 identifier: AKX00082
-title: Arduino® UNO Q Discovery Kit +AI
+title: Arduino® UNO™ Q Discovery Kit +AI
 type: maker
 author: Taddy Ho Chung
 ---
@@ -21,13 +21,11 @@ Edge AI education, STEM and STEAM curriculum delivery, vocational and technical 
 
 ## Application Examples
 
-The Arduino UNO Q Discovery Kit +AI is designed to teach and apply edge AI in classrooms, vocational training, and professional upskilling. With Linux and real-time control on a single board, plus a curriculum aligned with international standards, this kit lets educators guide learners from basic digital literacy to deployed AI applications on the same hardware.
+The Arduino UNO Q Discovery Kit +AI is designed to teach and apply edge AI in classrooms, vocational training, and professional upskilling. With Linux and real-time control on a single board, plus a curriculum aligned with international standards, this kit lets educators guide learners from their first steps into machine learning to deployed AI applications on the same hardware.
 
 Discover how the Arduino UNO Q Discovery Kit +AI can support your teaching and development work through the following application examples:
 
 - **Edge AI Applications**: Deploy face detection, person classification, sound recognition, anomaly detection, image classification, and keyword spotting, all running on the device in a school environment.
-
-- **Primary Education and Digital Literacy**: Teach basic computer operations, guided block-based programming, netiquette, hands-on computing tasks, simple Arduino input and output activities with LEDs, buttons, and sensors, and the creation of simple web pages and JavaScript applications.
 
 - **Secondary School and University**: Move learners from browsing the web to building it, integrating Arduino sensors into small web dashboards, training compact machine learning models directly on the device, deploying object detection or sensor-fusion AI, and building embedded systems with real-time constraints.
 
@@ -286,6 +284,8 @@ Below is a summary of the most important technical specifications of the Arduino
 ### AI Curriculum
 
 The Arduino UNO Q Discovery Kit +AI includes access to a structured AI curriculum hosted on the Arduino courses platform **[13]**, designed to help you master edge AI. The core AI curriculum is designed for secondary school.
+
+The learning path includes 30+ hours of structured content, with lessons and practical lab hours kept separate for easy integration into different institutional frameworks.
 
 The core curriculum is organized into nine modules. It starts with getting started with the kit and edge AI fundamentals, then covers machine learning, neural networks, computer vision, audio classification, and generative AI, and closes with capstone projects that integrate skills from all modules.
 
