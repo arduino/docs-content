@@ -1,0 +1,75 @@
+---
+title: 'MCP: Tools Reference'
+description: The tools the Arduino Cloud MCP server exposes to your AI assistant, grouped by resource, plus guidance on hardware commands and deletions.
+tags: [Arduino Cloud, MCP, AI, Developer]
+author: Karl Söderby
+---
+
+A tool is an operation your AI assistant can run on your behalf through the Arduino® Cloud MCP server. You normally use natural-language requests; the names below help you understand the actions shown by your client's approval interface. Tool availability can vary by client or session.
+
+- [Devices, Things, and Spaces](#devices-things-and-spaces)
+- [Current Values and History](#current-values-and-history)
+- [Dashboards and Widgets](#dashboards-and-widgets)
+- [Alerts and Notifications](#alerts-and-notifications)
+- [Help and Reference](#help-and-reference)
+
+## Devices, Things, and Spaces
+
+| Tool | What it does for you |
+|---|---|
+| `list_organizations` | Lists the Spaces you can access and your roles in each. Can also list members to help select notification recipients. Member email addresses are not returned; minors are counted without being individually listed. |
+| `list_devices` | Finds devices and their associated Things. Can include online or offline status when requested. |
+| `manage_device` | Updates an existing device's name, board identifier, serial number, connection type, or tags. It does not create or delete devices. Replacing tags replaces the entire tag set. |
+| `list_things` | Finds Things and their attached devices, with optional variable details and last reported values. Things can exist without an attached device. |
+| `get_thing_properties` | Shows a Thing's variables, their configuration, and their last known values. "Properties" is the API term for Cloud variables. |
+| `manage_thing` | Creates, clones, updates, or deletes Things and manages their variables. A clone copies variables, timezone, webhook settings, tags, and the sketch when present, but has no attached device. Replacing tags replaces the entire tag set. |
+
+## Current Values and History
+
+| Tool | What it does for you |
+|---|---|
+| `get_property_last_value` | Retrieves the last known value of selected variables in a Thing. A last known value may be older than the current time, particularly if the device is offline. |
+| `get_property_history` | Retrieves historical readings from a Thing for trends or investigation, with aggregation or raw readings. Resolution, query windows, and completeness follow the limits described in [Analyze Historical Data](/arduino-cloud/developer-tools/mcp-overview#analyze-historical-data). |
+| `set_variable_values` | Sends values to read-write variables, such as a switch or target temperature. Accepts numeric, boolean, and text values within the variable's configured limits; structured values such as colors, locations, and schedules are not supported. Commands can affect physical hardware; see [Review Hardware Commands and Deletions](#review-hardware-commands-and-deletions). |
+
+## Dashboards and Widgets
+
+| Tool | What it does for you |
+|---|---|
+| `list_dashboards` | Lists dashboards and can include their pages, widgets, and variable links for review or editing. |
+| `manage_dashboard` | Creates a dashboard, optionally with its initial widgets, renames it, or deletes it. Creation returns a link you can open. It cannot move a dashboard between Spaces. |
+| `manage_widget` | Adds, edits, deletes, or changes variable links for widgets on an existing dashboard. Supports multiple edits in one update. Replacing widget options or variable links replaces the corresponding complete set; an empty variable list unlinks the widget. Advanced Chart, Advanced Map, and Image Map require the corresponding plan entitlement. |
+
+## Alerts and Notifications
+
+| Tool | What it does for you |
+|---|---|
+| `list_triggers` | Lists configured alerts, whether they are active, what they watch, and their notification actions. |
+| `manage_trigger` | Creates, updates, or deletes a notification trigger for supported variable changes or device connectivity. Each trigger watches one source type. Replacing notification actions replaces all of them; updates recreate action IDs, so previous IDs should not be reused. An unrecognized recipient prevents the change from being applied. |
+
+## Help and Reference
+
+| Tool | What it does for you |
+|---|---|
+| `describe_capabilities` | Explains the server's available tools and their current limits. Useful when you ask what the assistant can do or how a particular operation works. |
+| `get_domain_reference` | Provides supported board identifiers and variable types so the assistant can choose valid settings. A board identifier, or FQBN, identifies the board used to build its sketch. |
+| `get_api_spec` | Provides the [Arduino Cloud REST API](/arduino-cloud/developer-tools/rest-api-sdks) reference for API-related questions. Access to this reference does not add executable MCP operations for every documented endpoint, such as firmware uploads. |
+
+## Review Hardware Commands and Deletions
+
+Setting a read-write variable can switch a relay, start a motor, or otherwise affect real hardware. The assistant should name the target variable and value and obtain your confirmation before sending the command. Your client's approval interface and settings may differ.
+
+Values sent together are delivered in a single message, but the device sketch determines how they are applied. An offline device cannot act on a command immediately and may receive the stored value after reconnecting. Reading a matching value back from Cloud does not prove that the hardware received or acted on it; check the device's behavior or an independent feedback reading.
+
+<Alert type="warning">
+
+Deleting a Thing, variable, dashboard, widget, or trigger takes effect immediately and cannot be undone through these MCP tools. Deleting a Thing also removes its variables, and widgets linked to those variables stop showing data. Delete operations check the resource's current name, but the server does not provide an additional confirmation dialog. Review the specific target and consequences before approving deletion.
+
+</Alert>
+
+Arduino Cloud data retrieved through MCP is shared with your chosen AI client to answer your requests. Use a client you trust and review its data-handling policies, especially when working in shared Spaces.
+
+## Related Articles
+
+- [MCP: Overview](/arduino-cloud/developer-tools/mcp-overview)
+- [MCP: Installation](/arduino-cloud/developer-tools/mcp-installation)
