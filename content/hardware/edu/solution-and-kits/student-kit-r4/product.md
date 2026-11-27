@@ -1,13 +1,13 @@
 ---
 title: Student Kit R4 Line
-url_shop: https://store.arduino.cc/products/arduino-student-kit
+url_shop: https://store.arduino.cc/products/student-kit
 primary_button_url: https://studentkit.arduino.cc/
 primary_button_title: Student Kit
 secondary_button_url: https://aesk.arduino.cc/
 secondary_button_title: Education Starter Kit
 sku: [AKX00086, AKX00087]
 useCases: [kits, education]
-releaseDate: 2026-12-02
+releaseDate: 2026-12-03
 isNew: true
 ---
 
