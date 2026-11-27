@@ -35,8 +35,6 @@ Discover how the Arduino UNO Q Discovery Kit +AI can support your teaching and d
 
 - **Research and Prototyping**: Allow engineering and R&D teams to build and test proof-of-concept solutions involving AI, computer vision, or advanced control systems.
 
-- **Institutional Programs**: Support large-scale curriculum adoption in education systems, policy-driven modernization programs in the public sector, and prototyping and technology validation in universities, research institutes, and corporate R&D departments.
-
 ## Features
 
 ### Kit Contents
@@ -283,64 +281,84 @@ Below is a summary of the most important technical specifications of the Arduino
 - Arduino USB-C Cable (24-pin, 1 m) (SKU: TPX00243) (x1)
 - Qwiic cables (x5), one per Arduino Modulino node
 
-### Kit Related Products
-
-- Multi-band Wi-Fi® router
-- Monitor, power supply and other desktop setup equipment
-- Localized keyboard
-- USB peripherals
-- Additional Qwiic modules
-- UNO compatible carrier boards and shields
-- AI licenses, tokens or web service subscriptions
-
 ## Learning Content
 
 ### AI Curriculum
 
-The Arduino UNO Q Discovery Kit +AI includes access to a structured AI curriculum hosted on the Arduino courses platform **[13]**, designed to help you master edge AI. The first release delivers the core AI curriculum, designed for secondary school, with vertical tracks that apply its fundamentals to specific domains planned for future releases.
+The Arduino UNO Q Discovery Kit +AI includes access to a structured AI curriculum hosted on the Arduino courses platform **[13]**, designed to help you master edge AI. The core AI curriculum is designed for secondary school.
 
-The core curriculum targets at least 30 hours of lessons, with practical lab hours counted separately to support integration across different markets.
-
-The core curriculum starts with getting started with the kit and an introduction to edge AI, then covers machine learning, neural networks, computer vision, audio classification, and generative AI, and closes with a set of hands-on projects.
-
-Future releases will add vertical tracks that apply the core material to specific domains:
-
-- Green technology
-- Industrial automation
-- Media, covering text, voice, and sound
-
-Each vertical track will combine theory with projects, allowing learners to apply the core material to a specific AI domain while supporting the verticalization of secondary school and vocational curricula.
-
-Additional content and vertical tracks can be developed on the same hardware, extending the kit's use to subjects not directly related to AI and to year-over-year teaching curricula.
+The core curriculum is organized into nine modules. It starts with getting started with the kit and edge AI fundamentals, then covers machine learning, neural networks, computer vision, audio classification, and generative AI, and closes with capstone projects that integrate skills from all modules.
 
 ### Curriculum Alignment
 
-The following first release modules show how the lessons map to curriculum frameworks:
+Each module of the core curriculum maps to the CSTA and NGSS curriculum frameworks as follows:
 
-#### A1: Digital Citizenship and Humans and AI
- 
-- **CSTA**: 1A-CS-01, 1A-AP-08, 1A-IC-16, 1A-IC-18
-- **NGSS**: K-ESS3-1, K-ESS3-3, K-2-ETS1-1
-- **ISTE**: 1 Digital Citizen, 3 Knowledge Constructor, 5 Computational Thinker
-- **UK Key Stage**: KS1 Computing (Digital Literacy, Online Safety), PSHE
+#### M00: Getting Started
 
-#### A2: Sensing the World
- 
-- **CSTA**: 1A-CS-02, 1A-DA-05, 1A-DA-06
-- **NGSS**: K-PS3-1, K-ESS2-1, K-2-ETS1-2
-- **ISTE**: 4 Innovative Designer, 5 Computational Thinker
-- **UK Key Stage**: KS1 Maths (measurement), KS1 Science (seasonal changes), Computing
+- **Description**: Onboarding covering the kit contents, Arduino App Lab, Edge Impulse, hardware setup, and an introduction to AI and physical computing
+- **CSTA**: 3A-CS-01, 3B-AP-08
+- **NGSS**: HS-ETS1-1, HS-ETS1-2
 
-#### B4: Ethics and AI Impacts
- 
-- **CSTA**: 1B-IC-18/19/20/21
-- **NGSS**: 3-ESS3-1 (hazards and mitigation), 4-ESS3-1/2
-- **ISTE**: 1 Digital Citizen, 2 Digital Citizen (ethics), 7 Global Collaborator
-- **UK Key Stage**: KS2 Computing (Digital Literacy, online safety), Citizenship, PSHE
+#### M01: Edge AI and Setup
+
+- **Description**: Edge versus cloud, latency and privacy trade-offs, the Edge Impulse platform, first connection, and an end-to-end example application
+- **CSTA**: 3B-DA-06, 3A-DA-10
+- **NGSS**: HS-PS4-2, HS-ETS1-2
+
+#### M02: Machine Learning
+
+- **Description**: Machine learning pipeline, supervised and unsupervised learning, regression, classification, and bias
+- **Projects**: Temperature predictor, event clustering, bias recognition
+- **CSTA**: 3B-AP-08, 3A-DA-12
+- **NGSS**: HS-ETS1-4, HS-ESS3-5
+
+#### M03: Neural Networks
+
+- **Description**: Biological versus artificial neurons, layers, backpropagation, and deep versus classical machine learning
+- **Projects**: Climate neural network
+- **CSTA**: 3B-AP-09, 3A-CS-01
+- **NGSS**: HS-ETS1-4, HS-ESS3-5
+
+#### M04: Computer Vision I
+
+- **Description**: CNNs, object detection, FOMO, and the Edge Impulse pipeline
+- **Projects**: Webcam image classifier with bounding boxes
+- **CSTA**: 3A-DA-09, 3B-AP-09
+- **NGSS**: HS-PS4-2, HS-PS4-5
+
+#### M05: Computer Vision II
+
+- **Description**: Real-time inference, quantization, transfer learning, metric learning, and facial recognition ethics
+- **Projects**: People counter, posture control
+- **CSTA**: 3A-IC-25, 3A-IC-29
+- **NGSS**: HS-PS4-5, HS-ETS1-3
+
+#### M06: Audio Classification
+
+- **Description**: Keyword detection, MFCCs, spectrograms, and Nyquist and aliasing
+- **Projects**: Sound classifier, Rock Paper Scissors voice game
+- **CSTA**: 3A-DA-09, 3B-AP-09
+- **NGSS**: HS-PS4-1, HS-PS4-5
+
+#### M07: Generative AI
+
+- **Description**: LLMs, tokenization, attention, prompt engineering, and generative versus predictive AI
+- **Projects**: Voice assistant, portable encyclopedia
+- **CSTA**: 3A-IC-25, 3A-IC-24
+- **NGSS**: HS-ETS1-1, HS-ETS1-3
+
+#### M08: Projects and Verticals
+
+- **Description**: Capstone projects and vertical application tracks integrating skills from all modules
+- **CSTA**: 3A-AP-16, 3B-AP-17
+- **NGSS**: HS-ETS1-2, HS-ETS1-3
+
+> [!NOTE]
+> **Note:** Generative AI is not yet fully covered by national curricula, so module M07 aligns only partially with the subject objectives of some frameworks.
 
 ### Standards Alignment
 
-Lessons are mapped to international curriculum frameworks to support adoption in formal education settings. The frameworks currently mapped are the following:
+Lessons are mapped to international curriculum frameworks to support adoption in formal education settings. The frameworks mapped are the following:
 
 - CSTA and AI4K12
 - NGSS
@@ -349,10 +367,6 @@ Lessons are mapped to international curriculum frameworks to support adoption in
 - MIM Italy, Linee Guida
 - LOMLOE, Spain
 - CBSE India AI curriculum
-
-### Certification
-
-A certification path, consisting of an online multiple-choice exam and a downloadable certificate, is planned for a future release.
 
 ### AI Models
 
