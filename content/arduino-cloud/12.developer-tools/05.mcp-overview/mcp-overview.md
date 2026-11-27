@@ -14,7 +14,7 @@ MCP is a standard that lets AI applications access external tools and informatio
 Use Arduino Cloud MCP to:
 
 - Turn an IoT project description into Things, variables, and dashboards with linked widgets.
-- Add or update tens of variables, or build and edit dashboards with many widgets.
+- Add or update dozens of variables at once, or build and edit dashboards with many widgets.
 - Check device connectivity and retrieve the latest reported variable values.
 - Explore historical readings with your assistant to identify trends, compare periods, and investigate unusual values.
 - Create notifications for device connectivity changes or supported variable changes.
@@ -31,10 +31,12 @@ See [MCP: Installation](/arduino-cloud/developer-tools/mcp-installation) to conn
 Describe your sensors, controls, dashboard needs, and timezone:
 
 ```
-In my personal space, set up a greenhouse project called Greenhouse Monitor. Create read-only temperature and humidity variables and read-write fanEnabled and targetTemperature variables. Create a dashboard with gauges for the readings, a fan switch, a target-temperature slider, and a temperature chart.
+In my personal space, set up a greenhouse project called Greenhouse Monitor in the Europe/Rome timezone. Create read-only temperature and humidity variables and read-write fanEnabled and targetTemperature variables. Create a dashboard with gauges for the readings, a fan switch, a target-temperature slider, and a temperature chart.
 ```
 
 The assistant can create the Thing, its variables, and a dashboard with linked widgets. Open the returned dashboard link to review its appearance.
+
+Every new Thing needs a timezone, because the board uses it to decide when scheduled actions run. Use a timezone name such as `Europe/Rome`; `UTC` and bare offsets such as `+01:00` are not accepted. If your request does not include a timezone, the assistant asks for one.
 
 <Alert type="note">
 
@@ -108,7 +110,7 @@ In the Greenhouse Team Space, list offline devices and show the last reported re
 Create an email notification to me when the greenhouse device has been offline for more than five minutes.
 ```
 
-[Triggers](/arduino-cloud/automations/triggers-and-alerts) can watch device connections and disconnections, with separate delays for online and offline notifications. Variable-based triggers watch changes to supported variable types.
+[Triggers](/arduino-cloud/automations/triggers-and-alerts) can watch device connections and disconnections, with separate delays for online and offline notifications. Variable-based triggers watch one on/off (`STATUS`) or text (`CHARSTRING`) variable and fire when its value changes; numeric variables cannot be watched.
 
 Notifications can use email or push actions. In a shared Space, recipients must be members of that Space. When replacing notification actions, specify every recipient you want to retain.
 

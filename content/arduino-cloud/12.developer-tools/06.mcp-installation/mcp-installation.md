@@ -27,10 +27,10 @@ Your Cloud plan's resource limits, historical-data retention, API rate limits, a
 
 How access works:
 
-- You sign in in the browser, on `login.arduino.cc`; the client receives a token and renews it on its own.
+- You sign in to your Arduino account in the browser, on `login.arduino.cc`; the client receives a token and renews it on its own.
 - Every action runs with your permissions in each organization, based on your role in that organization. Organizations are called **Spaces** in the Arduino Cloud interface. You may have different permissions in different Spaces: permission to view or edit a resource in one Space does not grant that permission elsewhere. See [Members & Roles](/arduino-cloud/spaces-plans-account/members-roles).
 - To work in a Space, tell the AI agent which one to use; otherwise it works in your personal space.
-- Write actions (changing variables, deleting Things, dashboards or triggers) ask for confirmation in the client before they run. However, keep in mind that your AI client's tool approval settings can determine when the assistant asks before running them.
+- The MCP server does not show its own confirmation before write actions, such as sending values to a board or deleting Things, dashboards, or triggers. Whether you are asked to approve a tool call depends on your AI client and its tool approval settings. Keep approval enabled for write actions, and review each request before you approve it.
 
 ## Connect Your Client
 
@@ -50,9 +50,9 @@ Use these connection details when configuring a custom remote server:
 |---|---|
 | Server name | `arduino-cloud` |
 | Server URL | `https://api2.arduino.cc/mcp` |
-| URL with fewer tools, for small models | `https://api2.arduino.cc/mcp?tools=essentials` |
+| URL with fewer tools, for small models ([which tools](/arduino-cloud/developer-tools/mcp-tools-reference)) | `https://api2.arduino.cc/mcp?tools=essentials` |
 | Transport | Streamable HTTP; often labeled HTTP |
-| OAuth client ID | `8dHEsE4rZVaY62bveP9aovvXIHOodCG5` |
+| OAuth client ID | `X62NtK1cUJy3OomZReAbLC7WMdodg8ZX` |
 | Callback port, for clients with a configurable local callback | `8765` |
 
 Follow these steps:
@@ -69,10 +69,18 @@ OAuth configuration names and callback behavior differ between clients.
 
 Add it once on claude.ai and it is available in the Claude web, desktop, and mobile apps signed in to the same account.
 
-1. Open the **Connectors** section (try from **Plugins** or **Settings**) and select **Add custom connector** or a similar option.
-2. Name: `Arduino Cloud`. URL: `https://api2.arduino.cc/mcp`.
-3. Open **Advanced settings**, choose **Use your own OAuth client**, and paste the client ID. Leave the client secret empty.
-4. Select **Add**, then **Connect**. Sign in with your Arduino account and accept the consent screen if it appears.
+1. In [claude.ai](https://claude.ai), select **Plugins** in the sidebar, then **Add** → **Custom connector**.
+2. Enter the name `Arduino Cloud` and the MCP server URL `https://api2.arduino.cc/mcp`, then select **Continue**.
+
+   ![The Add custom connector dialog in Claude.](assets/claude-add-custom-connector.png)
+
+3. On the next screen, make sure **Use your own OAuth client** is selected, and enter `X62NtK1cUJy3OomZReAbLC7WMdodg8ZX` as the **OAuth client ID**. Leave **OAuth client secret (optional)** empty.
+
+   ![Entering the OAuth client ID for the Arduino Cloud connector.](assets/claude-connector-oauth-client.png)
+
+   Optionally, to make a shared Space the default for this connector, select **Add header** under **Request headers** and add `X-Organization` with the Space ID as its value. See [Choose the Right Space](#choose-the-right-space).
+
+4. Scroll to the bottom of the dialog to save the connector, then connect it. Sign in with your Arduino account and select **Accept** on the authorization screen.
 5. In a chat, open the tools menu and make sure **Arduino Cloud** is enabled.
 
 On Team and Enterprise plans, an Owner adds the connector under **Organization settings → Connectors**; members then connect their own Arduino account.
@@ -113,9 +121,23 @@ claude mcp add-json --scope user arduino-cloud "{\"type\":\"http\",\"url\":\"htt
 
 Then:
 
-1. Start `claude`, type `/mcp`, select **arduino-cloud** and **Authenticate**.
-2. Sign in in the browser; Claude Code receives the login on `localhost:8765`.
+1. Start `claude`, type `/mcp`, select **arduino-cloud** and **Authenticate**. Before you sign in, the server's status is **needs sign-in**.
+
+   ![Starting authentication for the arduino-cloud server in Claude Code.](assets/claude-code-authenticate.png)
+
+2. Sign in to your Arduino account in the browser and select **Accept** to authorize the Arduino IoT MCP application. Claude Code receives the login on `localhost:8765`.
+
+   ![Authorizing the Arduino IoT MCP application in the browser.](assets/arduino-authorize-app.png)
+
 3. Back in `/mcp`, the server shows as connected.
+
+You can now describe what you want in a regular Claude Code prompt. For example, the request below creates a Thing with three variables. Claude asks for any required details it is missing, such as the Thing's name and timezone:
+
+```
+Create a Thing with three variables: temperature, light switch and motion detection
+```
+
+![Claude Code creating a Thing with temperature, light switch, and motion variables in Arduino Cloud.](assets/claude-code-example.png)
 
 #### Add It From the Configuration File
 
@@ -187,14 +209,10 @@ Requirements: an up-to-date VS Code and the GitHub Copilot extension, signed in 
    - With the configuration file open, the small grey **▷ Start** link above `"arduino-cloud"`.
    - Extensions view (`Cmd+Shift+X`) → **MCP Servers – Installed** → gear next to **arduino-cloud** → **Start Server**.
 3. When VS Code asks for a client ID, paste `X62NtK1cUJy3OomZReAbLC7WMdodg8ZX`. If it asks for a client secret, leave it empty and press Enter.
-4. Sign in in the browser; VS Code receives the login and may ask you to trust the server.
+4. Sign in to your Arduino account in the browser; VS Code receives the login and may ask you to trust the server.
 5. Open Copilot Chat (`Ctrl+Cmd+I` / `Ctrl+Alt+I`), switch the mode at the bottom of the input from **Ask** to **Agent**, and check under the tools icon that the **arduino-cloud** tools are ticked.
 
 Logs: **MCP: List Servers** → **arduino-cloud** → **Show Output**.
-
-## Known Limitations
-
-The Arduino Cloud MCP is currently not compatible with ChatGPT.
 
 ## Verify the Connection
 
@@ -222,7 +240,9 @@ Include the Space name in your request when working with shared resources:
 In the Greenhouse Team Space, list the devices and tell me which are offline.
 ```
 
-The assistant resolves the Space and scopes its requests to that organization. Without an explicit organization or a configured default, requests use your personal space.
+The assistant resolves the Space and scopes its requests to that organization. Without a Space in the request, requests use your personal space.
+
+To make a shared Space the default for every request, add the header `X-Organization: <space-id>` to the server configuration in your client. Ask the assistant to list your Spaces to find the ID. A Space named in a request still takes priority over the header.
 
 If multiple Things, devices, or dashboards have the same name, the assistant may ask you to choose the intended resource. Include the Space and a clear resource name to reduce ambiguity.
 
@@ -231,14 +251,19 @@ If multiple Things, devices, or dashboards have the same name, the assistant may
 | Problem | What to check |
 |---|---|
 | Arduino page "Oops!, something went wrong" | Wrong client ID or a callback the login does not accept. Paste the client ID again and check the callback. |
-| "Callback URL mismatch" | The client uses a port or address that is not registered. Claude Code and Codex: fixed port `8765`. Cursor: port `8787`. Make sure nothing else is using the port. |
+| "Callback URL mismatch" | The client uses a port or address that is not registered. Claude Code and Codex: fixed port `8765`. Make sure nothing else is using the port. |
 | "does not support dynamic client registration" | The client was set up without the client ID. Add it as shown for that client. |
 | `[FORBIDDEN]` | Check the resource ID and Space, then your role's permissions. This can also mean your account's plan does not include MCP. Use an account or a Space with a plan that includes it. |
+| `[UNAUTHENTICATED]` | The session can no longer be used. Sign in again from your client's MCP settings. This is different from `[FORBIDDEN]`, which does not mean your sign-in expired. |
 | `[UNAVAILABLE] could not check the plan…` | Temporary problem checking your plan. Retry after a few seconds; if it persists, contact support. |
 | `[RATE_LIMITED]` | Too many requests in a short time. Wait as the message says, then retry. |
 | Tools missing in the chat | Server not started or not enabled in the chat. Check that it shows as connected and that its tools are enabled. |
 | The browser does not open | Open the authorization URL provided by the client and follow its sign-in instructions. In remote environments, follow the client's documented callback procedure. |
 | A Thing or dashboard appears to be missing | Check the selected Space and the resource name or ID. Requests use your personal space unless another Space is specified or configured as the default. |
+
+## Known Limitations
+
+- The Arduino Cloud MCP server is not compatible with ChatGPT.
 
 ## Disconnect Your Client
 
@@ -252,7 +277,7 @@ claude mcp remove arduino-cloud
 codex mcp remove arduino-cloud
 ```
 
-Removing configuration and clearing stored OAuth credentials are separate client actions. Use the client's authentication controls to clear credentials as well. To sign in with a different account, disconnect the server in the client and connect again.
+Removing configuration and clearing stored OAuth credentials are separate client actions. Use the client's authentication controls to clear credentials as well: in Claude Code, open `/mcp`, select **arduino-cloud** and clear its authentication; in Codex CLI, run `codex mcp logout arduino-cloud`. To sign in with a different account, disconnect the server in the client and connect again.
 
 ## Related Articles
 
