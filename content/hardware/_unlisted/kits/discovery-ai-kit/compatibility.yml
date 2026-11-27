@@ -9,6 +9,7 @@ hardware:
   accessories:
     - usb-c-cable-24-pin
     - usb-c-hub-8-in-1
+    - usb-camera
     - modulino-buttons
     - modulino-buzzer
     - modulino-light
