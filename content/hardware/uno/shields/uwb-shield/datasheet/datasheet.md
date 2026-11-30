@@ -113,18 +113,18 @@ The UNO Q UWB Shield headers pinout is shown in the figure below.
 
 The shield uses the host board's SPI bus and three control signals to communicate with the UWB module. The table below lists the header pins the shield uses.
 
-| **Header Pin** | **Shield Signal** | **Description**                                              |
-|:--------------:|:-----------------:|--------------------------------------------------------------|
-|       5V       |         5V        | Supply input of the shield (+5 VDC)                          |
-|      IOREF     |       IOREF       | Voltage reference for the host side of the level translator  |
-|       GND      |        GND        | Ground                                                       |
-|       D13      |        SCK        | SPI clock                                                    |
-|       D12      |        MISO       | SPI data from the UWB module to the host                     |
-|       D11      |        MOSI       | SPI data from the host to the UWB module                     |
-|       D10      |         CS        | SPI chip select                                              |
-|       D9       |        RST        | UWB module reset/enable (CHIP_EN pin of the module)          |
-|       D3       |        RDY        | Ready signal from the UWB module                             |
-|       D2       |        INT        | Interrupt signal from the UWB module                         |
+| **Header Pin** | **Shield Signal** | **Description**                                             |
+|:--------------:|:-----------------:|-------------------------------------------------------------|
+|       5V       |        5V         | Supply input of the shield (+5 VDC)                         |
+|     IOREF      |       IOREF       | Voltage reference for the host side of the level translator |
+|      GND       |        GND        | Ground                                                      |
+|      D13       |        SCK        | SPI clock                                                   |
+|      D12       |       MISO        | SPI data from the UWB module to the host                    |
+|      D11       |       MOSI        | SPI data from the host to the UWB module                    |
+|      D10       |        CS         | SPI chip select                                             |
+|       D9       |        RST        | UWB module reset/enable (CHIP_EN pin of the module)         |
+|       D3       |        RDY        | Ready signal from the UWB module                            |
+|       D2       |        INT        | Interrupt signal from the UWB module                        |
 
 The remaining header pins, including the 3.3V and VIN power pins and the analog inputs (A0–A5), are not used by the shield.
 
