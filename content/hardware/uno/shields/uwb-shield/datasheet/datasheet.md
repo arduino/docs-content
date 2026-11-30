@@ -103,7 +103,7 @@ The table below provides guidelines for optimal use of the UNO Q UWB Shield, out
 
 ## Functional Overview
 
-The UNO Q UWB Shield's core is the DCU150 UWB module from Truesense. The shield also includes the power and signal-conditioning circuitry needed to connect the module to the host board, as described in the following subsections.
+The UNO Q UWB Shield's core is the DCU150 UWB module from Truesense. The shield also includes the power and signal-conditioning circuitry that connects the module to the host board, as described in the following subsections.
 
 ### Pinout
 
