@@ -32,7 +32,7 @@ The goals of this tutorial are the following:
 ## Hardware Requirements
 
 - [UNO Q (SKU: ABX00162 or ABX00173)](https://store.arduino.cc/pages/uno-q) (x1)
-- UNO Q Enclosure (SKU: TPX00247) (x1)
+- [UNO Q Enclosure (SKU: TPX00247)](https://store.arduino.cc/products/uno-q-enclosure) (x1)
 
 ## Enclosure Overview
 
