@@ -1,0 +1,9 @@
+software:
+  - app-lab
+  - arduino-ide
+  - arduino-cli
+hardware:
+  boards:
+    - uno-q
+  shields: ~
+  carriers: ~
