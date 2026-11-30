@@ -12,4 +12,4 @@ releaseDate: 2026-12-09
 isNew: true
 ---
 
-The UNO UWB Shield adds ultra-wideband (UWB) ranging to the Arduino® UNO Q. It uses the Truesense DCU150 module, which integrates the NXP® Trimension™ SR150 UWB transceiver and three embedded PCB antennas. The shield measures distance to other UWB devices, such as the Arduino® Stella or a UWB-enabled smartphone, using two-way ranging, and can operate as an anchor in real-time location systems (RTLS).
+The UNO UWB Shield adds ultra-wideband (UWB) ranging to the Arduino® UNO Q. It uses the Truesense DCU150 module, which integrates the NXP® Trimension™ SR150 UWB transceiver and three embedded PCB antennas. The shield measures distance to other UWB devices, such as the Arduino Stella or a UWB-enabled smartphone, using two-way ranging, and can operate as an anchor in real-time location systems (RTLS).
