@@ -10,7 +10,7 @@ tags:
   - Accessories
 author: 'Ernesto Voltaggio'
 hardware:
-  - hardware/02.uno/boards/uno-q
+  - hardware/uno/boards/uno-q
 ---
 
 ## Overview
