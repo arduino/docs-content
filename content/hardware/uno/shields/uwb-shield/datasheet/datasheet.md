@@ -27,7 +27,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 
 ## Application Examples
 
-The UNO Q UWB Shield adds UWB ranging to the UNO Q, which combines a microcontroller for real-time tasks with a Linux environment for networking and data processing. Below are some application examples that demonstrate its practical value:
+The UNO Q UWB Shield adds UWB ranging to the UNO Q, which combines a microcontroller for real-time tasks with a Linux environment for networking and data processing. Below are some application examples:
 
 - **Real-time location system (RTLS) anchor**: Several UNO Q boards with the UNO Q UWB Shield can be installed as fixed anchors that receive the UWB messages transmitted by mobile tags. Each anchor forwards its measurements over the network to a positioning server, which calculates tag positions using the uplink time difference of arrival (UL-TDoA) method.
 
