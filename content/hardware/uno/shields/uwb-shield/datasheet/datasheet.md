@@ -45,7 +45,7 @@ The UNO Q UWB Shield adds UWB ranging to the UNO Q, which combines a microcontro
 
 ### General Specifications Overview
 
-The UNO Q UWB Shield is built around the DCU150 UWB module from Truesense. In addition to the module, the shield integrates a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts its signals to the host board's logic level.
+The UNO Q UWB Shield is built around the DCU150 UWB module from Truesense. In addition to the module, the shield integrates a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts the module's signals to the host board's logic level.
 
 The table below highlights the shield's main features.
 
