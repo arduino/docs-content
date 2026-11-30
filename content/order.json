@@ -56,7 +56,8 @@
           "single-board-computer",
           "arduino-cloud",
           "host-mode",
-          "custom-ai-models"
+          "custom-ai-models",
+          "uno-q-enclosure"
         ],
         "linux": [
           "ssh",
