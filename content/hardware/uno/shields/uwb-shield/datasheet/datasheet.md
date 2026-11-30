@@ -37,7 +37,7 @@ The UNO Q UWB Shield adds UWB ranging to the UNO Q, which combines a microcontro
 
 - **Multi-tag ranging**: A single shield can measure its distance to multiple tags, either within one ranging session or in separate sessions that run at the same time. This allows one fixed device to monitor several mobile devices in the same area.
 
-- **Smartphone proximity interaction**: The shield can range with UWB-enabled iOS and Android smartphones, using Bluetooth® Low Energy to exchange the session configuration. This allows applications to respond to the user’s phone distance, such as hands-free access control or presence-based automation.
+- **Smartphone proximity interaction**: The shield can range with UWB-enabled iOS and Android smartphones, using Bluetooth® Low Energy to exchange the session configuration. This allows applications to respond to the user's phone distance, such as hands-free access control or presence-based automation.
 
 ![The UNO UWB Shield](assets/UNO_UWB_Shield_Perspective.png)
 
