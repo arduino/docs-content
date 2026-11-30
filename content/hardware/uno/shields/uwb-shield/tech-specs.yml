@@ -16,7 +16,7 @@ Host Interface:
   SPI: SCK (D13), CIPO (D12), COPI (D11), CS (D10)
   Control Signals: RST (D9), RDY (D3), INT (D2)
   Logic Level: Set by the IOREF pin of the host board
-  Level Translator: Texas Instruments® TXB0108 (8-bit, bidirectional)
+  Level Translator: Texas Instruments TXB0108 (8-bit, bidirectional)
   Headers: UNO headers, 2.54 mm pitch
 Power:
   Input Voltage: +5 VDC (4.5-5.5 V) from the 5V pin of the UNO headers
