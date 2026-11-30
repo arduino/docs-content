@@ -172,7 +172,7 @@ The `UnoQUWBShield` library [3], developed by Truesense, supports the UNO Q UWB 
 
 ### Sample Sketches
 
-Sample sketches for the UNO Q UWB Shield can be found either in the "Examples" menu in the Arduino® IDE, once the `UnoQUWBShield` library is installed, or in the "UNO Q UWB Shield Documentation" section of Arduino® **[4]**. The library repository **[3]** also includes Arduino® App Lab applications for the UL-TDoA and smartphone ranging use cases.
+Sample sketches for the UNO Q UWB Shield can be found either in the "Examples" menu in the Arduino® IDE, once the `UnoQUWBShield` library is installed, or in the "UNO Q UWB Shield Documentation" section of Arduino **[4]**. The library repository **[3]** also includes Arduino App Lab applications for the UL-TDoA and smartphone ranging use cases.
 
 ### Online Resources
 
