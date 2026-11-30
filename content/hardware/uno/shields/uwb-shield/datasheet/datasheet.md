@@ -91,11 +91,11 @@ The DCU150 module contains the UWB transceiver, its antennas, and the clock and 
 
 The table below provides guidelines for optimal use of the UNO Q UWB Shield, outlining typical operating conditions and design limits. The operating conditions of the UNO Q UWB Shield are largely based on the specifications of its UWB module, its step-down converter, and its level translator.
 
-|          **Parameter**          |     **Symbol**    | **Min** | **Typ** | **Max** | **Unit** |
-|:-------------------------------:|:-----------------:|:-------:|:-------:|:-------:|:--------:|
-|  Supply Input Voltage (5V Pin)  |  V<sub>5V</sub>   |   4.5   |   5.0   |   5.5   |     V    |
-| I/O Reference Voltage (IOREF)¹  | V<sub>IOREF</sub> |   3.3   |    -    |   5.0   |     V    |
-|      Operating Temperature      |  T<sub>OP</sub>   |   -30   |    -    |    85   |    °C    |
+|         **Parameter**          |    **Symbol**     | **Min** | **Typ** | **Max** | **Unit** |
+|:------------------------------:|:-----------------:|:-------:|:-------:|:-------:|:--------:|
+| Supply Input Voltage (5V Pin)  |  V<sub>5V</sub>   |   4.5   |   5.0   |   5.5   |    V     |
+| I/O Reference Voltage (IOREF)¹ | V<sub>IOREF</sub> |   3.3   |    -    |   5.0   |    V     |
+|     Operating Temperature      |  T<sub>OP</sub>   |   -30   |    -    |   85    |    °C    |
 
 ¹ The logic level of the signals between the shield and the host board follows the voltage present on the IOREF pin. The UWB module operates at +1.8 VDC; the onboard level translator adapts its signals to the IOREF voltage level.
 
