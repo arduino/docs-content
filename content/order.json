@@ -56,7 +56,7 @@
           "single-board-computer",
           "arduino-cloud",
           "host-mode",
-          "llama-cpp",
+          "custom-ai-models",
           "uno-q-enclosure"
         ],
         "linux": [
