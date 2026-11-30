@@ -7,3 +7,5 @@ hardware:
     - uno-q
   shields: ~
   carriers: ~
+  solutions-and-kits:
+   - stella
