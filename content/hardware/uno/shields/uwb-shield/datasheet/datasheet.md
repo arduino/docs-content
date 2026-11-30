@@ -64,18 +64,18 @@ The table below highlights the shield's main features.
 
 The DCU150 module contains the UWB transceiver, its antennas, and the clock and power management components that the transceiver requires. The table below summarizes its main characteristics.
 
-|       **Feature**       | **Description**                                                                                     |
-|:-----------------------:|-----------------------------------------------------------------------------------------------------|
-|       Transceiver       | NXP® Trimension™ SR150 UWB transceiver, IEEE 802.15.4z HRP UWB standard, 6.24–8.24 GHz, CH5 and CH9 |
-|    Channel Bandwidth    | 500 MHz                                                                                             |
-|   Ranging Capabilities  | Two-way ranging (TWR) and one-way ranging (TDoA)                                                    |
-|    Angle Measurement    | 2D Angle of Arrival (AoA) measurement                                                               |
-|         Antennas        | Three embedded PCB antennas (one transmit, two receive), linear polarization                        |
-|  Antenna Peak Directivity | 5.3 dBi @ CH5, 5.8 dBi @ CH9                                                                      |
-| Max Output Power (EIRP) | 14.1 dBm @ CH9                                                                                      |
-|      Rx Sensitivity     | -91.9 dBm @ CH5, -90 dBm @ CH9 (64 preamble symbols, 6.8 Mbps data rate, ±10 ppm carrier offset)    |
-|      Supply Voltage     | +1.8 VDC (+1.71 to +1.98 VDC)                                                                       |
-|        Dimensions       | 27 mm × 27.2 mm × 1.5 mm                                                                            |
+|       **Feature**        | **Description**                                                                                     |
+|:------------------------:|-----------------------------------------------------------------------------------------------------|
+|       Transceiver        | NXP Trimension™ SR150 UWB transceiver, IEEE 802.15.4z HRP UWB standard, 6.24–8.24 GHz, CH5 and CH9 |
+|    Channel Bandwidth     | 500 MHz                                                                                             |
+|   Ranging Capabilities   | Two-way ranging (TWR) and one-way ranging (TDoA)                                                    |
+|    Angle Measurement     | 2D Angle of Arrival (AoA) measurement                                                               |
+|         Antennas         | Three embedded PCB antennas (one transmit, two receive), linear polarization                        |
+| Antenna Peak Directivity | 5.3 dBi @ CH5, 5.8 dBi @ CH9                                                                        |
+| Max Output Power (EIRP)  | 14.1 dBm @ CH9                                                                                      |
+|      Rx Sensitivity      | -91.9 dBm @ CH5, -90 dBm @ CH9 (64 preamble symbols, 6.8 Mbps data rate, ±10 ppm carrier offset)    |
+|      Supply Voltage      | +1.8 VDC (+1.71 to +1.98 VDC)                                                                       |
+|        Dimensions        | 27 mm × 27.2 mm × 1.5 mm                                                                            |
 
 ### Related Products
 
