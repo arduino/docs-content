@@ -13,7 +13,7 @@ The shield plugs into the headers of the Arduino® UNO Q and communicates with i
 Based on the NXP® Trimension™ SR150 UWB transceiver, compliant with the IEEE 802.15.4z HRP UWB standard, with a maximum output power (EIRP) of 14.1 dBm on channel 9.
 
 <FeatureWrapper>
-  <FeatureLink title="Datasheet" url="https://ultrawideband.truesense.it/wp-content/uploads/2023/08/TRUESENSE-DCU150_Datasheet-DRAFT_V1.7.pdf" download blank/>
+  <FeatureLink title="Datasheet" url="https://ultrawideband.truesense.it/wp-content/uploads/2022/07/TRUESENSE-DCU150_Datasheet-V1.8.pdf" download blank/>
 </FeatureWrapper>
 
 </Feature>
@@ -48,9 +48,9 @@ The shield is powered from the UNO headers' 5V pin. An onboard step-down convert
 
 </Feature>
 
-<Feature title="Nearby Interaction" image="Bluetooth">
+<Feature title="Smartphone Ranging" image="Bluetooth">
 
-Together with the UNO Q's Bluetooth® Low Energy connectivity, the shield can communicate with UWB-enabled smartphones through the Nearby Interaction protocol.
+Together with the UNO Q's Bluetooth® Low Energy connectivity, the shield can measure the distance to UWB-enabled smartphones.
 
 </Feature>
 
