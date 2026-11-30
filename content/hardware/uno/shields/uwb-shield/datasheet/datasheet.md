@@ -142,8 +142,8 @@ The figure below shows the power architecture of the UNO Q UWB Shield.
 
 The UNO Q UWB Shield is powered exclusively through the 5V pin of the UNO headers (+5 VDC), supplied by the host board. An onboard step-down converter (TPS62A01A) generates the +1.8 VDC rail the UWB module requires. This rail is distributed to the module's RF, MCU, and digital supply inputs through three independent ferrite bead filters. The IOREF pin supplies the host side of the level translator.
 
->[!NOTE]
->**Note:** The step-down converter is enabled whenever +5 VDC is present on the 5V pin. The host board cannot switch off the UWB module supply; the module can be reset or disabled through the RST signal.
+> [!NOTE]
+> **Note:** The step-down converter is enabled whenever +5 VDC is present on the 5V pin. The host board cannot switch off the UWB module supply; the module can be reset or disabled through the RST signal.
 
 ### Level Translator
 
