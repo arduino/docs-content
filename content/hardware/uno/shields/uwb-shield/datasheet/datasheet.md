@@ -9,7 +9,7 @@ author: José Bagur
 
 # Description
 
-The Arduino® UNO UWB Shield is an Ultra-Wideband (UWB) shield designed for the Arduino® UNO Q board. Based on the Truesense DCU150 module, which integrates the NXP® Trimension™ SR150 UWB transceiver and three embedded PCB antennas, the shield adds distance measurement and real-time location capabilities to the UNO Q. It plugs directly into the UNO headers and draws power from the +5 VDC pin through an onboard step-down converter. The shield communicates with the host microcontroller over SPI through an onboard level translator referenced to the IOREF pin. The shield can operate as an anchor in two-way ranging (TWR) and uplink time difference of arrival (UL-TDoA) systems.
+The Arduino® UNO UWB Shield is an Ultra-Wideband (UWB) shield designed for the Arduino® UNO Q board. Based on a Truesense UWB module built on the NXP® Trimension™ SR150 UWB transceiver, with three embedded PCB antennas, the shield adds distance measurement and real-time location capabilities to the UNO Q. It plugs directly into the UNO headers and draws power from the +5 VDC pin through an onboard step-down converter. The shield communicates with the host microcontroller over SPI through an onboard level translator referenced to the IOREF pin. The shield can operate as an anchor in two-way ranging (TWR) and uplink time difference of arrival (UL-TDoA) systems.
 
 # Target Areas:
 
@@ -45,13 +45,13 @@ The UNO UWB Shield adds UWB ranging to the UNO Q, which combines a microcontroll
 
 ### General Specifications Overview
 
-The UNO UWB Shield is built around the DCU150 UWB module from Truesense. In addition to the module, the shield integrates a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts the module's signals to the host board's logic level.
+The UNO UWB Shield is built around a Truesense UWB module based on the NXP® Trimension™ SR150 UWB transceiver. In addition to the module, the shield integrates a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts the module's signals to the host board's logic level.
 
 The table below highlights the shield's main features.
 
 |   **Feature**    | **Description**                                                                                                |
 |:----------------:|----------------------------------------------------------------------------------------------------------------|
-|    UWB Module    | Truesense DCU150 with NXP Trimension™ SR150 UWB transceiver and three embedded PCB antennas                   |
+|    UWB Module    | Truesense UWB module based on the NXP® Trimension™ SR150 UWB transceiver, with three embedded PCB antennas    |
 |   UWB Channels   | CH5 and CH9                                                                                                    |
 |  Host Interface  | SPI, plus interrupt (INT), ready (RDY), and reset (RST) signals                                                |
 | Level Translator | 8-bit bidirectional level translator (TXB0108) between the +1.8 VDC module signals and the IOREF voltage level |
@@ -62,7 +62,7 @@ The table below highlights the shield's main features.
 
 ### UWB Module
 
-The DCU150 module contains the UWB transceiver, its antennas, and the clock and power management components that the transceiver requires. The table below summarizes its main characteristics.
+The UWB module contains the UWB transceiver, its antennas, and the clock and power management components that the transceiver requires. The table below summarizes its main characteristics.
 
 |       **Feature**        | **Description**                                                                                     |
 |:------------------------:|-----------------------------------------------------------------------------------------------------|
@@ -103,7 +103,7 @@ The table below provides guidelines for optimal use of the UNO UWB Shield, outli
 
 ## Functional Overview
 
-The UNO UWB Shield's core is the DCU150 UWB module from Truesense. The shield also includes the power and signal-conditioning circuitry that connects the module to the host board, as described in the following subsections.
+The UNO UWB Shield's core is the Truesense UWB module. The shield also includes the power and signal-conditioning circuitry that connects the module to the host board, as described in the following subsections.
 
 ### Pinout
 
@@ -119,8 +119,8 @@ The shield uses the host board's SPI bus and three control signals to communicat
 |     IOREF      |       IOREF       | Voltage reference for the host side of the level translator |
 |      GND       |        GND        | Ground                                                      |
 |      D13       |        SCK        | SPI clock                                                   |
-|      D12       |       MISO        | SPI data from the UWB module to the host                    |
-|      D11       |       MOSI        | SPI data from the host to the UWB module                    |
+|      D12       |       CIPO        | SPI data from the UWB module to the host                    |
+|      D11       |       COPI        | SPI data from the host to the UWB module                    |
 |      D10       |        CS         | SPI chip select                                             |
 |       D9       |        RST        | UWB module reset/enable (CHIP_EN pin of the module)         |
 |       D3       |        RDY        | Ready signal from the UWB module                            |
@@ -182,7 +182,7 @@ Now that you have gone through the basics of what you can do with the device, yo
 
 ## Mechanical Information
 
-The UNO UWB Shield is a double-sided 53.3 mm × 52.0 mm board, 1.6 mm thick. The DCU150 UWB module overhangs one board edge, extending the overall footprint to 53.3 mm × 67.2 mm, and the 2.54 mm UNO headers are on the bottom side. The assembled shield has an overall height of 18.6 mm.
+The UNO UWB Shield is a double-sided 53.3 mm × 52.0 mm board, 1.6 mm thick. The UWB module overhangs one board edge, extending the overall footprint to 53.3 mm × 67.2 mm, and the 2.54 mm UNO headers are on the bottom side. The assembled shield has an overall height of 18.6 mm.
 
 ### Board Dimensions
 
