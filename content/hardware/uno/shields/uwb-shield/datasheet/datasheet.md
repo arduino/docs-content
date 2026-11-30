@@ -35,7 +35,7 @@ The UNO Q UWB Shield adds UWB ranging to the UNO Q, which combines a microcontro
 
 - **Distance measurement between devices**: Using two-way ranging (TWR), the shield measures its distance to another UWB device, such as a second UNO Q with the UNO Q UWB Shield or an Arduino® Stella. This is useful for proximity detection, collision avoidance, and follow-me functions in robots and vehicles.
 
-- **Multi-tag ranging**: A single shield can measure its distance to multiple tags, either within one ranging session or in separate sessions that run at the same time. This allows one fixed device to monitor several mobile devices in the same area.
+- **Multi-tag ranging**: A single shield can measure its distance to multiple tags, either within one ranging session or in separate sessions that run at the same time. One fixed device can then monitor several mobile devices in the same area.
 
 - **Smartphone proximity interaction**: The shield can range with UWB-enabled iOS and Android smartphones, using Bluetooth® Low Energy to exchange the session configuration. This allows applications to respond to the user's phone distance, such as hands-free access control or presence-based automation.
 
