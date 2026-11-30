@@ -33,7 +33,7 @@ The UNO Q UWB Shield adds UWB ranging to the UNO Q, which combines a microcontro
 
 - **Asset and personnel tracking**: In warehouses, production areas, and other indoor spaces, a network of anchors can follow the position of tagged tools, vehicles, or people. The UNO Q's Linux environment lets you process, store, or display location data on a web dashboard without additional hardware.
 
-- **Distance measurement between devices**: Using two-way ranging (TWR), the shield measures its distance to another UWB device, such as a second UNO Q with the UNO Q UWB Shield or an Arduino Stella. This is useful for proximity detection, collision avoidance, and follow-me functions in robots and vehicles.
+- **Distance measurement between devices**: Using two-way ranging (TWR), the shield measures its distance to another UWB device, such as a second UNO Q with the UNO Q UWB Shield or an Arduino® Stella. This is useful for proximity detection, collision avoidance, and follow-me functions in robots and vehicles.
 
 - **Multi-tag ranging**: A single shield can measure its distance to multiple tags, either within one ranging session or in separate sessions that run at the same time. This allows one fixed device to monitor several mobile devices in the same area.
 
