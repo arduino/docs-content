@@ -1,6 +1,6 @@
 ---
 identifier: ASX00087
-title: Arduino® UNO Q UWB Shield
+title: Arduino® UNO UWB Shield
 type: maker
 author: José Bagur
 ---
@@ -9,7 +9,7 @@ author: José Bagur
 
 # Description
 
-The Arduino® UNO Q UWB Shield is an Ultra-Wideband (UWB) shield designed for the Arduino® UNO Q board. Based on the Truesense DCU150 module, which integrates the NXP® Trimension™ SR150 UWB transceiver and three embedded PCB antennas, the shield adds distance measurement and real-time location capabilities to the UNO Q. It plugs directly into the UNO headers and draws power from the +5 VDC pin through an onboard step-down converter. The shield communicates with the host microcontroller over SPI through an onboard level translator referenced to the IOREF pin. The shield can operate as an anchor in two-way ranging (TWR) and uplink time difference of arrival (UL-TDoA) systems.
+The Arduino® UNO UWB Shield is an Ultra-Wideband (UWB) shield designed for the Arduino® UNO Q board. Based on the Truesense DCU150 module, which integrates the NXP® Trimension™ SR150 UWB transceiver and three embedded PCB antennas, the shield adds distance measurement and real-time location capabilities to the UNO Q. It plugs directly into the UNO headers and draws power from the +5 VDC pin through an onboard step-down converter. The shield communicates with the host microcontroller over SPI through an onboard level translator referenced to the IOREF pin. The shield can operate as an anchor in two-way ranging (TWR) and uplink time difference of arrival (UL-TDoA) systems.
 
 # Target Areas:
 
@@ -27,13 +27,13 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 
 ## Application Examples
 
-The UNO Q UWB Shield adds UWB ranging to the UNO Q, which combines a microcontroller for real-time tasks with a Linux environment for networking and data processing. Below are some application examples:
+The UNO UWB Shield adds UWB ranging to the UNO Q, which combines a microcontroller for real-time tasks with a Linux environment for networking and data processing. Below are some application examples:
 
-- **Real-time location system (RTLS) anchor**: Several UNO Q boards with the UNO Q UWB Shield can be installed as fixed anchors that receive the UWB messages transmitted by mobile tags. Each anchor forwards its measurements over the network to a positioning server, which calculates tag positions using the uplink time difference of arrival (UL-TDoA) method.
+- **Real-time location system (RTLS) anchor**: Several UNO Q boards with the UNO UWB Shield can be installed as fixed anchors that receive the UWB messages transmitted by mobile tags. Each anchor forwards its measurements over the network to a positioning server, which calculates tag positions using the uplink time difference of arrival (UL-TDoA) method.
 
 - **Asset and personnel tracking**: In warehouses, production areas, and other indoor spaces, a network of anchors can follow the position of tagged tools, vehicles, or people. The UNO Q's Linux environment lets you process, store, or display location data on a web dashboard without additional hardware.
 
-- **Distance measurement between devices**: Using two-way ranging (TWR), the shield measures its distance to another UWB device, such as a second UNO Q with the UNO Q UWB Shield or an Arduino® Stella. This is useful for proximity detection, collision avoidance, and follow-me functions in robots and vehicles.
+- **Distance measurement between devices**: Using two-way ranging (TWR), the shield measures its distance to another UWB device, such as a second UNO Q with the UNO UWB Shield or an Arduino® Stella. This is useful for proximity detection, collision avoidance, and follow-me functions in robots and vehicles.
 
 - **Multi-tag ranging**: A single shield can measure its distance to multiple tags, either within one ranging session or in separate sessions that run at the same time. One fixed device can then monitor several mobile devices in the same area.
 
@@ -45,7 +45,7 @@ The UNO Q UWB Shield adds UWB ranging to the UNO Q, which combines a microcontro
 
 ### General Specifications Overview
 
-The UNO Q UWB Shield is built around the DCU150 UWB module from Truesense. In addition to the module, the shield integrates a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts the module's signals to the host board's logic level.
+The UNO UWB Shield is built around the DCU150 UWB module from Truesense. In addition to the module, the shield integrates a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts the module's signals to the host board's logic level.
 
 The table below highlights the shield's main features.
 
@@ -89,7 +89,7 @@ The DCU150 module contains the UWB transceiver, its antennas, and the clock and 
 
 ### Recommended Operating Conditions
 
-The table below provides guidelines for optimal use of the UNO Q UWB Shield, outlining typical operating conditions and design limits. The operating conditions of the UNO Q UWB Shield are largely based on the specifications of its UWB module, its step-down converter, and its level translator.
+The table below provides guidelines for optimal use of the UNO UWB Shield, outlining typical operating conditions and design limits. The operating conditions of the UNO UWB Shield are largely based on the specifications of its UWB module, its step-down converter, and its level translator.
 
 |         **Parameter**          |    **Symbol**     | **Min** | **Typ** | **Max** | **Unit** |
 |:------------------------------:|:-----------------:|:-------:|:-------:|:-------:|:--------:|
@@ -103,13 +103,13 @@ The table below provides guidelines for optimal use of the UNO Q UWB Shield, out
 
 ## Functional Overview
 
-The UNO Q UWB Shield's core is the DCU150 UWB module from Truesense. The shield also includes the power and signal-conditioning circuitry that connects the module to the host board, as described in the following subsections.
+The UNO UWB Shield's core is the DCU150 UWB module from Truesense. The shield also includes the power and signal-conditioning circuitry that connects the module to the host board, as described in the following subsections.
 
 ### Pinout
 
-The UNO Q UWB Shield headers pinout is shown in the figure below.
+The UNO UWB Shield headers pinout is shown in the figure below.
 
-![UNO Q UWB Shield pinout](assets/UNO_Q_UWB_Shield_Pinout.png)
+![UNO UWB Shield pinout](assets/UNO_UWB_Shield_Pinout.png)
 
 The shield uses the host board's SPI bus and three control signals to communicate with the UWB module. The table below lists the header pins the shield uses.
 
@@ -130,17 +130,17 @@ The remaining header pins, including the 3.3V and VIN power pins and the analog 
 
 ### Block Diagram
 
-The figure below illustrates the high-level architecture of the UNO Q UWB Shield.
+The figure below illustrates the high-level architecture of the UNO UWB Shield.
 
-![UNO Q UWB Shield high-level architecture block diagram](assets/UNO_Q_UWB_Shield_Block_Diagram.png)
+![UNO UWB Shield high-level architecture block diagram](assets/UNO_UWB_Shield_Block_Diagram.png)
 
 ### Power Supply
 
-The figure below shows the power architecture of the UNO Q UWB Shield.
+The figure below shows the power architecture of the UNO UWB Shield.
 
-![UNO Q UWB Shield power tree](assets/UNO_Q_UWB_Shield_Power_Tree.png)
+![UNO UWB Shield power tree](assets/UNO_UWB_Shield_Power_Tree.png)
 
-The UNO Q UWB Shield is powered exclusively through the 5V pin of the UNO headers (+5 VDC), supplied by the host board. An onboard step-down converter (TPS62A01A) generates the +1.8 VDC rail the UWB module requires. This rail is distributed to the module's RF, MCU, and digital supply inputs through three independent ferrite bead filters. The IOREF pin supplies the host side of the level translator.
+The UNO UWB Shield is powered exclusively through the 5V pin of the UNO headers (+5 VDC), supplied by the host board. An onboard step-down converter (TPS62A01A) generates the +1.8 VDC rail the UWB module requires. This rail is distributed to the module's RF, MCU, and digital supply inputs through three independent ferrite bead filters. The IOREF pin supplies the host side of the level translator.
 
 > [!NOTE]
 > **Note:** The step-down converter is enabled whenever +5 VDC is present on the 5V pin. The host board cannot switch off the UWB module supply; the module can be reset or disabled through the RST signal.
@@ -155,15 +155,15 @@ The UWB module operates at +1.8 VDC logic levels. An 8-bit bidirectional level t
 
 ### Getting Started - IDE
 
-If you want to program your UNO Q with the UNO Q UWB Shield while offline, you need to install the Arduino® Desktop IDE **[1]**. To connect the UNO Q to your computer, you will need a USB-C® cable.
+If you want to program your UNO Q with the UNO UWB Shield while offline, you need to install the Arduino® Desktop IDE **[1]**. To connect the UNO Q to your computer, you will need a USB-C® cable.
 
 ### Getting Started - Arduino App Lab
 
-You can also program the UNO Q with Arduino® App Lab [2], which combines a sketch running on the board's microcontroller with a Python® application running in its Linux environment. Applications for the UNO Q UWB Shield that forward ranging data over the network or exchange data with a smartphone use this workflow.
+You can also program the UNO Q with Arduino® App Lab [2], which combines a sketch running on the board's microcontroller with a Python® application running in its Linux environment. Applications for the UNO UWB Shield that forward ranging data over the network or exchange data with a smartphone use this workflow.
 
 ### UWB Library
 
-The `UnoQUWBShield` library [3], developed by Truesense, supports the UNO Q UWB Shield. The library requires the Zephyr-based board package of the UNO Q and provides an API to start the UWB stack, configure and manage ranging sessions, and receive ranging data. It supports the following operating modes:
+The `UnoQUWBShield` library [3], developed by Truesense, supports the UNO UWB Shield. The library requires the Zephyr-based board package of the UNO Q and provides an API to start the UWB stack, configure and manage ranging sessions, and receive ranging data. It supports the following operating modes:
 
 - Two-way ranging (TWR) as controller or controlee, with one or multiple devices
 - Multiple simultaneous ranging sessions
@@ -172,23 +172,23 @@ The `UnoQUWBShield` library [3], developed by Truesense, supports the UNO Q UWB 
 
 ### Sample Sketches
 
-Sample sketches for the UNO Q UWB Shield can be found either in the "Examples" menu in the Arduino® IDE, once the `UnoQUWBShield` library is installed, or in the "UNO Q UWB Shield Documentation" section of Arduino **[4]**. The library repository **[3]** also includes Arduino App Lab applications for the UL-TDoA and smartphone ranging use cases.
+Sample sketches for the UNO UWB Shield can be found either in the "Examples" menu in the Arduino® IDE, once the `UnoQUWBShield` library is installed, or in the "UNO UWB Shield Documentation" section of Arduino **[4]**. The library repository **[3]** also includes Arduino App Lab applications for the UL-TDoA and smartphone ranging use cases.
 
 ### Online Resources
 
-Now that you have gone through the basics of what you can do with the device, you can explore the endless possibilities it provides by checking exciting projects on Project Hub **[5]**, the Arduino® Library Reference **[6]**, and the online store **[7]**, where you will be able to complement your UNO Q UWB Shield with additional extensions, sensors, and actuators.
+Now that you have gone through the basics of what you can do with the device, you can explore the endless possibilities it provides by checking exciting projects on Project Hub **[5]**, the Arduino® Library Reference **[6]**, and the online store **[7]**, where you will be able to complement your UNO UWB Shield with additional extensions, sensors, and actuators.
 
 <div style="page-break-after: always;"></div>
 
 ## Mechanical Information
 
-The UNO Q UWB Shield is a double-sided 53.3 mm × 52.0 mm board, 1.6 mm thick. The DCU150 UWB module overhangs one board edge, extending the overall footprint to 53.3 mm × 67.2 mm, and the 2.54 mm UNO headers are on the bottom side. The assembled shield has an overall height of 18.6 mm.
+The UNO UWB Shield is a double-sided 53.3 mm × 52.0 mm board, 1.6 mm thick. The DCU150 UWB module overhangs one board edge, extending the overall footprint to 53.3 mm × 67.2 mm, and the 2.54 mm UNO headers are on the bottom side. The assembled shield has an overall height of 18.6 mm.
 
 ### Board Dimensions
 
-The figure below shows the UNO Q UWB Shield board outline; **all dimensions are in mm**.
+The figure below shows the UNO UWB Shield board outline; **all dimensions are in mm**.
 
-![UNO Q UWB Shield board outline; all dimensions are in mm](assets/UNO_Q_UWB_Shield_Outline.png)
+![UNO UWB Shield board outline; all dimensions are in mm](assets/UNO_UWB_Shield_Outline.png)
 
 <div style="page-break-after: always;"></div>
 
@@ -290,7 +290,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 |    1    |       Arduino IDE (Desktop)       | https://www.arduino.cc/en/software                 |
 |    2    |          Arduino App Lab          | https://docs.arduino.cc/software/applab/           |
 |    3    |      `UnoQUWBShield` Library      | https://github.com/arduino-libraries/UnoQUWBShield |
-|    4    | UNO Q UWB Shield Documentation    | https://docs.arduino.cc/hardware/uno-q-uwb-shield  |
+|    4    |   UNO UWB Shield Documentation    | https://docs.arduino.cc/hardware/uno-q-uwb-shield  |
 |    5    |            Project Hub            | https://projecthub.arduino.cc/                     |
 |    6    |         Library Reference         | https://www.arduino.cc/reference/en/               |
 |    7    |           Arduino Store           | https://store.arduino.cc/                          |
@@ -299,4 +299,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 
 |  **Date**  | **Revision** |  **Changes**  |
 |:----------:|:------------:|:-------------:|
-| 19/11/2026 |       1      | First release |
+| 30/11/2026 |       1      | First release |
