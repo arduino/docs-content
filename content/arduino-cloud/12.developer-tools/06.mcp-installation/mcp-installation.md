@@ -80,16 +80,8 @@ Add it once on claude.ai and it is available in the Claude web, desktop, and mob
 
    Optionally, to make a shared Space the default for this connector, select **Add header** under **Request headers** and add `X-Organization` with the Space ID as its value. See [Choose the Right Space](#choose-the-right-space).
 
-4. Scroll to the bottom of the dialog to save the connector, then connect it. Sign in with your Arduino account and select **Accept** on the authorization screen.
+4. Finish adding the connector and connect it. Sign in with your Arduino account and select **Accept** on the authorization screen.
 5. In a chat, open the tools menu and make sure **Arduino Cloud** is enabled.
-
-On Team and Enterprise plans, an Owner adds the connector under **Organization settings → Connectors**; members then connect their own Arduino account.
-
-<Alert type="note">
-
-Connector settings cannot be edited after they are saved. To fix a wrong client ID, remove the connector and add it again.
-
-</Alert>
 
 ### Claude Code
 
