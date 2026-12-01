@@ -17,9 +17,8 @@ Master edge AI hands-on with the Arduino® UNO Q Discovery Kit +AI, an all-in-on
 
 Edge AI education, STEM and STEAM curriculum delivery, vocational and technical training, professional upskilling, AI literacy programs, computer vision teaching, rapid prototyping
 
-# Intended Audience
-
-This is a general use product intended for users aged 14 and above.
+> [!NOTE]
+> **Intended Audience:** This is a general use product intended for users aged 14 and above.
 
 # Contents
 
