@@ -1,6 +1,6 @@
 <FeatureDescription>
 
-The Arduino® Student Kit R4 line turns theory into creative projects. Students learn the basics of electricity, schematics and safety, then move on to writing code, controlling circuits, driving a servo motor, making music and measuring light. Two sizes are available: the Arduino Student Kit R4 (AKX00086) for one or two learners, and the Arduino Education Starter Kit R4 (AKX00087) for classrooms.
+The Arduino® Student Kit line turns theory into creative projects. Students learn the basics of electricity, schematics and safety, then move on to writing code, controlling circuits, driving a servo motor, making music and measuring light. Two sizes are available: the Arduino Student Kit (AKX00086) for one or two learners, and the Arduino Education Starter Kit (AKX00087) for classrooms.
 
 </FeatureDescription>
 
@@ -34,7 +34,7 @@ Step-by-step online lessons and open-ended projects, aligned with NGSS and CSTA 
 
 <Feature title="Ready for the Classroom" image="configurability">
 
-The Arduino Education Starter Kit R4 packs four Arduino Student Kit sets with a storage box for each work group, built to last for multiple school years. Teacher guides and lesson plans make classroom integration simple.
+The Arduino Education Starter Kit packs four Arduino Student Kit sets with a storage box for each work group, built to last for multiple school years. Teacher guides and lesson plans make classroom integration simple.
 
 <FeatureWrapper>
   <FeatureLink title="Arduino Education Starter Kit Course" url="https://aesk.arduino.cc/"/>
