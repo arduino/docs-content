@@ -141,7 +141,7 @@ Run `apt-cache policy libasound2t64` and use the version listed for `ports.ubunt
 
 </Alert>
 
-Then hold the three packages so later system updates keep them at this version:
+Then hold the three packages so that later system updates keep them at this version:
 
 ```bash
 sudo apt-mark hold libasound2t64 libasound2-data libasound2-dev
