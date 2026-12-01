@@ -165,7 +165,7 @@ To release the hold later, run `sudo apt-mark unhold libasound2t64 libasound2-da
 
 ### Installing ROS 2 Jazzy
 
-The VENTUNO Q runs Ubuntu 24.04 on its main processor, which is one of the officially supported platforms for ROS 2 Jazzy Jalisco. With the ALSA packages aligned, you can follow the standard ROS 2 installation procedure.
+The VENTUNO Q runs Ubuntu 24.04 on its main processor, which is an officially supported platform for ROS 2 Jazzy Jalisco. With the ALSA packages aligned, you can follow the standard ROS 2 installation procedure.
 
 The installation process involves three main steps: making sure the locale is correctly configured, adding the official ROS 2 apt repository to the system, and then installing the packages. Follow the steps below in your terminal.
 
