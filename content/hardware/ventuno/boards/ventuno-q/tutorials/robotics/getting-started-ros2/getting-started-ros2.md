@@ -155,7 +155,7 @@ apt-mark showhold
 
 The output lists the three ALSA packages and any packages already included in the system image.
 
-Without the hold, a later full system upgrade (`sudo apt full-upgrade`) replaces the ALSA packages with the newer versions. It removes `ros-jazzy-desktop` and the packages that depend on it.
+Without the hold, a later full system upgrade (`sudo apt full-upgrade`) replaces the ALSA packages with newer versions. It removes `ros-jazzy-desktop` and its dependent packages.
 
 <Alert type="info">
 
