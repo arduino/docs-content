@@ -769,7 +769,7 @@ libasound2-dev : Depends: libasound2t64 (= 1.2.11-1ubuntu0.3) but 1.2.16.1-1~bpo
 E: Unable to correct problems, you have held broken packages.
 ```
 
-Follow the steps in [Aligning the ALSA Packages](#aligning-the-alsa-packages), then run the ROS 2 install command again.
+Follow the steps in [Aligning the ALSA Packages](#aligning-the-alsa-packages), then run the ROS 2 installation command again.
 
 If the `ros2` command is not found, make sure you have sourced the ROS 2 setup file with `source /opt/ros/jazzy/setup.bash`, or that this line is present in your `.bashrc`. Refer to the [Making the Environment Persistent](#making-the-environment-persistent) section if you have not done this yet.
 
