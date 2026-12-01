@@ -10,10 +10,9 @@ type: edu
 
 # Description
 
-<p style="text-align: justify;">The Arduino® Student Kit™ line is an introductory learning tool for students and educators getting started with electronics and programming. Built around the Arduino UNO R4 Minima, each kit includes sensors, actuators, a multimeter and the essential components needed to follow a structured STEAM learning path. No prior coding or electronics knowledge is required. Learners can finish their journey with the Arduino Junior Certification, an online multiple-choice exam that awards an official certificate.
-</p>
+The Arduino® Student Kit™ line is an introductory learning tool for students and educators getting started with electronics and programming. Built around the Arduino UNO R4 Minima, each kit includes sensors, actuators, a multimeter and the essential components needed to follow a structured STEAM learning path. No prior coding or electronics knowledge is required. Learners can finish their journey with the Arduino Junior Certification, an online multiple-choice exam that awards an official certificate.
 
-<p style="text-align: justify;">The line is available in two sizes:</p>
+The line is available in two sizes:
 
 - **Arduino Student Kit (AKX00086)**: one set of components, made for self-directed learning and homeschooling.
 - **Arduino Education Starter Kit™ (AKX00087)**: four sets of components with a storage box for each work group, made for classroom use.
@@ -32,9 +31,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 
 ## Arduino Student Kit vs Arduino Education Starter Kit
 
-<p style="text-align: justify;">
 Both kits share the same components per set and the same course content. The difference is scale and who is leading the learning.
-</p>
 
 |                          | **Arduino Student Kit (AKX00086)**               | **Arduino Education Starter Kit (AKX00087)**                         |
 |--------------------------|---------------------------------------------|-----------------------------------------------------------------|
@@ -46,27 +43,19 @@ Both kits share the same components per set and the same course content. The dif
 
 ## Application Examples
 
-<p style="text-align: justify;">
 The Arduino Student Kit line follows a hands-on learning approach: students apply theoretical concepts directly and see real-world results. Some of the settings where the kits fit best:
-</p>
 
-<ul>
-<li><strong>Classroom Lessons</strong>: Teachers can follow the structured, curriculum-aligned course with guided sessions, then let students experiment freely. Teacher guides and lesson plans support classroom integration.</li>
-<li><strong>Self-Directed and Home Learning</strong>: Learners and parents can follow the lessons side by side at home, mirroring what students would learn in a classroom.</li>
-<li><strong>Remote Learning</strong>: With all components in one box and the course online, students can stay hands-on even when they are not in the same room as the teacher.</li>
-<li><strong>After-School Programs and Summer Camps</strong>: The beginner-friendly approach works for groups with no prior coding or electronics knowledge.</li>
-<li><strong>Skills Assessment</strong>: Educators can use the Arduino Junior Certification to assess students' knowledge of electronics and programming at an individual or class level.</li>
-</ul>
+- **Classroom Lessons**: Teachers can follow the structured, curriculum-aligned course with guided sessions, then let students experiment freely. Teacher guides and lesson plans support classroom integration.
+- **Self-Directed and Home Learning**: Learners and parents can follow the lessons side by side at home, mirroring what students would learn in a classroom.
+- **Remote Learning**: With all components in one box and the course online, students can stay hands-on even when they are not in the same room as the teacher.
+- **After-School Programs and Summer Camps**: The beginner-friendly approach works for groups with no prior coding or electronics knowledge.
+- **Skills Assessment**: Educators can use the Arduino Junior Certification to assess students' knowledge of electronics and programming at an individual or class level.
 
 <div style="page-break-after: always;"></div>
 
 ## Arduino Student Kit Online Course
 
-<p style="text-align: justify;">
 The kits come with an online course of 9 step-by-step lessons and 2 open-ended projects, aligned with global education standards (NGSS, CSTA). Along with coding, students learn the basic concepts of electricity, safety, schematics, how to control a circuit, how to control a servo motor, how to produce sounds, tones and music, and how to measure the intensity of light.
-</p>
-
-<!-- TODO: confirm which entries are step-by-step lessons and which are open-ended projects, and confirm the course numbering. Titles below are taken from the AKX00086/AKX00087 testing sheet. -->
 
 | **Lesson / Project** |
 |----------------------|
@@ -82,18 +71,14 @@ The kits come with an online course of 9 step-by-step lessons and 2 open-ended p
 | Light Wave Radar     |
 | Smart Greenhouse     |
 
-<p style="text-align: justify;">
 The course is available in English, Chinese, Croatian, French, German, Italian, Portuguese, Spanish and Thai. You can access it at:
-</p>
 
-- Arduino Student Kit: <a href="https://studentkit.arduino.cc/" target="_blank">studentkit.arduino.cc</a>
-- Arduino Education Starter Kit: <a href="https://aesk.arduino.cc/" target="_blank">aesk.arduino.cc</a>
+- Arduino Student Kit: [studentkit.arduino.cc](https://studentkit.arduino.cc/)
+- Arduino Education Starter Kit: [aesk.arduino.cc](https://aesk.arduino.cc/)
 
 ## Arduino Junior Certification
 
-<p style="text-align: justify;">
 The Arduino Junior Certification is an online multiple-choice exam based on the Arduino Student Kit content. It gives students a basic official certification of their knowledge of Arduino-related electronics and programming.
-</p>
 
 | **Feature**         | **Details**                                         |
 |---------------------|-----------------------------------------------------|
@@ -105,11 +90,7 @@ The Arduino Junior Certification is an online multiple-choice exam based on the 
 | Results             | Pass or fail, shown immediately after submission    |
 | Certificate         | Downloadable Arduino Junior Certification certificate, granted on passing |
 
-<p style="text-align: justify;">
-An exam activation code entitles you to a single exam attempt. Codes can be purchased individually (without hardware) or in blocks for institutions. You can try a demo exam at <a href="https://certifications.arduino.cc/demo-junior" target="_blank">certifications.arduino.cc/demo-junior</a>.
-</p>
-
-<div style="page-break-after: always;"></div>
+An exam activation code entitles you to a single exam attempt. Codes can be purchased individually (without hardware) or in blocks for institutions. You can try a demo exam at [certifications.arduino.cc/demo-junior](https://certifications.arduino.cc/demo-junior).
 
 ## Features
 
@@ -175,17 +156,11 @@ An exam activation code entitles you to a single exam attempt. Codes can be purc
 - Resistors - 4.7 kΩ (x2)
 - Resistors - 10 kΩ (x1)
 
-<!-- TODO: add exploded view of the kit components (assets/kit-components.png) once provided -->
-
-<div style="page-break-after: always;"></div>
-
 #### Arduino UNO R4 Minima (SKU: ABX00080)
 
-<p style="text-align: justify;">
 The Arduino UNO R4 Minima is the first UNO board featuring a 32-bit microcontroller, the Renesas RA4M1. It keeps the classic UNO form factor and runs at 5 V, so it stays compatible with shields, accessories and circuits designed for older UNO revisions. Compared to earlier UNO boards it is faster, has more memory and adds built-in features such as a DAC, an RTC and HID support.
-</p>
 
-<!-- TODO: add Arduino UNO R4 Minima board image (assets/uno-r4-minima.png) -->
+![Included Board](assets/uno-minima.png)
 
 | **Feature**                       | **Specification**                                 |
 |-----------------------------------|---------------------------------------------------|
@@ -202,26 +177,14 @@ The Arduino UNO R4 Minima is the first UNO board featuring a 32-bit microcontrol
 | Communication Interfaces          | UART (1), I2C (1), SPI (1), CAN (1)               |
 | Additional Features               | RTC, OPAMP, DMA controller                        |
 
-<p style="text-align: justify;">
 The board has one USB-C port, used to power and program the board and to send and receive serial communication.
-</p>
 
-<div style="background-color: #FFCCCC; border-left: 6px solid #FF0000; margin: 20px 0; padding: 15px;">
-  <p style="text-align: justify;"><strong>Warning:</strong> Do not power the board with more than 5 V via the USB-C port.</p>
-</div>
+**Warning:** Do not power the board with more than 5 V via the USB-C port.
 
-<div style="background-color: rgba(0, 170, 228, 0.2); border-left: 6px solid rgba(0, 120, 180, 1); margin: 20px 0; padding: 15px;">
-  <p style="text-align: justify;">
-    For more technical information, schematics, and configuration details, refer to the official Arduino UNO R4 Minima documentation:
-    <a href="https://docs.arduino.cc/hardware/uno-r4-minima/" target="_blank" style="color: #0056b3; text-decoration: underline;">
-      Arduino UNO R4 Minima Official Documentation [1]
-    </a>
-  </p>
-</div>
+**Note:** For more technical information, schematics, and configuration details, refer to the official [Arduino UNO R4 Minima documentation](https://docs.arduino.cc/hardware/uno-r4-minima/) **[1]**.
 
 #### Multimeter
 
-<p style="text-align: justify;">
 Each set includes an ANENG DM850 digital multimeter with a pair of test leads. Students use it throughout the lessons to measure voltage, current and resistance in the circuits they build.
 </p>
 
@@ -249,7 +212,6 @@ Other features of the DM850:
 - Transistor (hFE) test socket
 - Dimensions: 74.5 mm x 139 mm x 33.6 mm
 
-<div style="page-break-after: always;"></div>
 
 ## Ratings
 
@@ -263,9 +225,7 @@ The recommended electrical and thermal operating ranges for the Arduino UNO R4 M
 | V<sub>USB</sub> | Input voltage from USB connector     | 4.8         | 5.0         | 5.5         | V        |
 | T<sub>OP</sub>  | Operating Temperature                | -40         | 25          | 85          | °C       |
 
-<div style="background-color: #FFFFE0; border-left: 6px solid #FFD700; margin: 20px 0; padding: 15px;">
-<p style="text-align: justify;"><strong>Note:</strong> Operating conditions reflect general limits for the main board and consider reasonable usage of connected peripherals. Component-specific ratings may vary.</p>
-</div>
+**Note:** Operating conditions reflect general limits for the main board and consider reasonable usage of connected peripherals. Component-specific ratings may vary.
 
 ### Pin Voltage and Current
 
@@ -274,59 +234,38 @@ The recommended electrical and thermal operating ranges for the Arduino UNO R4 M
 
 Never connect devices that draw higher current directly to a GPIO. To power external devices that need more current, such as servo motors, use an external power supply.
 
-<div style="page-break-after: always;"></div>
-
 ## Kit Power Supply
 
-<p style="text-align: justify;">
-The kits are powered through the Arduino UNO R4 Minima board. When connecting additional peripherals, make sure they are within the supported voltage and current limits.</p>
+The kits are powered through the Arduino UNO R4 Minima board. When connecting additional peripherals, make sure they are within the supported voltage and current limits.
 
-- <p style="text-align: justify;"><strong>USB-C Connector</strong>: Provides 5 V from the USB host. The board receives about 4.7 V because of a Schottky diode drop. Suitable for desktop and classroom use.</p>
-- <p style="text-align: justify;"><strong>VIN / Barrel Jack</strong>: Accepts 6-24 VDC, stepped down to 5 V by the onboard ISL854102FRZ buck converter. Schottky diodes provide reverse polarity and overvoltage protection.</p>
+- **USB-C Connector**: Provides 5 V from the USB host. The board receives about 4.7 V because of a Schottky diode drop. Suitable for desktop and classroom use.
+- **VIN / Barrel Jack**: Accepts 6-24 VDC, stepped down to 5 V by the onboard ISL854102FRZ buck converter. Schottky diodes provide reverse polarity and overvoltage protection.
 
-<div style="background-color: rgba(0, 170, 228, 0.2); border-left: 6px solid rgba(0, 120, 180, 1); margin: 20px 0; padding: 15px;">
-<p style="text-align: justify;"><strong>Note:</strong> A 9V battery and a 9V battery snap are included in each set and can be used as a power source.</p>
-</div>
+**Note:** A 9V battery and a 9V battery snap are included in each set and can be used as a power source.
 
-<div style="background-color: #FFCCCC; border-left: 6px solid #FF0000; margin: 20px 0; padding: 15px;">
-<p style="text-align: justify;"><strong>Warning:</strong> Exceeding the voltage or current ratings of the board or connected components may result in damage or unsafe operation. Always check the specifications of peripherals before connecting them.</p>
-</div>
-
-<div style="page-break-after: always;"></div>
+**Warning:** Exceeding the voltage or current ratings of the board or connected components may result in damage or unsafe operation. Always check the specifications of peripherals before connecting them.
 
 ## Device Operation
 
 ### Getting Started - Online Course
 
-<p style="text-align: justify;">
 The best place to start is the online course. Lesson 0, Getting Started, introduces the hardware in your kit, the software that controls it and good safety practices. Each kit has its own version of the course: the Arduino Student Kit course [2] and the Arduino Education Starter Kit course [3].
-</p>
 
 ### Getting Started - IDE
 
-<p style="text-align: justify;">
 To program the Arduino UNO R4 Minima offline, install the Arduino Desktop IDE [4]. To connect the board to your computer, use the USB-C cable included in the kit.
-</p>
 
 ### Getting Started - Arduino Cloud Editor
 
-<p style="text-align: justify;">
 The Arduino UNO R4 Minima also works with the Arduino Cloud Editor [5] after installing a simple plugin. The Cloud Editor is hosted online, so it is always up to date with the latest features and board support. Follow the Getting Started guide [6] to start coding in the browser and upload your sketches.
-</p>
 
 ### Online Resources
 
-<p style="text-align: justify;">
 Once you are comfortable with the basics, explore projects on Arduino Project Hub [7], the Arduino Language Reference [8] and the Arduino Library Reference [9]. When you are ready, test your knowledge with the Arduino Junior Certification [10].
-</p>
-
-<div style="page-break-after: always;"></div>
 
 ## Mechanical Information
 
 ### Arduino Student Kit (AKX00086) Dimensions
-
-<!-- TODO: add product dimensions (width, length, height) for AKX00086 -->
 
 | **View** | **Measurement** |
 |----------|-----------------|
@@ -348,31 +287,19 @@ Once you are comfortable with the basics, explore projects on Arduino Project Hu
 | Width    | 68.58 mm        |
 | Length   | 53.34 mm        |
 
-<!-- TODO: add Arduino UNO R4 Minima mechanical drawing (assets/mechanicalDrawing_R4Minima.png) -->
-
-<div style="page-break-after: always;"></div>
-
 ## Product Compliance
 
-<!-- TODO: confirm with Quality which certifications and DoCs apply to AKX00086 and AKX00087 at kit level. -->
-
-<p style="text-align: justify;">
 The Arduino Student Kit line is composed of multiple individual components, with the Arduino UNO R4 Minima being the main board. For detailed product compliance information, please refer to the corresponding documentation of the board included in the kit:
-</p>
 
 - [Arduino UNO R4 Minima Compliance Information](https://docs.arduino.cc/hardware/uno-r4-minima/) **[1]**
 
 ## Declaration of Conformity CE DoC (EU)
 
-<p style="text-align: justify;">
 We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).
-</p>
 
 ## Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
 
-<p style="text-align: justify;">
 Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.
-</p>
 
 | **Substance**                          | **Maximum Limit (ppm)** |
 | -------------------------------------- | ----------------------- |
@@ -389,35 +316,25 @@ Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the Europea
 
 Exemptions : No exemptions are claimed.
 
-<p style="text-align: justify;">
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (<a href="https://echa.europa.eu/web/guest/candidate-list-table">https://echa.europa.eu/web/guest/candidate-list-table</a>), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
-</p>
+Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs ([https://echa.europa.eu/web/guest/candidate-list-table](https://echa.europa.eu/web/guest/candidate-list-table)), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ## Conflict Minerals Declaration
 
-<p style="text-align: justify;">
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas.
-</p>
 
 ## FCC Caution
 
-<p style="text-align: justify;">
 The Arduino UNO R4 Minima of the Arduino Student Kit line is subject to individual FCC regulations. Please refer to the FCC documentation linked in the board's datasheet for specific compliance details:
-</p>
 
 - [Arduino UNO R4 Minima Compliance Information](https://docs.arduino.cc/hardware/uno-r4-minima/) **[1]**
 
-<p style="text-align: justify;">
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
-</p>
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions:
 
 (1) This device may not cause harmful interference
 
 (2) this device must accept any interference received, including interference that may cause undesired operation.
-
-<div style="page-break-after: always;"></div>
 
 ## Company Information
 
