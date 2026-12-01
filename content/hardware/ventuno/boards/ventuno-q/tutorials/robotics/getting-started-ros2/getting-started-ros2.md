@@ -121,7 +121,7 @@ If the upgrade ends with an error that mentions `qcom-adreno-common1`, complete 
 
 ### Aligning the ALSA Packages
 
-The VENTUNO Q receives system updates from the Arduino package repository, which can include newer versions of the ALSA audio libraries than the ones in Ubuntu 24.04.
+The VENTUNO Q receives system updates from the Arduino package repository, which can include newer ALSA audio libraries than those in Ubuntu 24.04.
 
 The ROS 2 Jazzy desktop packages depend on `libasound2-dev`, which is only available in the Ubuntu 24.04 version and must match the installed ALSA library exactly.
 
