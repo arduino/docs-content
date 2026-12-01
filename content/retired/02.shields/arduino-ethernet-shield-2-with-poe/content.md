@@ -45,7 +45,7 @@ Do you own a past version of this product? Check the [Arduino Ethernet Shield V1
 
 ### The shield
 
-The Arduino Ethernet Shield 2 allows an Arduino Board to connect to the internet. It is based on the ([Wiznet W5500 Ethernet chip](http://wizwiki.net/wiki/lib/exe/fetch.php?media=products:w5500:w5500_ds_v106e_141230.pdf)). The Wiznet W5500 provides a network (IP) stack capable of both TCP and UDP. It supports up to eight simultaneous socket connections. Use the Ethernet library to write sketches that connect to the Internet using the Shield. The Ethernet Shield 2 connects to an Arduino Board using long wire-wrap headers extending through the Shield. This keeps the pin layout intact and allows another Shield to be stacked on top of it.
+The Arduino Ethernet Shield 2 allows an Arduino Board to connect to the internet. It is based on the ([Wiznet W5500 Ethernet chip](https://docs.wiznet.io/Product/Chip/Ethernet/W5500)). The Wiznet W5500 provides a network (IP) stack capable of both TCP and UDP. It supports up to eight simultaneous socket connections. Use the Ethernet library to write sketches that connect to the Internet using the Shield. The Ethernet Shield 2 connects to an Arduino Board using long wire-wrap headers extending through the Shield. This keeps the pin layout intact and allows another Shield to be stacked on top of it.
 
 The most recent revision of the board exposes the 1.0 pinout on rev 3 of the Arduino UNO Board.
 
