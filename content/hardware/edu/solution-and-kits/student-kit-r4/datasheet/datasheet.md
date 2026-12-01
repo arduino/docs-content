@@ -186,7 +186,6 @@ The board has one USB-C port, used to power and program the board and to send an
 #### Multimeter
 
 Each set includes an ANENG DM850 digital multimeter with a pair of test leads. Students use it throughout the lessons to measure voltage, current and resistance in the circuits they build.
-</p>
 
 
 | **Function**            | **Range**                      | **Accuracy**                  |
