@@ -1,6 +1,6 @@
 ---
 identifier: AKX00086
-title: Arduino® Student Kit R4 Line
+title: Arduino® Student Kit™ Line
 type: edu
 ---
 
@@ -10,13 +10,13 @@ type: edu
 
 # Description
 
-<p style="text-align: justify;">The Arduino® Student Kit R4 line is an introductory learning tool for students and educators getting started with electronics and programming. Built around the Arduino UNO R4 Minima, each kit includes sensors, actuators, a multimeter and the essential components needed to follow a structured STEAM learning path. No prior coding or electronics knowledge is required. Learners can finish their journey with the Arduino Junior Certification, an online multiple-choice exam that awards an official certificate.
+<p style="text-align: justify;">The Arduino® Student Kit™ line is an introductory learning tool for students and educators getting started with electronics and programming. Built around the Arduino UNO R4 Minima, each kit includes sensors, actuators, a multimeter and the essential components needed to follow a structured STEAM learning path. No prior coding or electronics knowledge is required. Learners can finish their journey with the Arduino Junior Certification, an online multiple-choice exam that awards an official certificate.
 </p>
 
 <p style="text-align: justify;">The line is available in two sizes:</p>
 
-- **Arduino Student Kit R4 (AKX00086)**: one set of components, made for self-directed learning and homeschooling.
-- **Arduino Education Starter Kit R4 (AKX00087)**: four sets of components with a storage box for each work group, made for classroom use.
+- **Arduino Student Kit (AKX00086)**: one set of components, made for self-directed learning and homeschooling.
+- **Arduino Education Starter Kit™ (AKX00087)**: four sets of components with a storage box for each work group, made for classroom use.
 
 # Target Areas
 
@@ -30,13 +30,13 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 
 # CONTENTS
 
-## Arduino Student Kit R4 vs Arduino Education Starter Kit R4
+## Arduino Student Kit vs Arduino Education Starter Kit
 
 <p style="text-align: justify;">
 Both kits share the same components per set and the same course content. The difference is scale and who is leading the learning.
 </p>
 
-|                          | **Arduino Student Kit R4 (AKX00086)**               | **Arduino Education Starter Kit R4 (AKX00087)**                         |
+|                          | **Arduino Student Kit (AKX00086)**               | **Arduino Education Starter Kit (AKX00087)**                         |
 |--------------------------|---------------------------------------------|-----------------------------------------------------------------|
 | Intended use             | Self-directed learning and homeschooling    | Classroom integration within the school curriculum             |
 | Recommended group size   | 1 kit per 1-2 students                      | 1 kit per 8+ students                                           |
@@ -47,7 +47,7 @@ Both kits share the same components per set and the same course content. The dif
 ## Application Examples
 
 <p style="text-align: justify;">
-The Arduino Student Kit R4 line follows a hands-on learning approach: students apply theoretical concepts directly and see real-world results. Some of the settings where the kits fit best:
+The Arduino Student Kit line follows a hands-on learning approach: students apply theoretical concepts directly and see real-world results. Some of the settings where the kits fit best:
 </p>
 
 <ul>
@@ -60,7 +60,7 @@ The Arduino Student Kit R4 line follows a hands-on learning approach: students a
 
 <div style="page-break-after: always;"></div>
 
-## Arduino Student Kit R4 Online Course
+## Arduino Student Kit Online Course
 
 <p style="text-align: justify;">
 The kits come with an online course of 9 step-by-step lessons and 2 open-ended projects, aligned with global education standards (NGSS, CSTA). Along with coding, students learn the basic concepts of electricity, safety, schematics, how to control a circuit, how to control a servo motor, how to produce sounds, tones and music, and how to measure the intensity of light.
@@ -86,8 +86,8 @@ The kits come with an online course of 9 step-by-step lessons and 2 open-ended p
 The course is available in English, Chinese, Croatian, French, German, Italian, Portuguese, Spanish and Thai. You can access it at:
 </p>
 
-- Arduino Student Kit R4: <a href="https://studentkit.arduino.cc/" target="_blank">studentkit.arduino.cc</a>
-- Arduino Education Starter Kit R4: <a href="https://aesk.arduino.cc/" target="_blank">aesk.arduino.cc</a>
+- Arduino Student Kit: <a href="https://studentkit.arduino.cc/" target="_blank">studentkit.arduino.cc</a>
+- Arduino Education Starter Kit: <a href="https://aesk.arduino.cc/" target="_blank">aesk.arduino.cc</a>
 
 ## Arduino Junior Certification
 
@@ -115,8 +115,8 @@ An exam activation code entitles you to a single exam attempt. Codes can be purc
 
 ### Kit Contents
 
-- **AKX00086**: Arduino Student Kit R4, containing one set of the components listed below.
-- **AKX00087**: Arduino Education Starter Kit R4, containing four sets of the components listed below, plus a storage box for each work group.
+- **AKX00086**: Arduino Student Kit, containing one set of the components listed below.
+- **AKX00087**: Arduino Education Starter Kit, containing four sets of the components listed below, plus a storage box for each work group.
 
 #### Main Board
 
@@ -222,10 +222,32 @@ The board has one USB-C port, used to power and program the board and to send an
 #### Multimeter
 
 <p style="text-align: justify;">
-Each set includes a multimeter, used throughout the lessons to measure the circuits students build.
+Each set includes an ANENG DM850 digital multimeter with a pair of test leads. Students use it throughout the lessons to measure voltage, current and resistance in the circuits they build.
 </p>
 
-<!-- TODO: add multimeter specifications from the PM datasheet (model, measurement ranges, battery, safety category, image). -->
+
+| **Function**            | **Range**                      | **Accuracy**                  |
+|-------------------------|--------------------------------|-------------------------------|
+| DC Voltage              | 200 mV                         | ±(2% of reading + 3 digits)   |
+|                         | 2000 mV / 20 V / 200 V         | ±(2% of reading + 5 digits)   |
+|                         | 600 V                          | ±(2.5% of reading + 5 digits) |
+| AC Voltage              | 200 V / 600 V                  | ±(2% of reading + 10 digits)  |
+| AC Frequency Range      | 45 Hz - 450 Hz                 | -                             |
+| DC Current              | 200 µA / 2000 µA / 20 mA       | ±(2% of reading + 2 digits)   |
+|                         | 200 mA                         | ±(2.5% of reading + 2 digits) |
+|                         | 10 A                           | ±(2.5% of reading + 10 digits)|
+| Resistance              | 200 Ω                          | ±(2.5% of reading + 10 digits)|
+|                         | 2000 Ω / 20 kΩ / 200 kΩ / 2000 kΩ | ±(2.5% of reading + 4 digits) |
+| Audible Continuity Test | Yes                            | -                             |
+| Overload Protection     | 15 s                           | -                             |
+
+Other features of the DM850:
+
+- LCD screen with low battery indicator
+- Data hold button
+- Continuity detection indicator light
+- Transistor (hFE) test socket
+- Dimensions: 74.5 mm x 139 mm x 33.6 mm
 
 <div style="page-break-after: always;"></div>
 
@@ -277,7 +299,7 @@ The kits are powered through the Arduino UNO R4 Minima board. When connecting ad
 ### Getting Started - Online Course
 
 <p style="text-align: justify;">
-The best place to start is the online course. Lesson 0, Getting Started, introduces the hardware in your kit, the software that controls it and good safety practices. Students use the Arduino Student Kit course [2], and educators running the Arduino Education Starter Kit R4 use the Arduino Education Starter Kit course [3].
+The best place to start is the online course. Lesson 0, Getting Started, introduces the hardware in your kit, the software that controls it and good safety practices. Each kit has its own version of the course: the Arduino Student Kit course [2] and the Arduino Education Starter Kit course [3].
 </p>
 
 ### Getting Started - IDE
@@ -302,7 +324,7 @@ Once you are comfortable with the basics, explore projects on Arduino Project Hu
 
 ## Mechanical Information
 
-### Arduino Student Kit R4 (AKX00086) Dimensions
+### Arduino Student Kit (AKX00086) Dimensions
 
 <!-- TODO: add product dimensions (width, length, height) for AKX00086 -->
 
@@ -310,7 +332,7 @@ Once you are comfortable with the basics, explore projects on Arduino Project Hu
 |----------|-----------------|
 | Weight   | 0.9282 kg       |
 
-### Arduino Education Starter Kit R4 (AKX00087) Dimensions
+### Arduino Education Starter Kit (AKX00087) Dimensions
 
 | **View** | **Measurement** |
 |----------|-----------------|
@@ -335,7 +357,7 @@ Once you are comfortable with the basics, explore projects on Arduino Project Hu
 <!-- TODO: confirm with Quality which certifications and DoCs apply to AKX00086 and AKX00087 at kit level. -->
 
 <p style="text-align: justify;">
-The Arduino Student Kit R4 line is composed of multiple individual components, with the Arduino UNO R4 Minima being the main board. For detailed product compliance information, please refer to the corresponding documentation of the board included in the kit:
+The Arduino Student Kit line is composed of multiple individual components, with the Arduino UNO R4 Minima being the main board. For detailed product compliance information, please refer to the corresponding documentation of the board included in the kit:
 </p>
 
 - [Arduino UNO R4 Minima Compliance Information](https://docs.arduino.cc/hardware/uno-r4-minima/) **[1]**
@@ -380,7 +402,7 @@ As a global supplier of electronic and electrical components, Arduino is aware o
 ## FCC Caution
 
 <p style="text-align: justify;">
-The Arduino UNO R4 Minima of the Arduino Student Kit R4 line is subject to individual FCC regulations. Please refer to the FCC documentation linked in the board's datasheet for specific compliance details:
+The Arduino UNO R4 Minima of the Arduino Student Kit line is subject to individual FCC regulations. Please refer to the FCC documentation linked in the board's datasheet for specific compliance details:
 </p>
 
 - [Arduino UNO R4 Minima Compliance Information](https://docs.arduino.cc/hardware/uno-r4-minima/) **[1]**
