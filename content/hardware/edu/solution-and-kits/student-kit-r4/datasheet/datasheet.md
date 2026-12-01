@@ -21,6 +21,8 @@ The line is available in two sizes:
 
 Education, STEAM classrooms, after-school programs, summer camps, homeschooling
 
+This is a general use product intended for users aged 14 and above.
+
 **Product Intended Use**
 
 Arduino Hardware Products are primarily intended for development and prototyping but may also support production solutions. Developers must design and verify security controls early, based on the intended deployment environment. Security is a shared responsibility between Arduino and the solution builder, who must assess the hardware’s available security features and add any necessary protections.
@@ -361,4 +363,4 @@ This device complies with part 15 of the FCC Rules. Operation is subject to the 
 
 |  **Date**  | **Revision** |  **Changes**  |
 |:----------:|:------------:|:-------------:|
-| 25/11/2026 |       1      | First release |
+| 02/12/2026 |       1      | First release |
