@@ -131,7 +131,7 @@ Before installing ROS 2, set the ALSA library, its data package, and the develop
 sudo apt install libasound2t64=1.2.11-1ubuntu0.3 libasound2-data=1.2.11-1ubuntu0.3 libasound2-dev=1.2.11-1ubuntu0.3
 ```
 
-If the board has the newer ALSA packages, apt lists them as packages to be downgraded and asks for confirmation. Type `Y` to continue.
+If the board has newer ALSA packages, apt lists them as packages to downgrade and asks for confirmation. Type `Y` to continue.
 
 <Alert type="info">
 
