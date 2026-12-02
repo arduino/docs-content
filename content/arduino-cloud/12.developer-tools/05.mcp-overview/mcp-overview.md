@@ -5,6 +5,12 @@ tags: [Arduino Cloud, MCP, AI, Developer]
 author: Karl Söderby
 ---
 
+<Alert type="note">
+
+Please note that Arduino Cloud MCP is currently in public preview and is considered an experimental feature.
+
+</Alert>
+
 The Arduino® Cloud Model Context Protocol (MCP) server connects your AI assistant to your Arduino Cloud account. Describe what you want to build or inspect, and your assistant can use Cloud tools to create Things and variables, build dashboards, manage alerts, and retrieve device data.
 
 MCP is a standard that lets AI applications access external tools and information. Arduino hosts this server remotely, so you connect your client to a URL and sign in with your Arduino account. Your assistant selects the tools needed for your request; you do not need to write API calls or know resource IDs.
