@@ -1,6 +1,6 @@
 ---
 identifier: AKX00082
-title: Arduino® UNO™ Q Discovery Kit +AI
+title: Arduino® UNO Q Discovery Kit +AI
 type: maker
 author: Taddy Ho Chung
 ---
