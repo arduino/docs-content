@@ -85,7 +85,7 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Board Dimensions**  | 68.58 mm x 53.34 mm                                                         |
 
 > [!NOTE]
-> **Note:** For detailed information about the Arduino UNO Q board, please refer to its corresponding documentation available on [UNO Q Official Documentation](https://docs.arduino.cc/hardware/uno-q/) **[1]**
+> **Note:** For detailed information about the Arduino UNO Q board, please refer to its corresponding documentation available on [Arduino UNO Q Official Documentation](https://docs.arduino.cc/hardware/uno-q/) **[1]**
 
 #### Arduino USB Camera (SKU: TPX00246)
 
@@ -118,7 +118,7 @@ Below is a summary of the most important technical specifications of the Arduino
 > **Note:** The Arduino USB Camera uses a USB-A connector. The UNO Q provides a single USB-C port, so the camera connects to the UNO Q through the included Arduino USB-C Hub (8-in-1).
 
 > [!NOTE]
-> **Note:** For detailed information about the Arduino USB Camera, including the full list of supported resolutions and frame rates, please refer to its corresponding documentation available on [USB Camera Official Documentation](https://docs.arduino.cc/hardware/usb-camera/) **[7]**
+> **Note:** For detailed information about the Arduino USB Camera, including the full list of supported resolutions and frame rates, please refer to its corresponding documentation available on [Arduino USB Camera Official Documentation](https://docs.arduino.cc/hardware/usb-camera/) **[7]**
 
 #### Arduino USB-C Hub (8-in-1) (SKU: TPX00241)
 
@@ -168,7 +168,7 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Dimensions**            | 41 mm x 25.36 mm                                                    |
 
 > [!NOTE]
-> **Note:** For detailed information about the Arduino Modulino Buttons module, please refer to its corresponding documentation available on [Modulino Buttons Official Documentation](https://docs.arduino.cc/hardware/modulino-buttons/) **[2]**
+> **Note:** For detailed information about the Arduino Modulino Buttons module, please refer to its corresponding documentation available on [Arduino Modulino Buttons Official Documentation](https://docs.arduino.cc/hardware/modulino-buttons/) **[2]**
 
 #### Arduino Modulino Buzzer (SKU: ABX00108)
 
@@ -189,7 +189,7 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Dimensions**            | 41 mm x 25.36 mm                                                    |
 
 > [!NOTE]
-> **Note:** For detailed information about the Arduino Modulino Buzzer module, please refer to its corresponding documentation available on [Modulino Buzzer Official Documentation](https://docs.arduino.cc/hardware/modulino-buzzer/) **[3]**
+> **Note:** For detailed information about the Arduino Modulino Buzzer module, please refer to its corresponding documentation available on [Arduino Modulino Buzzer Official Documentation](https://docs.arduino.cc/hardware/modulino-buzzer/) **[3]**
 
 #### Arduino Modulino Thermo (SKU: ABX00103)
 
@@ -212,7 +212,7 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Dimensions**            | 41 mm x 25.36 mm                              |
 
 > [!NOTE]
-> **Note:** For detailed information about the Arduino Modulino Thermo module, please refer to its corresponding documentation available on [Modulino Thermo Official Documentation](https://docs.arduino.cc/hardware/modulino-thermo/) **[4]**
+> **Note:** For detailed information about the Arduino Modulino Thermo module, please refer to its corresponding documentation available on [Arduino Modulino Thermo Official Documentation](https://docs.arduino.cc/hardware/modulino-thermo/) **[4]**
 
 #### Arduino Modulino Movement (SKU: ABX00101)
  
@@ -235,7 +235,7 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Dimensions**            | 41 mm x 25.36 mm                                                                                  |
  
 > [!NOTE]
-> **Note:** For detailed information about the Arduino Modulino Movement module, please refer to its corresponding documentation available on [Modulino Movement Official Documentation](https://docs.arduino.cc/hardware/modulino-movement/) **[5]**
+> **Note:** For detailed information about the Arduino Modulino Movement module, please refer to its corresponding documentation available on [Arduino Modulino Movement Official Documentation](https://docs.arduino.cc/hardware/modulino-movement/) **[5]**
  
 #### Arduino Modulino Light (SKU: ABX00111)
  
@@ -258,7 +258,7 @@ Below is a summary of the most important technical specifications of the Arduino
 | **Dimensions**            | 41 mm x 25.36 mm                                           |
  
 > [!NOTE]
-> **Note:** For detailed information about the Arduino Modulino Light module, please refer to its corresponding documentation available on [Modulino Light Official Documentation](https://docs.arduino.cc/hardware/modulino-light/) **[6]**
+> **Note:** For detailed information about the Arduino Modulino Light module, please refer to its corresponding documentation available on [Arduino Modulino Light Official Documentation](https://docs.arduino.cc/hardware/modulino-light/) **[6]**
 
 #### Arduino USB-C Cable (24-Pin) (SKU: TPX00243)
 
