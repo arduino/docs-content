@@ -493,7 +493,7 @@ while True:
 The `ModulinoKnob` class provides the following properties and methods, most of which are used in the basic example above:
 
 - `.update()`: Reads the Modulino Knob and calls the callbacks of the events detected. Returns `True` if the value or the button state changed since the previous call.
-- `.value`: Gets or sets the current value.
+- `.value`: Gets or sets the current value. The value is stored in the `ModulinoKnob` object, not on the node.
 - `.range`: Gets or sets the range of the value as a tuple with its minimum and its maximum, for example, `(-10, 10)`. When a range is set, the value stops at its limits.
 - `.reset()`: Sets the value to zero.
 - `.pressed`: Returns `True` if the knob was pressed at the last call to `.update()`.
