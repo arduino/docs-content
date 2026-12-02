@@ -26,7 +26,7 @@ Applications are built in Arduino App Lab by stacking together ready-to-use Ardu
       <li>Qualcomm® Dragonwing™ QRB2210: quad-core Arm® Cortex®-A53 at 2.0 GHz</li>
       <li>STM32U585: Arm® Cortex®-M33 up to 160 MHz</li>
       <li>Debian Linux on the MPU, Arduino Core on Zephyr OS on the MCU</li>
-      <li>Classic UNO shape, compatible with UNO shields and accessories</li>
+      <li>Classic UNO form, compatible with UNO shields and accessories</li>
     </ul>
     <FeatureWrapper>
       <FeatureLink title="Learn More" url="../../hardware/uno-q/"/>
