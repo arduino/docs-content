@@ -1,0 +1,1804 @@
+---
+title: 'UNO UWB Shield User Manual'
+difficulty: intermediate
+compatible-products: [uwb-shield]
+description: 'Learn about the hardware and software features of the Arduino® UNO UWB Shield.'
+tags:
+  - UWB
+  - Positioning
+  - Real-time location
+  - Sensors
+  - User manual
+author: 'José Bagur'
+hardware:
+  - hardware/uno/shields/uwb-shield
+software:
+  - ide-v2
+---
+
+This user manual provides an overview of the UNO UWB Shield, covering its hardware and software elements. It explains how to set up, configure, and use the shield's main features.
+
+![ ](assets/hero-banner.png)
+
+## Hardware and Software Requirements
+
+### Hardware Requirements
+
+The following hardware is required to follow the examples in this user manual:
+
+- [UNO UWB Shield (SKU: ASX00087)](https://store.arduino.cc/products/uno-uwb-shield) (x1)
+- [Arduino UNO Q (SKU: ABX00162 or ABX00173)](https://store.arduino.cc/products/uno-q) (x1)
+- [Arduino Stella (SKU: ABX00131)](https://store.arduino.cc/products/stella) (x1)
+- [USB-C® cable (SKU: TPX00094)](https://store.arduino.cc/products/usb-cable2in1-type-c) (x2)
+- UWB-enabled smartphone (x1) (only for the smartphone ranging examples)
+
+<Alert type="info">
+
+**Note**: The UNO UWB Shield is not intended as a standalone device but as a shield that works with the UNO Q board. The real-time location system example requires additional boards, which are listed in its own section.
+
+</Alert>
+
+### Software Requirements
+
+The following software is required to follow the examples in this user manual:
+
+- [Arduino IDE 2.0+](https://www.arduino.cc/en/software)
+- [Arduino App Lab](https://docs.arduino.cc/software/applab/) (for the examples that combine a sketch with a Python® application)
+- [`UnoQUWBShield` library](https://github.com/arduino-libraries/UnoQUWBShield) (designed for the UNO UWB Shield)
+- [`Arduino_RouterBridge` library](https://github.com/arduino-libraries/Arduino_RouterBridge) (version 0.4.4 or later)
+- [`ArduinoBLE` library](https://github.com/arduino-libraries/ArduinoBLE)
+- [`StellaUWB` library](https://github.com/Truesense-it/StellaUWB) (designed for the Arduino Stella)
+- `Arduino UNO Q Boards` package, version 1.1.0 or later
+- [Arduino Mbed OS Stella Boards core](https://github.com/arduino/ArduinoCore-mbed) (required for the Arduino Stella)
+
+## UNO UWB Shield Overview
+
+The UNO UWB Shield adds Ultra-Wideband (UWB) distance measurement and real-time location capabilities to the UNO Q board. It is built around a Truesense UWB module based on the NXP® Trimension™ SR150 UWB transceiver, with three embedded PCB antennas, and plugs directly into the UNO headers.
+
+![The UNO UWB Shield](assets/front-page.png)
+
+In addition to the UWB module, the shield includes a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts the module’s signals to the logic level of the UNO Q. With the shield, the UNO Q can operate as an anchor in two-way ranging (TWR) and uplink time difference of arrival (UL-TDoA) systems. At the same time, its Linux environment handles networking and data processing.
+
+### Understanding UWB Technology
+
+Ultra-Wideband (UWB) is a radio technology that uses very low energy levels for short-range communication over a large portion of the radio spectrum. Unlike narrowband radio systems such as Bluetooth® or Wi-Fi®, which operate in specific frequency bands, UWB transmits across a wide frequency band (typically 500 MHz or more), enabling more precise distance measurement and location tracking.
+
+#### UWB vs. Traditional Narrowband Technologies
+
+The main difference between UWB and traditional wireless technologies lies in their transmission methods, as summarized in the table below.
+
+|   **Feature**  |   **Traditional Narrowband Radio**   |  **Ultra-Wideband Impulse Radio**  |
+|:--------------:|:------------------------------------:|:----------------------------------:|
+| Transmit Power |         Higher transmit power        |        Lower transmit power        |
+| Initialization |      Slow startup/initialization     |     Fast startup/initialization    |
+|     Latency    |             High latency             |          Very low latency          |
+|     Ranging    | Poor ranging (signal strength based) | Excellent ranging (time of flight) |
+|    Multipath   |       Poor multipath robustness      |   Very good multipath robustness   |
+
+Narrowband systems use frequency or amplitude modulation to send data, which requires a reference carrier frequency between the transmitter and the receiver. UWB uses impulse radio technology instead: short pulses of energy (typically less than 5 nanoseconds) spread across a wide frequency band. Because the receiver does not need to lock onto a carrier, links start quickly and the arrival time of each pulse can be measured with high precision.
+
+#### Spectrum and Frequencies
+
+UWB operates in frequency bands regulated by telecommunications authorities worldwide. The UNO UWB Shield uses channels CH5 and CH9 in the 6.24 to 8.24 GHz range, with a 500 MHz channel bandwidth, and complies with the IEEE 802.15.4z HRP UWB standard.
+
+#### How UWB Technology Works
+
+UWB devices measure distance by timing how long a radio signal takes to travel between them. Since radio waves travel at the speed of light (approximately 30 cm per nanosecond), measuring this time with sub-nanosecond precision yields centimeter-level accuracy.
+
+In two-way ranging (TWR), two devices exchange messages and measure the round-trip time, which removes the need for synchronized clocks. The exchange consists of the following steps:
+
+1. Device A sends a message to device B and records the transmission time.
+2. Device B receives the message and sends a response after a known delay.
+3. Device A receives the response and records the reception time.
+4. The round-trip time, minus the known delay, gives the distance between both devices.
+
+In uplink time difference of arrival (UL-TDoA), a mobile device transmits only short messages, and several fixed devices record each message's arrival time. A positioning server then compares these arrival times to calculate the mobile device's position. This method reduces the mobile device's activity and allows many devices to be tracked simultaneously.
+
+#### UWB System Components
+
+The devices in a UWB positioning system typically take one of the following two roles:
+
+- **Anchors**: Fixed devices, such as the UNO Q with the UNO UWB Shield, that provide the system's reference points.
+- **Tags**: Mobile devices, such as the Arduino Stella or a UWB-enabled smartphone, whose distance or position the system measures.
+
+### UNO UWB Shield Architecture Overview
+
+The top view of the UNO UWB Shield is shown in the image below:
+
+![The UNO UWB Shield main components (top view)](assets/user-manual-1.png)
+
+Here is an overview of the shield's main components shown in the image:
+
+- **UWB module**: A Truesense UWB module based on the NXP® Trimension™ SR150 UWB transceiver. It supports UWB channels CH5 and CH9 and complies with the IEEE 802.15.4z HRP UWB standard.
+- **UWB antennas**: The module has three embedded PCB antennas, one for transmission and two for reception.
+- **Step-down converter**: enerates the +1.8 VDC supply the UWB module requires from the UNO headers' +5 VDC pin.
+- **Level translator**: Adapts the SPI and control signals of the UWB module, which operate at +1.8 VDC, to the voltage level of the host board's `IOREF` pin.
+- **UNO headers**: 2.54 mm headers that connect the shield directly to the UNO Q.
+
+The shield communicates with the UNO Q over SPI and three control signals. The table below lists the header pins the shield uses.
+
+| **Header Pin** | **Shield Signal** | **Description**                                             |
+|:--------------:|:-----------------:|-------------------------------------------------------------|
+|      `5V`      |        5V         | Supply input of the shield (+5 VDC)                         |
+|     `IOREF`    |       IOREF       | Voltage reference for the host side of the level translator |
+|      `GND`     |        GND        | Ground                                                      |
+|      `D13`     |        SCK        | SPI clock                                                   |
+|      `D12`     |       CIPO        | SPI data from the UWB module to the host                    |
+|      `D11`     |       COPI        | SPI data from the host to the UWB module                    |
+|      `D10`     |        CS         | SPI chip select                                             |
+|      `D9`      |        RST        | UWB module reset/enable                                     |
+|      `D3`      |        RDY        | Ready signal from the UWB module                            |
+|      `D2`      |        INT        | Interrupt signal from the UWB module                        |
+
+<Alert type="info">
+
+**Note**: The pins listed above are reserved for the shield and cannot be used for other purposes while it is connected. The remaining header pins, including the analog inputs (`A0` to `A5`), are not used by the shield.
+
+</Alert>
+
+### Board Libraries
+
+The UNO UWB Shield and the Arduino Stella use different libraries and board packages because they have different microcontrollers and UWB modules.
+
+#### UNO UWB Shield Library
+
+The [`UnoQUWBShield` library](https://github.com/arduino-libraries/UnoQUWBShield), developed by Truesense, provides an application programming interface (API) to start the UWB stack, configure and manage ranging sessions, and receive ranging data. The library supports the following operating modes:
+
+- Two-way ranging (TWR) as a controller or a controlee, with one or multiple devices
+- Multiple simultaneous ranging sessions
+- Uplink time difference of arrival (UL-TDoA) as an anchor or synchronization anchor
+- Ranging with UWB-enabled iOS and Android smartphones
+
+<Alert type="info">
+
+**Note**: The `UnoQUWBShield` library requires the `Arduino UNO Q Boards` package, version 1.1.0 or later.
+
+</Alert>
+
+#### Arduino Stella Library
+
+Examples that use Arduino Stella as the second UWB device require the  [`StellaUWB` library](https://github.com/Truesense-it/StellaUWB) and the `Arduino Mbed OS Stella Boards` core.
+
+#### Installing the Libraries and Board Packages
+
+The `UnoQUWBShield` and `StellaUWB` libraries are installed manually from their GitHub repositories. To install each library, follow these steps:
+
+**Step 1: Download the library ZIP file**
+
+- Open the library repository on GitHub: [`UnoQUWBShield`](https://github.com/arduino-libraries/UnoQUWBShield) or [`StellaUWB`](https://github.com/Truesense-it/StellaUWB).
+- Click the **Code** button, select **Download ZIP**, and save the file to your computer.
+
+![Library repository on GitHub](assets/library-repository.png)
+
+**Step 2: Install the library in Arduino IDE**
+
+- In the Arduino IDE, navigate to `Sketch > Include Library > Add .ZIP Library...`
+- Select the downloaded ZIP file and click **Open**.
+- Navigate to `File > Examples` and check that the examples of the library are listed.
+
+![Installing a library from a ZIP file in the Arduino IDE](assets/library-installation.png)
+
+The `UnoQUWBShield` library depends on the `Arduino_RouterBridge` and `ArduinoBLE` libraries, which are not included in the ZIP file. To install them, follow these steps:
+
+- Navigate to `Tools > Manage libraries...` or click the **Library Manager** icon in the left tab of the Arduino IDE.
+- Search for `Arduino_RouterBridge` and install version 0.4.4 or later.
+- Search for `ArduinoBLE` and install the latest version.
+
+#### Installing the Library in Arduino App Lab
+
+The Arduino App Lab applications described in this user manual also require the `UnoQUWBShield` library. In Arduino App Lab, sketch libraries are added to each App individually, so the library must be added to every App that uses the shield. To add it, use the same ZIP file downloaded from the library repository and follow the instructions in the [Add Sketch Libraries](https://docs.arduino.cc/software/app-lab/apps/develop-apps/#add-sketch-libraries) section of the Arduino App Lab documentation.
+
+### Pinout
+
+The full pinout is available and downloadable as a PDF from the link below:
+
+- [UNO UWB Shield pinout](https://docs.arduino.cc/resources/pinouts/ASX00087-full-pinout.pdf)
+
+### Datasheet
+
+The complete datasheet is available and downloadable as a PDF from the link below:
+
+- [UNO UWB Shield datasheet](https://docs.arduino.cc/resources/datasheets/ASX00087-datasheet.pdf)
+
+### Schematics
+
+The complete schematics are available and downloadable as a PDF from the link below:
+
+- [UNO UWB Shield schematics](https://docs.arduino.cc/resources/schematics/ASX00087-schematics.pdf)
+
+### STEP Files
+
+The complete STEP files are available and downloadable from the link below:
+
+- [UNO UWB Shield STEP files](../../downloads/ASX00087-step.zip)
+
+## First Use
+
+### Unboxing the Product
+
+When you open the UNO UWB Shield box, you will find the shield with its UNO headers already assembled on the bottom side. The UWB module is located on one edge of the shield and extends beyond the board outline.
+
+<Alert type="info">
+
+**Note**: The UNO UWB Shield is not designed to work as a standalone device. It must be connected to a UNO Q board, which powers the shield and runs the sketches and applications that control it.
+
+</Alert>
+
+### Connecting the Shield
+
+Align the headers of the UNO UWB Shield with the UNO headers of the UNO Q, as shown in the image below:
+
+![Connecting the UNO UWB Shield to the UNO Q board](assets/user-manual-4.png)
+
+Then, gently press the shield onto the UNO Q until it is firmly seated, as shown in the image below:
+
+![The UNO UWB Shield with the UNO Q board](assets/user-manual-5.png)
+
+<Alert type="warning">
+
+**Important note**: Make sure the UNO Q is powered off before connecting or disconnecting the shield to prevent damage to either board.
+
+</Alert>
+
+### Powering the Shield
+
+The UNO UWB Shield is powered exclusively through the `5V` pin of the UNO headers (+5 VDC), supplied by the UNO Q. An onboard step-down converter generates the +1.8 VDC supply the UWB module requires, and the `IOREF` pin supplies the host side of the level translator.
+
+<Alert type="warning">
+
+**Important note**: The UNO UWB Shield has no independent power input. The UWB module is powered whenever the UNO Q supplies +5 VDC, and the host board cannot switch off its supply.
+
+</Alert>
+
+### Two-Way Ranging Example
+
+Let's use the UNO UWB Shield with the UNO Q to measure the distance to an Arduino Stella with two-way ranging (TWR). This example serves as the `Hello World` of the shield: it verifies the connection between the shield and the UNO Q, the connection between the UNO Q and the Arduino IDE, and that the `UnoQUWBShield` library, the board, and the shield work as expected.
+
+#### How It Works
+
+The example uses two devices with different roles in the ranging session, as described in the following steps:
+
+1. **Session setup**: Both devices start a ranging session with the same session ID (`0x11223344`) and with each other's address as the destination.
+2. **Ranging rounds**: The Arduino Stella, as controller (initiator), starts every ranging round. The UNO Q with the UNO UWB Shield, as the controlee (responder), answers.
+3. **Distance report**: Each completed ranging round produces a ranging notification with the measured distance, which both devices print to the Serial Monitor.
+
+<Alert type="info">
+
+**Note**: In UWB communication, the controller (also called initiator) is the device that starts and schedules the ranging rounds, and the controlee (also called responder) is the device that answers them. In positioning systems, mobile tags often take the controller role and fixed anchors the controlee role.
+
+</Alert>
+
+#### Uploading the Sketches
+
+First, connect the UNO UWB Shield to the UNO Q as described in the [Connecting the Shield](#connecting-the-shield) section. Then, connect the UNO Q to your computer with a USB-C® cable, open the Arduino IDE, and select the board.
+
+Open the `UWB_RangingControlee` example from `File > Examples > UnoQUWBShield`, or copy and paste the sketch below into a new sketch in the Arduino IDE:
+
+```arduino
+/*
+ * This example shows how to use the UnoQUWBShield library to measure the distance
+ * between two boards with Two-Way Ranging (TWR), using this board as the controlee.
+ *
+ * The controlee, also called responder, answers the ranging rounds started by a
+ * controller board. Both use session ID 0x11223344; this board has the address
+ * 0x2222 and the controller 0x1111.
+ * Each ranging notification is printed with its measurement type, followed by the
+ * distance of every valid measurement.
+ * The red LED of the UNO Q toggles every second to show that the sketch is running.
+ *
+ * Hardware setup:
+ * - 1x Arduino UNO Q with UWB Shield running this sketch
+ * - 1x controller, one of:
+ *   - an Arduino UNO Q with UWB Shield running the UWB_RangingController example
+ *   - an Arduino Stella running the UWB_Tracker example of the StellaUWB library
+ *
+ * Instructions:
+ * 1. Upload this sketch to the UNO Q.
+ * 2. Upload UWB_RangingController (UNO Q) or UWB_Tracker (Stella) to the
+ *    controller board.
+ * 3. Open the Serial Monitor (or the App Lab console) to see the distance.
+ *
+ * This example code is in the public domain.
+ */
+
+extern "C" {
+#include <zephyr/kernel.h>
+}
+
+#include <UnoQUWBShield.h>
+
+
+// handler for ranging notifications
+void rangingHandler(UWBRangingData &rangingData) {
+  Serial.print("GOT RANGING DATA - Type: "  );
+  Serial.println(rangingData.measureType());
+  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
+  {
+    
+    RangingMeasures twr=rangingData.twoWayRangingMeasure();
+    for(int j=0;j<rangingData.available();j++)
+    {
+
+      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
+      {
+        Serial.print("Distance: ");
+        Serial.println(twr[j].distance);  
+      }
+    }
+   
+  }
+  
+}
+
+static void uwb_loop(void *p1, void *p2, void *p3) {
+  (void)p1;
+  (void)p2;
+  (void)p3;
+
+  //define the source (this device) and destination MAC addresses, using 2-bytes MACs
+  uint8_t devAddr[]={0x22,0x22};
+  uint8_t destination[]={0x11,0x11};
+  UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT,devAddr);
+  UWBMacAddress dstAddr(UWBMacAddress::Size::SHORT,destination);
+
+  delay(1000);
+  
+  // register the ranging notification handler before starting
+  UWB.registerRangingCallback(rangingHandler);
+  
+  Serial.println("Starting UWB ...");
+  UWB.begin(Serial); //start the UWB stack, use Serial for the log output
+  
+  //wait until the stack is initialised
+  while(UWB.state()!=0)
+    delay(10);
+
+  Serial.println("Starting session ...");
+  //setup a session with ID 0x11223344
+  UWBRangingControlee myControlee(0x11223344, srcAddr, dstAddr);
+
+  //prepare the session applying the default parameters
+  myControlee.init();
+  
+  //start the session
+  myControlee.start();
+
+  while (1)
+    delay(10);
+}
+// The UWB thread is created in setup(): K_THREAD_DEFINE stops a sketch loaded
+// in Dynamic link mode (arduino/ArduinoCore-zephyr#243).
+K_THREAD_STACK_DEFINE(uwb_stack, 8192);
+static struct k_thread uwb_thread;
+
+void setup() {
+  // Start the UWB thread 5 s after boot, without waiting for the Serial Monitor.
+  k_thread_create(&uwb_thread, uwb_stack, K_THREAD_STACK_SIZEOF(uwb_stack),
+                  uwb_loop, NULL, NULL, NULL, 8, 0, K_MSEC(5000));
+
+  Serial.begin(115200);
+  while (!Serial);
+
+#if defined(ARDUINO_UNO_Q)
+  /* Only the UNO Q has an RGB LED. */
+  pinMode(LED4_R, OUTPUT);
+  digitalWrite(LED4_R, LOW);
+#endif
+
+}
+
+void loop() {
+#if defined(ARDUINO_UNO_Q)
+  /* Only the UNO Q has an RGB LED. */
+  digitalWrite(LED4_R, !digitalRead(LED4_R));
+#endif
+  delay(1000);
+}
+```
+
+Click the **Verify** button to compile the sketch and check for errors, then click the **Upload** button to program the UNO Q.
+
+Next, connect the Arduino Stella to your computer with a second USB-C cable and select it in the Arduino IDE. Open the `UWB_Tracker` example from `File > Examples > StellaUWB`, or copy and paste the sketch below into a new sketch:
+
+```arduino
+#include "StellaUWB.h"
+
+
+/**
+ * Two-Way Ranging - Initiator / Controller
+ *
+ * Sets up the Arduino Stella as a Two-Way Ranging Initiator/Controller and
+ * prints the measured distance to its peer.
+ *
+ * Hardware: 2 boards.
+ *   This board  : UWB_Tracker   (own MAC 0x1111, peer 0x2222)
+ *   Second board: UWB_Controlee (own MAC 0x2222, peer 0x1111)
+ *
+ * The two sketches are already configured to address each other. For additional
+ * pairs, give each board a unique devAddr and set destination to match.
+ */
+
+
+//define the source (this device) and destination MAC addresses, using 2-bytes MACs
+uint8_t devAddr[]={0x11,0x11};
+uint8_t destination[]={0x22,0x22};
+UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT,devAddr);
+UWBMacAddress dstAddr(UWBMacAddress::Size::SHORT,destination);
+
+//setup a session with ID 0x11223344, in this case it defines a Two-Way 
+//Ranging Initiator/Controller
+UWBTracker myTracker(0x11223344,srcAddr,dstAddr);
+
+// handler for ranging notifications
+void rangingHandler(UWBRangingData &rangingData) {
+  Serial.print("GOT RANGING DATA - Type: "  );
+  Serial.println(rangingData.measureType());
+  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
+  {
+    
+    RangingMeasures twr=rangingData.twoWayRangingMeasure();
+    for(int j=0;j<rangingData.available();j++)
+    {
+
+      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
+      {
+        Serial.print("Distance: ");
+        Serial.println(twr[j].distance);  
+      }
+    }
+   
+  }
+  
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  // Wait for the serial port to open (up to 3 seconds)
+  // This ensures you don't miss the initial "Starting UWB..." prints
+  // and prevents the IDE from hanging on "Upload done" if the board 
+  // starts running immediately before the COM port re-enumerates.
+  uint32_t t = millis();
+  while (!Serial && (millis() - t < 3000)) { delay(10); }
+  delay(1000);
+ 
+  // register the ranging notification handler before starting
+  UWB.registerRangingCallback(rangingHandler);
+  
+  UWB.begin(); //start the UWB stack, use Serial for the log output
+  Serial.println("Starting UWB ...");
+
+  //wait until the stack is initialised
+  while(UWB.state()!=0)
+    delay(10);
+
+  //setup the session
+  Serial.println("Starting session ...");
+  
+  //To run this board as a Responder/Controlee instead, construct the session as:
+  //  UWBTracker myTracker(0x11223344, dstAddr, srcAddr,
+  //                       uwb::DeviceRole::RESPONDER, uwb::DeviceType::CONTROLEE);
+
+  //add the session to the session manager, in case you want to manage multiple connections
+  UWBSessionManager.addSession(myTracker);
+
+  //prepare the session applying the default parameters
+  myTracker.init();
+  
+  //start the session
+  myTracker.start();
+}
+
+void loop() {
+
+  delay(1000);
+}
+```
+
+Upload the sketch to the Arduino Stella following the same steps.
+
+<Alert type="info">
+
+**Note**: The session parameters of both sketches already match: the UNO Q uses the address `0x2222` and expects its peer at `0x1111`, while the Arduino Stella uses the address `0x1111` and expects its peer at `0x2222`. Both use the session ID `0x11223344`.
+
+</Alert>
+
+#### Test It Yourself
+
+With both sketches uploaded, open the Serial Monitor of the UNO Q at 115200 baud. The red LED of the UNO Q toggles every second to show that the sketch is running, and the Serial Monitor shows the messages `Starting UWB ...` and `Starting session ...`, followed by the ranging notifications:
+
+```
+Starting UWB ...
+Starting session ...
+GOT RANGING DATA - Type: 1
+Distance: 123
+```
+
+Move the Arduino Stella closer to and further from the UNO UWB Shield and check that the reported distance changes accordingly. The distance is reported in centimeters; for example, `Distance: 123` corresponds to 1.23 meters. For best results, keep a clear line of sight between both devices.
+
+## Two-Way Ranging
+
+The [Two-Way Ranging Example](#two-way-ranging-example) of the First Use section used the UNO Q with the UNO UWB Shield as the controlee of a ranging session. This section explains the main parts of that sketch and then shows the opposite configuration, with the UNO Q as the controller and the Arduino Stella as the controlee.
+
+### Key Components of the Example Sketch
+
+The two-way ranging sketches of the `UnoQUWBShield` library share the same structure. The most important parts of the `UWB_RangingControlee` sketch are the following:
+
+1. **Libraries**
+
+```arduino
+extern "C" {
+#include <zephyr/kernel.h>
+}
+
+#include <UnoQUWBShield.h>
+```
+
+The sketch includes the `UnoQUWBShield` library, which provides the UWB API, and the Zephyr kernel header, which is required to create the thread that runs the UWB code.
+
+2. **Ranging Data Handler**
+
+```arduino
+void rangingHandler(UWBRangingData &rangingData) {
+  Serial.print("GOT RANGING DATA - Type: "  );
+  Serial.println(rangingData.measureType());
+  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
+  {
+    
+    RangingMeasures twr=rangingData.twoWayRangingMeasure();
+    for(int j=0;j<rangingData.available();j++)
+    {
+
+      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
+      {
+        Serial.print("Distance: ");
+        Serial.println(twr[j].distance);  
+      }
+    }
+   
+  }
+  
+}
+```
+
+This callback function is called every time the UWB stack reports new ranging data. It checks that the measurement type is two-way ranging, then iterates through the available measurements and prints the distance for valid ones. A measurement is valid when its `status` is `0` and its `distance` is different from `0xFFFF`, a value reserved for invalid distances.
+
+3. **UWB Thread**
+
+```arduino
+K_THREAD_STACK_DEFINE(uwb_stack, 8192);
+static struct k_thread uwb_thread;
+
+void setup() {
+  // Start the UWB thread 5 s after boot, without waiting for the Serial Monitor.
+  k_thread_create(&uwb_thread, uwb_stack, K_THREAD_STACK_SIZEOF(uwb_stack),
+                  uwb_loop, NULL, NULL, NULL, 8, 0, K_MSEC(5000));
+```
+
+The UWB code does not run in the `setup()` and `loop()` functions but in a dedicated Zephyr thread, created in `setup()` with its own 8192-byte stack. The thread runs the `uwb_loop()` function and starts five seconds after the board boots.
+
+<Alert type="info">
+
+The `setup()` function waits for the Serial Monitor to be opened before it continues, so the red LED of the UNO Q does not start toggling until then. **The UWB thread does not wait for the Serial Monitor, the ranging session starts even if it is closed**.
+
+</Alert>
+
+1. **Addresses and Session Setup**
+
+```arduino
+  uint8_t devAddr[]={0x22,0x22};
+  uint8_t destination[]={0x11,0x11};
+  UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT,devAddr);
+  UWBMacAddress dstAddr(UWBMacAddress::Size::SHORT,destination);
+```
+
+Each device in a ranging session has its own address and needs its peer's address. The sketch uses short (2-byte) addresses: `0x2222` for the UNO Q and `0x1111` for the controller.
+
+```arduino
+  UWB.registerRangingCallback(rangingHandler);
+  
+  Serial.println("Starting UWB ...");
+  UWB.begin(Serial); //start the UWB stack, use Serial for the log output
+  
+  //wait until the stack is initialised
+  while(UWB.state()!=0)
+    delay(10);
+
+  Serial.println("Starting session ...");
+  //setup a session with ID 0x11223344
+  UWBRangingControlee myControlee(0x11223344, srcAddr, dstAddr);
+
+  //prepare the session applying the default parameters
+  myControlee.init();
+  
+  //start the session
+  myControlee.start();
+```
+
+The initialization follows this sequence:
+
+- The ranging callback is registered with the `UWB.registerRangingCallback()` function.
+- The UWB stack is started with the `UWB.begin()` function, and the sketch waits until the `UWB.state()` function returns `0`, which indicates that the stack is initialized.
+- A `UWBRangingControlee` object is created with the session ID and both addresses. This class configures the session as a responder in a one-to-one, double-sided two-way ranging (DS-TWR) session.
+- The session is prepared with the `init()` function and started with the `start()` function.
+
+After starting the session, the thread stays in an endless loop. The callback function handles the ranging notifications asynchronously.
+
+### UNO Q as Controller
+
+In this configuration, the UNO Q with the UNO UWB Shield starts the ranging rounds, and the Arduino Stella answers them. The UNO Q uses the `UWB_RangingController` example of the `UnoQUWBShield` library, which follows the structure described above and replaces the `UWBRangingControlee` class with the `UWBRangingController` class.
+
+Open the `UWB_RangingController` example from `File > Examples > UnoQUWBShield`, or copy and paste the sketch below into a new sketch in the Arduino IDE:
+
+```arduino
+/*
+ * This example shows how to use the UnoQUWBShield library to measure the distance
+ * between two boards with Two-Way Ranging (TWR), using this board as the controller.
+ *
+ * The controller, also called initiator, starts every ranging round and a
+ * controlee board answers. Both use session ID 0x11223344; this board has the
+ * address 0x1111 and the controlee 0x2222.
+ * Each ranging notification is printed with its measurement type, followed by the
+ * distance of every valid measurement.
+ * The red LED of the UNO Q toggles every second to show that the sketch is running.
+ *
+ * Hardware setup:
+ * - 1x Arduino UNO Q with UWB Shield running this sketch
+ * - 1x controlee, one of:
+ *   - an Arduino UNO Q with UWB Shield running the UWB_RangingControlee example
+ *   - an Arduino Stella running the UWB_RangingControlee example of the
+ *     StellaUWB library
+ *
+ * Instructions:
+ * 1. Upload this sketch to the UNO Q.
+ * 2. Upload the matching UWB_RangingControlee example to the controlee board.
+ * 3. Open the Serial Monitor (or the App Lab console) to see the distance.
+ *
+ * This example code is in the public domain.
+ */
+
+extern "C" {
+#include <zephyr/kernel.h>
+}
+
+#include <UnoQUWBShield.h>
+
+
+// handler for ranging notifications
+void rangingHandler(UWBRangingData &rangingData) {
+  Serial.print("GOT RANGING DATA - Type: "  );
+  Serial.println(rangingData.measureType());
+  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
+  {
+    
+    RangingMeasures twr=rangingData.twoWayRangingMeasure();
+    for(int j=0;j<rangingData.available();j++)
+    {
+
+      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
+      {
+        Serial.print("Distance: ");
+        Serial.println(twr[j].distance);  
+      }
+    }
+   
+  }
+  
+}
+
+static void uwb_loop(void *p1, void *p2, void *p3) {
+  (void)p1;
+  (void)p2;
+  (void)p3;
+  
+  // declare source and destination mac addresses for this session
+  uint8_t devAddr[] = {0x11, 0x11};
+  uint8_t destination[] = {0x22, 0x22};
+  UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT, devAddr);
+  UWBMacAddress dstAddr(UWBMacAddress::Size::SHORT, destination);
+
+  delay(1000);
+
+  // register the ranging notification handler before starting
+  UWB.registerRangingCallback(rangingHandler);
+  
+  Serial.println("Starting UWB ...");
+  UWB.begin(Serial); //start the UWB stack, use Serial for the log output
+  
+  //wait until the stack is initialised
+  while(UWB.state()!=0)
+    delay(10);
+
+  Serial.println("Starting session ...");
+  //setup a session with ID 0x11223344;
+  UWBRangingController myController(0x11223344, srcAddr, dstAddr);
+  myController.init();
+  myController.start();
+
+  while (1)
+    delay(10);
+}
+// The UWB thread is created in setup(): K_THREAD_DEFINE stops a sketch loaded
+// in Dynamic link mode (arduino/ArduinoCore-zephyr#243).
+K_THREAD_STACK_DEFINE(uwb_stack, 8192);
+static struct k_thread uwb_thread;
+
+void setup()
+{
+  // Start the UWB thread 5 s after boot, without waiting for the Serial Monitor.
+  k_thread_create(&uwb_thread, uwb_stack, K_THREAD_STACK_SIZEOF(uwb_stack),
+                  uwb_loop, NULL, NULL, NULL, 8, 0, K_MSEC(5000));
+  Serial.begin(115200);
+  while (!Serial);
+
+#if defined(ARDUINO_UNO_Q)
+  /* Only the UNO Q has an RGB LED. */
+  pinMode(LED4_R, OUTPUT);
+  digitalWrite(LED4_R, LOW);
+#endif
+}
+
+void loop()
+{
+#if defined(ARDUINO_UNO_Q)
+  /* Only the UNO Q has an RGB LED. */
+  digitalWrite(LED4_R, !digitalRead(LED4_R));
+#endif
+  delay(1000);
+}
+```
+
+For the Arduino Stella, open the `UWB_RangingControlee` example from `File > Examples > StellaUWB`, or copy and paste the sketch below into a new sketch:
+
+```arduino
+#include "StellaUWB.h"
+
+
+/**
+ * Two-Way Ranging - Responder / Controlee
+ *
+ * Sets up the Arduino Stella as a Two-Way Ranging Responder/Controlee and
+ * prints the measured distance to its peer.
+ *
+ * Hardware: 2 boards.
+ *   This board  : UWB_Controlee (own MAC 0x2222, peer 0x1111)
+ *   Second board: UWB_Tracker   (own MAC 0x1111, peer 0x2222)
+ *
+ * The two sketches are already configured to address each other. For additional
+ * pairs, give each board a unique devAddr and set destination to match.
+ */
+
+
+//define the source (this device) and destination MAC addresses, using 2-bytes MACs
+uint8_t devAddr[]={0x22,0x22};
+uint8_t destination[]={0x11,0x11};
+UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT,devAddr);
+UWBMacAddress dstAddr(UWBMacAddress::Size::SHORT,destination);
+
+//setup a session with ID 0x11223344, in this case it defines a Two-Way 
+//Ranging Responder/Controlee
+UWBRangingControlee myControlee(0x11223344,srcAddr,dstAddr);
+
+// handler for ranging notifications
+void rangingHandler(UWBRangingData &rangingData) {
+  Serial.print("GOT RANGING DATA - Type: "  );
+  Serial.println(rangingData.measureType());
+  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
+  {
+    
+    RangingMeasures twr=rangingData.twoWayRangingMeasure();
+    for(int j=0;j<rangingData.available();j++)
+    {
+
+      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
+      {
+        Serial.print("Distance: ");
+        Serial.println(twr[j].distance);  
+      }
+    }
+   
+  }
+  
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  // Wait for the serial port to open (up to 3 seconds)
+  // This ensures you don't miss the initial "Starting UWB..." prints
+  // and prevents the IDE from hanging on "Upload done" if the board 
+  // starts running immediately before the COM port re-enumerates.
+  uint32_t t = millis();
+  while (!Serial && (millis() - t < 3000)) { delay(10); }
+  delay(1000);
+ 
+  // register the ranging notification handler before starting
+  UWB.registerRangingCallback(rangingHandler);
+  
+  UWB.begin(); //start the UWB stack, use Serial for the log output
+  Serial.println("Starting UWB ...");
+
+  //wait until the stack is initialised
+  while(UWB.state()!=0)
+    delay(10);
+
+  //setup the session
+  Serial.println("Starting session ...");
+  
+  //add the session to the session manager, in case you want to manage multiple connections
+  UWBSessionManager.addSession(myControlee);
+
+  //prepare the session applying the default parameters
+  myControlee.init();
+  
+  //start the session
+  myControlee.start();
+}
+
+void loop() {
+
+  delay(1000);
+}
+```
+
+<Alert type="info">
+
+The addresses are now reversed with respect to the _First Use_ example: the UNO Q uses the address `0x1111` and the Arduino Stella the address `0x2222`. The session ID is the same: `0x11223344`.
+
+</Alert>
+
+### Try It Yourself
+
+To test this configuration, follow these steps:
+
+1. Connect the UNO UWB Shield to the UNO Q and upload the `UWB_RangingController` sketch to the UNO Q.
+2. Upload the `UWB_RangingControlee` sketch of the `StellaUWB` library to the Arduino Stella.
+3. Open the Serial Monitor of the UNO Q at 115200 baud.
+
+The Serial Monitor shows the same messages as in the First Use example, with the distance measured to the Arduino Stella. Both devices report ranging data, so the Arduino Stella's Serial Monitor also shows the measured distance.
+
+## One-to-Many Ranging
+
+In a one-to-many (multicast) ranging session, a single controller measures its distance to several controlled devices within the same session. This allows one fixed device to monitor several mobile devices in the same area. In this example, the UNO Q with the UNO UWB Shield is the controller and ranges with up to four Arduino Stella boards.
+
+### Hardware Requirements
+
+This example uses the following hardware in addition to the UNO Q with the UNO UWB Shield:
+
+- Arduino Stella (x1 to x4)
+- USB-C® cable (x1 per board)
+
+<Alert type="info">
+
+The example also works with a single Arduino Stella. The addresses in the controller list for boards that do not respond are skipped.
+
+</Alert>
+
+### How It Works
+
+All the devices use the same session ID (`0x11223344`). The controller has the address `0x1111` and holds a list of its controlees' addresses, as shown in the table below.
+
+|     **Device**     |          **Role**          | **Address** |
+|:------------------:|:--------------------------:|:-----------:|
+|  UNO Q with shield |   Controller (initiator)   |   `0x1111`  |
+|  Arduino Stella 1  |   Controlee (responder)    |   `0x2222`  |
+|  Arduino Stella 2  |   Controlee (responder)    |   `0x3333`  |
+|  Arduino Stella 3  |   Controlee (responder)    |   `0x4444`  |
+|  Arduino Stella 4  |   Controlee (responder)    |   `0x5555`  |
+
+In each ranging round, the controller ranges with the controlees on its list, and the ranging notification contains one measurement for each controlee that answered.
+
+### Example Sketches
+
+For the UNO Q, open the `UWB_OneToMany` example from `File > Examples > UnoQUWBShield`, or copy and paste the sketch below into a new sketch in the Arduino IDE:
+
+```arduino
+/*
+ * This example shows how to use the UnoQUWBShield library to measure the distance
+ * to several boards at once with multicast Two-Way Ranging (TWR).
+ *
+ * This board is the controller, with the address 0x1111. It ranges with up to four
+ * controlees in session 0x11223344, identified by the addresses 0x2222, 0x3333,
+ * 0x4444 and 0x5555. Addresses without a responding board are simply skipped.
+ * Each ranging notification is printed with its measurement type, followed by the
+ * distance of every valid measurement.
+ * The red LED of the UNO Q toggles every second to show that the sketch is running.
+ *
+ * Hardware setup:
+ * - 1x Arduino UNO Q with UWB Shield running this sketch
+ * - Up to 4x Arduino Stella running the UWB_MulticastResponder example of the
+ *   StellaUWB library
+ *
+ * Instructions:
+ * 1. Upload this sketch to the UNO Q.
+ * 2. Upload UWB_MulticastResponder to each Stella. It uses the address 0x2222;
+ *    change devAddr on every additional Stella to 0x3333, 0x4444 or 0x5555.
+ * 3. Open the Serial Monitor (or the App Lab console) to see the distances.
+ *
+ * This example code is in the public domain.
+ */
+
+extern "C" {
+#include <zephyr/kernel.h>
+}
+
+#include <UnoQUWBShield.h>
+
+// handler for ranging notifications
+void rangingHandler(UWBRangingData &rangingData) {
+  Serial.print("GOT RANGING DATA - Type: "  );
+  Serial.println(rangingData.measureType());
+  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
+  {
+
+    RangingMeasures twr=rangingData.twoWayRangingMeasure();
+    for(int j=0;j<rangingData.available();j++)
+    {
+
+      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
+      {
+        Serial.print("Distance: ");
+        Serial.println(twr[j].distance);
+      }
+    }
+
+  }
+
+}
+
+static void uwb_loop(void *p1, void *p2, void *p3) {
+  (void)p1;
+  (void)p2;
+  (void)p3;
+
+  // Define the source (this device) MAC address using 2-bytes MAC
+  uint8_t devAddr[]={0x11,0x11};
+  UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT,devAddr);
+
+  // Define multiple destination MAC addresses (controlees)
+  uint8_t destination1[]={0x22,0x22};
+  uint8_t destination2[]={0x33,0x33};
+  uint8_t destination3[]={0x44,0x44};
+  uint8_t destination4[]={0x55,0x55};
+
+  UWBMacAddress dstAddr1(UWBMacAddress::Size::SHORT,destination1);
+  UWBMacAddress dstAddr2(UWBMacAddress::Size::SHORT,destination2);
+  UWBMacAddress dstAddr3(UWBMacAddress::Size::SHORT,destination3);
+  UWBMacAddress dstAddr4(UWBMacAddress::Size::SHORT,destination4);
+
+  // Create a list of destination addresses
+  UWBMacAddressList dest(UWBMacAddress::Size::SHORT);
+  dest.add(dstAddr1);
+  dest.add(dstAddr2);
+  dest.add(dstAddr3);
+  dest.add(dstAddr4);
+
+  delay(1000);
+
+  // register the ranging notification handler before starting
+  UWB.registerRangingCallback(rangingHandler);
+
+  Serial.println("Starting UWB ...");
+  UWB.begin(Serial); //start the UWB stack, use Serial for the log output
+
+  //wait until the stack is initialised
+  while(UWB.state()!=0)
+    delay(10);
+
+  Serial.println("Starting multicast session ...");
+  //setup a multicast session with ID 0x11223344
+  UWBRangingController myController(0x11223344, srcAddr, dest);
+
+  //prepare the session applying the default parameters
+  myController.init();
+
+  //start the session
+  myController.start();
+
+  while (1)
+    delay(10);
+}
+// The UWB thread is created in setup(): K_THREAD_DEFINE stops a sketch loaded
+// in Dynamic link mode (arduino/ArduinoCore-zephyr#243).
+K_THREAD_STACK_DEFINE(uwb_stack, 8192);
+static struct k_thread uwb_thread;
+
+void setup() {
+  // Start the UWB thread 5 s after boot, without waiting for the Serial Monitor.
+  k_thread_create(&uwb_thread, uwb_stack, K_THREAD_STACK_SIZEOF(uwb_stack),
+                  uwb_loop, NULL, NULL, NULL, 8, 0, K_MSEC(5000));
+
+  Serial.begin(115200);
+  while (!Serial);
+
+#if defined(ARDUINO_UNO_Q)
+  /* Only the UNO Q has an RGB LED. */
+  pinMode(LED4_R, OUTPUT);
+  digitalWrite(LED4_R, LOW);
+#endif
+
+}
+
+void loop() {
+#if defined(ARDUINO_UNO_Q)
+  /* Only the UNO Q has an RGB LED. */
+  digitalWrite(LED4_R, !digitalRead(LED4_R));
+#endif
+  delay(1000);
+}
+```
+
+For each Arduino Stella, open the `UWB_MulticastResponder` example from `File > Examples > StellaUWB`, or copy and paste the sketch below into a new sketch:
+
+```arduino
+#include "StellaUWB.h"
+
+/**
+ * Two-Way Ranging - Responder / Controlee in a multicast session
+ *
+ * Sets up the Arduino Stella as a Responder/Controlee joining a multicast
+ * (one-to-many) session started by a Controller, and prints the measured
+ * distance.
+ *
+ * Hardware: 2 or more boards.
+ *   This board    : UWB_MulticastResponder (own MAC 0x2222, controller 0x1111)
+ *   Controller    : UWB_OneToMany on another Stella, or a Portenta configured
+ *                   as a multicast initiator
+ *
+ * To run several responders, give each board a unique devAddr (0x2222, 0x3333,
+ * 0x4444, 0x5555) matching the controller's destination list.
+ */
+
+
+// handler for ranging notifications
+void rangingHandler(UWBRangingData &rangingData) {
+  Serial.print("GOT RANGING DATA - Type: "  );
+  Serial.println(rangingData.measureType());
+  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
+  {
+    
+    RangingMeasures twr=rangingData.twoWayRangingMeasure();
+    for(int j=0;j<rangingData.available();j++)
+    {
+
+      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
+      {
+        Serial.print("Distance: ");
+        Serial.println(twr[j].distance);  
+      }
+    }
+   
+  }
+  
+}
+
+void setup() {
+  Serial.begin(115200);
+ 
+  
+  //define the source (this device) and destination MAC addresses, using 2-bytes MACs
+  uint8_t devAddr[]={0x22,0x22};
+  uint8_t destination[]={0x11,0x11};
+  UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT,devAddr);
+  UWBMacAddress dstAddr(UWBMacAddress::Size::SHORT,destination);
+  
+
+  // register the ranging notification handler before starting
+  UWB.registerRangingCallback(rangingHandler);
+  
+  UWB.begin(); //start the UWB stack, use Serial for the log output
+  Serial.println("Starting UWB ...");
+
+  //wait until the stack is initialised
+  while(UWB.state()!=0)
+    delay(10);
+
+  //setup the session
+  Serial.println("Starting TAG (Responder) session in multicast ...");
+  //setup a session with ID 0x11223344, Stella acts as RESPONDER/CONTROLEE
+  //participating in a multicast session initiated by a Controller
+  
+  MulticastResponder mytag(0x11223344,srcAddr,dstAddr);
+
+
+  //add the session to the session manager, in case you want to manage multiple connections
+  UWBSessionManager.addSession(mytag);
+
+  //prepare the session applying the default parameters
+  mytag.init();
+  
+  //start the session
+  mytag.start();
+}
+
+void loop() {
+
+  delay(1000);
+}
+```
+
+<Alert type="warning">
+
+**Important note**: The `UWB_MulticastResponder` sketch uses the address `0x2222`. Before uploading it to each additional Arduino Stella, change the `devAddr` variable to `{0x33,0x33}`, `{0x44,0x44}` or `{0x55,0x55}`, so that each board has its own address.
+
+</Alert>
+
+### Key Components of the Example Sketch
+
+The `UWB_OneToMany` sketch follows the structure described in the [Two-Way Ranging](#two-way-ranging) section. The difference lies in how the destination is defined:
+
+```arduino
+  // Create a list of destination addresses
+  UWBMacAddressList dest(UWBMacAddress::Size::SHORT);
+  dest.add(dstAddr1);
+  dest.add(dstAddr2);
+  dest.add(dstAddr3);
+  dest.add(dstAddr4);
+```
+
+Instead of a single destination address, the sketch creates a `UWBMacAddressList` object and adds the address of each controlee to it.
+
+```arduino
+  UWBRangingController myController(0x11223344, srcAddr, dest);
+```
+
+When the `UWBRangingController` class receives a list of addresses instead of a single address, it configures the session as multicast. It sets the number of controlees to the list's size.
+
+### Try It Yourself
+
+To test the one-to-many setup, follow these steps:
+
+1. Connect the UNO UWB Shield to the UNO Q and upload the `UWB_OneToMany` sketch to the UNO Q.
+2. Upload the `UWB_MulticastResponder` sketch to each Arduino Stella, with a different address on each board.
+3. Open the Serial Monitor of the UNO Q at 115200 baud.
+
+The UNO Q Serial Monitor shows the messages `Starting UWB ...` and `Starting multicast session ...`, followed by the ranging notifications. Each notification shows one distance for every Arduino Stella that answered.
+
+<Alert type="info">
+
+The example prints the distances without identifying the controlee that each one belongs to.
+
+</Alert>
+
+## Multi-Session Ranging
+
+In multi-session ranging, a single device runs several ranging sessions at the same time, each one with a different device. Unlike the one-to-many configuration, where all devices share one session, each tag has its own session and parameters. In this example, the UNO Q with the UNO UWB Shield is the anchor and tracks two Arduino Stella boards, each in its own session.
+
+### Hardware Requirements
+
+This example uses the following hardware in addition to the UNO Q with the UNO UWB Shield:
+
+- Arduino Stella (x2)
+- USB-C® cable (x1 per board)
+
+### How It Works
+
+The anchor runs two sessions, and each tag joins one of them. The table below shows each session's parameters.
+
+| **Parameter**  | **Session 1** | **Session 2** |
+|:--------------:|:-------------:|:-------------:|
+|   Session ID   |   `0x111111`  |   `0x222222`  |
+| Anchor address |    `0x1111`   |    `0x3333`   |
+|   Tag address  |    `0x2222`   |    `0x4444`   |
+|  Preamble code |       10      |       11      |
+
+The anchor uses a different address in each session, and each session uses a different preamble code, which keeps the sessions from interfering with each other. In both sessions, the tag is the controller that starts the ranging rounds, and the anchor is the controlee that responds.
+
+### Example Sketches
+
+For the UNO Q, open the `UWB_MultiSessionAnchor` example from `File > Examples > UnoQUWBShield`, or copy and paste the sketch below into a new sketch in the Arduino IDE:
+
+```arduino
+/*
+ * This example shows how to use the UnoQUWBShield library to track two tags at the
+ * same time, each in its own UWB session.
+ *
+ * This board is the anchor and runs two sessions:
+ * - Session 1 (ID 0x111111): anchor 0x1111, tag 1 0x2222, preamble code 10
+ * - Session 2 (ID 0x222222): anchor 0x3333, tag 2 0x4444, preamble code 11
+ * Using a different preamble code per session keeps the sessions from interfering.
+ * Each ranging notification is printed with its session handle and measurement
+ * type, followed by the distance of every valid measurement.
+ * The red LED of the UNO Q toggles every second to show that the sketch is running.
+ *
+ * Hardware setup:
+ * - 1x Arduino UNO Q with UWB Shield running this sketch
+ * - 2x tags, each one of:
+ *   - an Arduino UNO Q with UWB Shield running the UWB_MultiSessionTag1 example
+ *   - an Arduino Stella running the UWB_MultiSessionTag1 example of the
+ *     StellaUWB library
+ *
+ * Instructions:
+ * 1. Upload this sketch to the anchor board.
+ * 2. Upload UWB_MultiSessionTag1 to the first tag. It is already set up for
+ *    session 1.
+ * 3. Upload a copy of UWB_MultiSessionTag1 to the second tag, changed to session
+ *    ID 0x222222, devAddr 0x44 0x44, destination 0x33 0x33 and preamble code 11.
+ * 4. Open the Serial Monitor (or the App Lab console) to see the distances.
+ *
+ * This example code is in the public domain.
+ */
+
+extern "C" {
+#include <zephyr/kernel.h>
+}
+
+#include <UnoQUWBShield.h>
+
+// handler for ranging notifications
+void rangingHandler(UWBRangingData &rangingData) {
+  Serial.print("GOT RANGING DATA - Session: 0x");
+  Serial.print(rangingData.sessionHandle(), HEX);
+  Serial.print(" - Type: ");
+  Serial.println(rangingData.measureType());
+
+  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
+  {
+    RangingMeasures twr=rangingData.twoWayRangingMeasure();
+    for(int j=0;j<rangingData.available();j++)
+    {
+      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
+      {
+        Serial.print("Distance: ");
+        Serial.println(twr[j].distance);
+      }
+    }
+  }
+}
+
+static void uwb_loop(void *p1, void *p2, void *p3) {
+  (void)p1;
+  (void)p2;
+  (void)p3;
+
+  delay(1000);
+
+  // register the ranging notification handler before starting
+  UWB.registerRangingCallback(rangingHandler);
+
+  Serial.println("Starting UWB ...");
+  UWB.begin(Serial); //start the UWB stack, use Serial for the log output
+
+  //wait until the stack is initialised
+  while(UWB.state()!=0)
+    delay(10);
+
+  // ============ SESSION 1 SETUP ============
+  Serial.println("Starting session 1 ...");
+
+  //define MAC addresses for session 1
+  uint8_t anchor1Addr[] = {0x11, 0x11};
+  uint8_t tag1Addr[] = {0x22, 0x22};
+  UWBMacAddress anchor1Mac(UWBMacAddress::Size::SHORT, anchor1Addr);
+  UWBMacAddress tag1Mac(UWBMacAddress::Size::SHORT, tag1Addr);
+
+  //setup session 1 with ID 0x111111, using preamble code 10
+  UWBRangingControlee session1(0x111111, anchor1Mac, tag1Mac);
+  session1.appParams.noOfControlees(1);
+  session1.appParams.preambleCodeIndex(10);
+  session1.appParams.channel(9);
+
+  //prepare and start session 1
+  session1.init();
+  session1.start();
+
+  // ============ SESSION 2 SETUP ============
+  Serial.println("Starting session 2 ...");
+
+  //define MAC addresses for session 2
+  uint8_t anchor2Addr[] = {0x33, 0x33};
+  uint8_t tag2Addr[] = {0x44, 0x44};
+  UWBMacAddress anchor2Mac(UWBMacAddress::Size::SHORT, anchor2Addr);
+  UWBMacAddress tag2Mac(UWBMacAddress::Size::SHORT, tag2Addr);
+
+  //setup session 2 with ID 0x222222, using preamble code 11 (different from session 1!)
+  UWBRangingControlee session2(0x222222, anchor2Mac, tag2Mac);
+  session2.appParams.noOfControlees(1);
+  session2.appParams.preambleCodeIndex(11);
+  session2.appParams.channel(9);
+
+  //prepare and start session 2
+  session2.init();
+  session2.start();
+
+  Serial.println("Multi-session anchor ready!");
+
+  while (1)
+    delay(10);
+}
+// The UWB thread is created in setup(): K_THREAD_DEFINE stops a sketch loaded
+// in Dynamic link mode (arduino/ArduinoCore-zephyr#243).
+K_THREAD_STACK_DEFINE(uwb_stack, 8192);
+static struct k_thread uwb_thread;
+
+void setup()
+{
+  // Start the UWB thread 5 s after boot, without waiting for the Serial Monitor.
+  k_thread_create(&uwb_thread, uwb_stack, K_THREAD_STACK_SIZEOF(uwb_stack),
+                  uwb_loop, NULL, NULL, NULL, 8, 0, K_MSEC(5000));
+  Serial.begin(115200);
+  while (!Serial);
+
+#if defined(ARDUINO_UNO_Q)
+  /* Only the UNO Q has an RGB LED. */
+  pinMode(LED4_R, OUTPUT);
+  digitalWrite(LED4_R, LOW);
+#endif
+}
+
+void loop()
+{
+#if defined(ARDUINO_UNO_Q)
+  /* Only the UNO Q has an RGB LED. */
+  digitalWrite(LED4_R, !digitalRead(LED4_R));
+#endif
+  delay(1000);
+}
+```
+
+For the first Arduino Stella, open the `UWB_MultiSessionTag1` example from `File > Examples > StellaUWB`, or copy and paste the sketch below into a new sketch. This sketch is already configured for session 1.
+
+```arduino
+#include "StellaUWB.h"
+
+/**
+ * Multi-Session Tag
+ *
+ * Sets up the Arduino Stella as a tag in a multi-session ranging system, so one
+ * anchor can track several tags at once, each on its own session.
+ *
+ * Hardware: 1 Stella board, plus an Arduino UNO Q with the UNO UWB Shield or a
+ * Portenta C33 configured as a Multi-Session Anchor. The anchor is required;
+ * this sketch does not range against another Stella running the same sketch.
+ *
+ * This tag's settings must match the anchor's Session 1:
+ *   Session ID   : 0x111111
+ *   Tag MAC      : 0x2222
+ *   Anchor MAC   : 0x1111
+ *   Preamble code: 10
+ *
+ * Each concurrent session must use a different preamble code, so give every
+ * additional tag its own session ID, MAC and preamble code.
+ */
+
+// handler for ranging notifications
+void rangingHandler(UWBRangingData &rangingData) {
+  Serial.print("GOT RANGING DATA - Type: ");
+  Serial.println(rangingData.measureType());
+  
+  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
+  {
+    RangingMeasures twr=rangingData.twoWayRangingMeasure();
+    for(int j=0;j<rangingData.available();j++)
+    {
+      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
+      {
+        Serial.print("Distance: ");
+        Serial.println(twr[j].distance);  
+      }
+    }
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  
+  //define the source (this device) and destination MAC addresses, using 2-bytes MACs
+  uint8_t devAddr[]={0x22,0x22};
+  uint8_t destination[]={0x11,0x11};
+  UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT,devAddr);
+  UWBMacAddress dstAddr(UWBMacAddress::Size::SHORT,destination);
+  
+  // register the ranging notification handler before starting
+  UWB.registerRangingCallback(rangingHandler);
+  
+  UWB.begin(); //start the UWB stack, use Serial for the log output
+  Serial.println("Starting UWB ...");
+
+  //wait until the stack is initialised
+  while(UWB.state()!=0)
+    delay(10);
+
+  Serial.println("Starting session ...");
+  //setup a session with ID 0x111111, using preamble code 10
+  UWBMultiSessionTag myTag(0x111111, srcAddr, dstAddr, 10);
+
+  //add the session to the session manager
+  UWBSessionManager.addSession(myTag);
+
+  //prepare the session applying the configured parameters
+  myTag.init();
+  
+  //start the session
+  myTag.start();
+}
+
+void loop() {
+  delay(1000);
+}
+```
+
+For the second Arduino Stella, use the same sketch with the session 2 parameters. The lines that change are the following:
+
+```arduino
+  uint8_t devAddr[]={0x44,0x44};
+  uint8_t destination[]={0x33,0x33};
+```
+
+```arduino
+  UWBMultiSessionTag myTag(0x222222, srcAddr, dstAddr, 11);
+```
+
+<Alert type="info">
+
+A UNO Q with the UNO UWB Shield can also take the place of a tag, using the `UWB_MultiSessionTag1` example of the `UnoQUWBShield` library.
+
+</Alert>
+
+### Key Components of the Example Sketch
+
+The `UWB_MultiSessionAnchor` sketch follows the structure described in the [Two-Way Ranging](#two-way-ranging) section, with two differences. The first one is that the sketch creates one session object for each tag:
+
+```arduino
+  //setup session 1 with ID 0x111111, using preamble code 10
+  UWBRangingControlee session1(0x111111, anchor1Mac, tag1Mac);
+  session1.appParams.noOfControlees(1);
+  session1.appParams.preambleCodeIndex(10);
+  session1.appParams.channel(9);
+
+  //prepare and start session 1
+  session1.init();
+  session1.start();
+```
+
+Each session is a `UWBRangingControlee` object with its own session ID and addresses. Before starting the session, the sketch sets its preamble code with `preambleCodeIndex()` and its UWB channel with `channel()`. Session 2 is created in the same way, with preamble code 11.
+
+The second difference is in the ranging data handler:
+
+```arduino
+  Serial.print("GOT RANGING DATA - Session: 0x");
+  Serial.print(rangingData.sessionHandle(), HEX);
+  Serial.print(" - Type: ");
+  Serial.println(rangingData.measureType());
+```
+
+Both sessions share the same callback function, so the handler prints the session handle of each notification with the `sessionHandle()` function. This identifies the session, and therefore the tag, that each distance belongs to.
+
+### Try It Yourself
+
+To test the multi-session setup, follow these steps:
+
+1. Connect the UNO UWB Shield to the UNO Q and upload the `UWB_MultiSessionAnchor` sketch to the UNO Q.
+2. Upload the `UWB_MultiSessionTag1` sketch to the first Arduino Stella.
+3. Upload the `UWB_MultiSessionTag1` sketch with the parameters of session 2 to the second Arduino Stella.
+4. Open the Serial Monitor of the UNO Q at 115200 baud.
+
+The Serial Monitor on the UNO Q shows the messages `Starting session 1 ...`, `Starting session 2 ...` and `Multi-session anchor ready!`, followed by ranging notifications for both sessions, each with its session handle and distance.
+
+## Smartphone Ranging
+
+The UNO UWB Shield can measure its distance to UWB-enabled iOS and Android smartphones. In this configuration, the smartphone and the UNO Q first connect over Bluetooth® Low Energy to exchange the configuration of the ranging session, and then use UWB to measure the distance.
+
+The `UnoQUWBShield` library provides two implementations of this function, which differ in where the Bluetooth Low Energy connection is handled:
+
+- **`NearbyDemo_App`**: An Arduino App Lab application. The Bluetooth Low Energy connection is handled in the Linux environment of the UNO Q, and the sketch handles the UWB session.
+- **`NearbyDemo_BLE`**: A sketch for the Arduino IDE. The microcontroller handles the Bluetooth Low Energy connection using the `ArduinoBLE` library.
+
+<Alert type="info">
+
+Important note: Both implementations use the same Bluetooth® controller of the UNO Q and cannot run at the same time. Stop the `NearbyDemo_App` application before uploading the `NearbyDemo_BLE` sketch.
+
+</Alert>
+
+### Hardware and Software Requirements
+
+This example uses the following hardware and software in addition to the UNO Q with the UNO UWB Shield:
+
+- UWB-enabled smartphone (x1)
+- One of the compatible smartphone apps listed below
+
+The smartphone apps that work with these examples are the following:
+
+- [NXP Trimensions AR](https://apps.apple.com/us/app/nxp-trimensions-ar/id1606143205) (iOS)
+- [Qorvo Nearby Interaction](https://apps.apple.com/us/app/qorvo-nearby-interaction/id1615369084) (iOS)
+- [NXP Android demo](https://github.com/nxp-uwb/UWBJetpackExample) (Android)
+- [Truesense Android demo](https://github.com/Truesense-it/TSUwbDemo-Android) (Android)
+
+### How It Works
+
+The smartphone ranging examples work as described in the following steps:
+
+1. **Advertising**: The UNO Q advertises itself over Bluetooth Low Energy with a name that starts with `TS_DCU150`.
+2. **Connection**: The smartphone app finds the UNO Q and connects to it.
+3. **Configuration exchange**: Both devices exchange the UWB ranging session parameters over the Bluetooth Low Energy connection.
+4. **UWB ranging**: The ranging session starts, and the UNO Q reports the measured distance.
+
+### Smartphone Ranging with Arduino App Lab
+
+The `NearbyDemo_App` application has three parts: a sketch that runs on the UNO Q microcontroller and handles the UWB session, a Brick that runs the Bluetooth Low Energy service in the Linux environment, and a Python® application that forwards data between them through the Bridge.
+
+#### Running the Application
+
+To run the application, follow these steps:
+
+1. Download the `NearbyDemo_App.zip` file from the `extras/app_lab/packages` folder of the [`UnoQUWBShield` library repository](https://github.com/arduino-libraries/UnoQUWBShield).
+2. Open Arduino App Lab, connect to the UNO Q, and import the ZIP file as a new App.
+3. Add the `UnoQUWBShield` library to the App, as described in the [Installing the Library in Arduino App Lab](#installing-the-library-in-arduino-app-lab) section.
+4. Run the App.
+
+The sketch of the application is shown below:
+
+```arduino
+#include <Arduino_RouterBridge.h>
+extern "C" {
+#include <zephyr/kernel.h>
+}
+
+#include <UnoQUWBShield.h>
+/**
+ * Nearby Interaction with 3rd Party Devices from Apple 
+ * (see https://developer.apple.com/nearby-interaction/) 
+ * 
+ * The implementation also works with UWB-enabled Android devices by using different
+ * command IDs
+ * 
+ * On Arduino UNO Q the BLE connection is managed on the Linux CPU side by a
+ * RouterBridge Python brick. The sketch only handles UWB commands received via
+ * Arduino_RouterBridge.
+ * 
+ * The BLE session is used to share the configuration parameters necessary to
+ * setup the UWB ranging session
+ * 
+ * Examples of UWB-enabled apps working with this demo:
+ * 
+ * NXP Trimensions AR (https://apps.apple.com/us/app/nxp-trimensions-ar/id1606143205) 
+ * Qorvo Nearby Interaction (https://apps.apple.com/us/app/qorvo-nearby-interaction/id1615369084)
+ * NXP android demo (source code https://github.com/nxp-uwb/UWBJetpackExample)
+ * Truesense Android demo (source code https://github.com/Truesense-it/TSUwbDemo-Android)
+ * 
+ */
+
+// number of connected nearby clients
+uint16_t numConnected = 0;
+
+/**
+ * @brief notification handler for ranging data
+ * 
+ * @param rangingData the received data
+ */
+void rangingHandler(UWBRangingData &rangingData) {
+  Serial.print("GOT RANGING DATA - Type: "  );
+  Serial.println(rangingData.measureType());
+
+  //nearby interaction is based on Double-sided Two-way Ranging method
+  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
+  {
+    
+    //get the TWR (Two-Way Ranging) measurements
+    RangingMeasures twr=rangingData.twoWayRangingMeasure();
+    //loop for the number of available measurements
+    for(int j=0;j<rangingData.available();j++)
+    {
+      //if the measure is valid
+      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
+      {
+        //print the measure
+        Serial.print("Distance: ");
+        Serial.println(twr[j].distance);  
+      }
+    }
+   
+  }
+  
+}
+
+/**
+ * @brief callback invoked when a nearby client connects on the CPU-side BLE brick
+ * 
+ * @param peerId the CPU-side peer identifier
+ */
+void clientConnected(String peerId) {
+  //init the UWB stack upon first connection
+  //if (numConnected == 0)
+  //  UWB.begin(Serial);  //start the UWB engine, use Serial stream interface for logging
+  //increase the number of connected clients
+  numConnected++;
+  Serial.print("Client connected: ");
+  Serial.println(peerId);
+}
+
+/**
+ * @brief callback for nearby client disconnection
+ * 
+ * @param peerId the CPU-side peer identifier
+ */
+void clientDisconnected(String peerId) {
+  //find the session related to the device and stop it
+  NearbySession &sess = UWBNearbySessionManager.find(peerId);
+  if (sess.sessionState() != notCreated)
+    sess.stop();
+  //decrease the number of connected clients
+  if (numConnected > 0)
+    numConnected--;
+  //deinit the UWB stack if no clients are connected
+  //if(numConnected==0)
+  //  UWB.end();
+  Serial.print("Client disconnected: ");
+  Serial.println(peerId);
+}
+
+/**
+ * @brief callback for when a UWB session with a client is started
+ * 
+ * @param peerId the CPU-side peer identifier
+ */
+void sessionStarted(String peerId)
+{
+  (void)peerId;
+  Serial.println("Session started");
+}
+
+/**
+ * @brief callback for when a UWB session with a client is terminated
+ * 
+ * @param peerId the CPU-side peer identifier
+ */
+void sessionStopped(String peerId)
+{
+  (void)peerId;
+  Serial.println("Session stopped");
+}
+static void uwb_loop(void *p1, void *p2, void *p3) {
+  (void)p1;
+  (void)p2;
+  (void)p3;
+  
+  //register the callback for ranging data
+  UWB.registerRangingCallback(rangingHandler);
+  UWB.begin(Serial);
+  while(UWB.state()!=0)
+    delay(100);
+  
+  //register the callback for client connection/disconnection events
+  UWBNearbySessionManager.onConnect(clientConnected);
+  UWBNearbySessionManager.onDisconnect(clientDisconnected);
+
+  //register the callbacks for client session start and stop events
+  UWBNearbySessionManager.onSessionStart(sessionStarted);
+  UWBNearbySessionManager.onSessionStop(sessionStopped);
+
+  //start RouterBridge and ask the CPU-side brick to advertise as TS_DCU150
+  Bridge.begin();
+  UWBNearbySessionManager.begin( "TS_DCU150");
+
+  while (1){
+    delay(100);
+    UWBNearbySessionManager.poll();
+  }
+}
+// The UWB thread is created in setup(): K_THREAD_DEFINE stops a sketch loaded
+// in Dynamic link mode (arduino/ArduinoCore-zephyr#243).
+K_THREAD_STACK_DEFINE(uwb_stack, 4096);
+static struct k_thread uwb_thread;
+
+void setup() {
+  // Start the UWB thread 5 s after boot.
+  k_thread_create(&uwb_thread, uwb_stack, K_THREAD_STACK_SIZEOF(uwb_stack),
+                  uwb_loop, NULL, NULL, NULL, 8, 0, K_MSEC(5000));
+ 
+  Serial.begin();
+
+#if defined(ARDUINO_UNO_Q)
+  /* Only the UNO Q has an RGB LED. */
+  pinMode(LED4_R, OUTPUT);
+  digitalWrite(LED4_R, LOW);
+#endif
+
+  Serial.println("nearby interaction app start...");
+
+  
+  
+
+}
+
+void loop() {
+
+  delay(100);
+  #if defined(ARDUINO_UNO_Q)
+  /* Only the UNO Q has an RGB LED. */
+ 
+  digitalWrite(LED4_R, !digitalRead(LED4_R));
+#endif
+  
+  
+}
+```
+
+#### Key Components of the Sketch
+
+The sketch uses the same ranging data handler and UWB thread described in the [Two-Way Ranging](#two-way-ranging) section. The parts that are specific to smartphone ranging are the following:
+
+1. **Session Callbacks**
+
+```arduino
+  //register the callback for client connection/disconnection events
+  UWBNearbySessionManager.onConnect(clientConnected);
+  UWBNearbySessionManager.onDisconnect(clientDisconnected);
+
+  //register the callbacks for client session start and stop events
+  UWBNearbySessionManager.onSessionStart(sessionStarted);
+  UWBNearbySessionManager.onSessionStop(sessionStopped);
+```
+
+The `UWBNearbySessionManager` object manages the ranging sessions with the smartphones. The sketch registers four callback functions, which are called when a smartphone connects or disconnects and when its ranging session starts or stops. The `clientDisconnected()` function also stops the session of the smartphone that disconnected.
+
+2. **Bridge and Advertising**
+
+```arduino
+  //start RouterBridge and ask the CPU-side brick to advertise as TS_DCU150
+  Bridge.begin();
+  UWBNearbySessionManager.begin( "TS_DCU150");
+```
+
+The `Bridge.begin()` function starts the communication with the Linux environment of the UNO Q, and the `UWBNearbySessionManager.begin()` function requests the Brick to start advertising. The advertised name is `TS_DCU150` followed by the last three bytes of the MAC address of the board, for example, `TS_DCU150-A1B2C3`.
+
+3. **Event Processing**
+
+```arduino
+  while (1){
+    delay(100);
+    UWBNearbySessionManager.poll();
+  }
+```
+
+The thread calls the `UWBNearbySessionManager.poll()` function periodically to process the events received from the Linux environment. The ranging notifications are handled asynchronously by the ranging data handler.
+
+#### Try It Yourself
+
+To test the application, follow these steps:
+
+1. Run the `NearbyDemo_App` application on the UNO Q. The red LED of the UNO Q toggles while the sketch is running.
+2. Open one of the compatible apps on your smartphone.
+3. Look for a device whose name starts with `TS_DCU150` in the device list of the app and connect to it.
+4. Move the smartphone closer to and further from the UNO UWB Shield.
+
+The console of Arduino App Lab shows the messages `Client connected` and `Session started`, followed by the ranging notifications with the measured distance in centimeters. The distance is also shown in the smartphone app.
+
+### Smartphone Ranging with the Arduino IDE
+
+The `NearbyDemo_BLE` example provides the same function as a sketch for the Arduino IDE, without the Linux-side application. It requires the `ArduinoBLE` library and can range with several smartphones at the same time.
+
+To use this example, follow these steps:
+
+1. Stop the `NearbyDemo_App` application if it is running on the UNO Q.
+2. Open the `NearbyDemo_BLE` example from `File > Examples > UnoQUWBShield` in the Arduino IDE.
+3. Upload the sketch to the UNO Q and open the Serial Monitor.
+4. Open a compatible app on your smartphone and connect to the device named `TS_DCU150`.
+
+<Alert type="warning">
+
+The `NearbyDemo_BLE` example consists of several source files, so open it from the Examples menu in the Arduino IDE instead of copying it into a new sketch.
+
+</Alert>
+
+Once per second, the Serial Monitor shows one line for each connected smartphone, followed by a summary line, as in the example below:
+
+```
+[ 42.5s] peer=72:dc:cf:c3:13:25  ranging=61  gap=198ms  rate=5.0/s  gap_avg=199ms  gap_max=210ms  dist=35cm
+[ 42.5s] peer=56:33:2d:bf:86:98  ranging=61  gap=396ms  rate=5.0/s  gap_avg=201ms  gap_max=396ms  dist=19cm
+[ 42.5s] ble=up  phones=2
+```
+
+The table below describes the fields of each line.
+
+| **Field** | **Description**                                                   |
+|:---------:|-------------------------------------------------------------------|
+|   `peer`  | Bluetooth® Low Energy address of the smartphone                   |
+| `ranging` | Number of ranging notifications received in the session           |
+|   `gap`   | Interval between the last two ranging notifications               |
+|   `rate`  | Ranging notifications per second                                  |
+| `gap_avg` | Average interval between notifications since the previous line    |
+| `gap_max` | Longest interval between notifications since the previous line    |
+|   `dist`  | Measured distance to the smartphone, in centimeters               |
+
+The lines that start with `*` report events, such as the connection or disconnection of a smartphone and the start or stop of its ranging session.
