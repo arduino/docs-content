@@ -29,7 +29,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
-# CONTENTS
+# Contents
 
 ## Arduino Student Kit vs Arduino Education Starter Kit
 
@@ -181,9 +181,11 @@ The Arduino UNO R4 Minima is the first UNO board featuring a 32-bit microcontrol
 
 The board has one USB-C port, used to power and program the board and to send and receive serial communication.
 
-**Warning:** Do not power the board with more than 5 V via the USB-C port.
+> [!WARNING]
+> **Warning:** Do not power the board with more than 5 V via the USB-C port.
 
-**Note:** For more technical information, schematics, and configuration details, refer to the official [Arduino UNO R4 Minima documentation](https://docs.arduino.cc/hardware/uno-r4-minima/) **[1]**.
+> [!NOTE]
+> **Note:** For more technical information, schematics, and configuration details, refer to the official [Arduino UNO R4 Minima documentation](https://docs.arduino.cc/hardware/uno-r4-minima/) **[1]**.
 
 #### Multimeter
 
@@ -226,7 +228,8 @@ The recommended electrical and thermal operating ranges for the Arduino UNO R4 M
 | V<sub>USB</sub> | Input voltage from USB connector     | 4.8         | 5.0         | 5.5         | V        |
 | T<sub>OP</sub>  | Operating Temperature                | -40         | 25          | 85          | °C       |
 
-**Note:** Operating conditions reflect general limits for the main board and consider reasonable usage of connected peripherals. Component-specific ratings may vary.
+> [!NOTE]
+> **Note:** Operating conditions reflect general limits for the main board and consider reasonable usage of connected peripherals. Component-specific ratings may vary.
 
 ### Pin Voltage and Current
 
@@ -242,9 +245,11 @@ The kits are powered through the Arduino UNO R4 Minima board. When connecting ad
 - **USB-C Connector**: Provides 5 V from the USB host. The board receives about 4.7 V because of a Schottky diode drop. Suitable for desktop and classroom use.
 - **VIN / Barrel Jack**: Accepts 6-24 VDC, stepped down to 5 V by the onboard ISL854102FRZ buck converter. Schottky diodes provide reverse polarity and overvoltage protection.
 
-**Note:** A 9V battery and a 9V battery snap are included in each set and can be used as a power source.
+> [!NOTE]
+> **Note:** A 9V battery and a 9V battery snap are included in each set and can be used as a power source.
 
-**Warning:** Exceeding the voltage or current ratings of the board or connected components may result in damage or unsafe operation. Always check the specifications of peripherals before connecting them.
+> [!WARNING]
+> **Warning:** Exceeding the voltage or current ratings of the board or connected components may result in damage or unsafe operation. Always check the specifications of peripherals before connecting them.
 
 ## Device Operation
 
