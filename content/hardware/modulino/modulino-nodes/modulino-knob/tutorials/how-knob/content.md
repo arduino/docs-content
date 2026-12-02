@@ -623,7 +623,7 @@ All Modulino Knob nodes share the same default I²C address, so connecting two o
 
 ### Position Starts From an Unexpected Value
 
-The onboard microcontroller keeps the position while the node is powered, so in Arduino it is not reset when a new sketch starts or when the host board is reset. Call `knob.set(0)` in `setup()` to start from zero, as the basic example does. In MicroPython, assign `knob.value` at the beginning of the script to start from a known value.
+The onboard microcontroller keeps the position while the node is powered, so in Arduino it is not reset when a new sketch starts or when the host board resets. Call `knob.set(0)` in `setup()` to start from zero, as the basic example does. In MicroPython, the `ModulinoKnob` object tracks the value rather than the node, so it starts at 0 when the script creates the object. Assign `knob.value` to start from a different value.
 
 ### Library Issues
 
