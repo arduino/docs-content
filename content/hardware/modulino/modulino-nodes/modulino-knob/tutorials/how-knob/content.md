@@ -175,13 +175,14 @@ For detailed instructions on setting up your Arduino environment and installing 
 
 ### Firmware Update
 
-The Modulino Knob's onboard microcontroller runs its own firmware, which reads the encoder and reports its position over I²C. Version 0.10.0 of the `Arduino_Modulino` library includes updated firmware for the Modulino nodes that improves encoder-reading stability.
-
 <Alert type="note">
 
 **Note**: Use the `FirmwareUpdater` sketch to update the Modulino Knob to the latest firmware version for improved stability and performance.
 
 </Alert>
+
+The Modulino Knob's onboard microcontroller runs its own firmware, which reads the encoder and reports its position over I²C. Version 0.10.0 of the `Arduino_Modulino` library includes updated firmware for the Modulino nodes that improves encoder-reading stability.
+
 
 To update the firmware of the Modulino Knob, follow these steps:
 
