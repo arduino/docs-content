@@ -17,6 +17,12 @@ Master edge AI hands-on with the Arduino® UNO Q Discovery Kit +AI, an all-in-on
 
 Edge AI education, STEM and STEAM curriculum delivery, vocational and technical training, professional upskilling, AI literacy programs, computer vision teaching, rapid prototyping
 
+**Product Intended Use**
+
+Arduino Hardware Products are primarily intended for development and prototyping but may also support production solutions. Developers must design and verify security controls early, based on the intended deployment environment. Security is a shared responsibility between Arduino and the solution builder, who must assess the hardware’s available security features and add any necessary protections.
+
+Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
+
 > [!NOTE]
 > **Intended Audience:** This is a general use product intended for users aged 14 and above.
 
