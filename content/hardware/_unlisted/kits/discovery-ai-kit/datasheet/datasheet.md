@@ -46,13 +46,13 @@ The Arduino UNO Q Discovery Kit +AI includes all the hardware components you nee
 
 - Arduino UNO Q, 4 GB RAM and 32 GB eMMC (SKU: ABX00173) (x1)
 - Arduino USB Camera (SKU: TPX00246) (x1)
-- Arduino USB-C Hub (8-in-1) (SKU: TPX00241) (x1)
+- Arduino® USB-C Hub (8-in-1) (SKU: TPX00241) (x1)
 - Arduino® Modulino™ Buttons (SKU: ABX00110) (x1)
 - Arduino® Modulino™ Buzzer (SKU: ABX00108) (x1)
 - Arduino® Modulino™ Thermo (SKU: ABX00103) (x1)
 - Arduino® Modulino™ Movement (SKU: ABX00101) (x1)
 - Arduino® Modulino™ Light (SKU: ABX00111) (x1)
-- Arduino USB-C Cable (24-pin, 1 m) (SKU: TPX00243) (x1)
+- Arduino® USB-C Cable (24-pin, 1 m) (SKU: TPX00243) (x1)
 - Qwiic cables (x5), one per Arduino Modulino node
 
 #### Arduino UNO Q (SKU: ABX00173)
