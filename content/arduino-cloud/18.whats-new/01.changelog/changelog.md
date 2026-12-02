@@ -14,6 +14,16 @@ This page lists the features launched in Arduino® Cloud, grouped by month, with
 | **Enhancements & improvements** | A change that upgrades, expands, or refines an existing feature. |
 | **Announcement** | An API deprecation, a removal, or another important change. |
 
+## December 2026
+
+### Arduino Cloud MCP
+
+**Preview**
+
+Arduino Cloud MCP connects an AI agent to Arduino Cloud through a remotely hosted Model Context Protocol server. In conversation, the agent can create and manage Things, variables, dashboards and notifications, check devices, and retrieve sensor history. It is available in Public Preview for Spaces with a paid subscription and uses your existing Cloud permissions.
+
+[Learn more: MCP: Overview](/arduino-cloud/developer-tools/mcp-overview)
+
 ## October 2026
 
 ### New Roles and Revised Permissions
