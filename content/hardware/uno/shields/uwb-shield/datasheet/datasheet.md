@@ -9,7 +9,7 @@ author: José Bagur
 
 # Description
 
-The Arduino® UNO UWB Shield is an Ultra-Wideband (UWB) shield designed for the Arduino® UNO Q board. Based on a Truesense UWB module built on the NXP® Trimension™ SR150 UWB transceiver, with three embedded PCB antennas, the shield adds distance measurement and real-time location capabilities to the UNO Q. It plugs directly into the UNO headers and draws power from the +5 VDC pin through an onboard step-down converter. The shield communicates with the host microcontroller over SPI through an onboard level translator referenced to the IOREF pin. The shield can operate as an anchor in two-way ranging (TWR) and uplink time difference of arrival (UL-TDoA) systems.
+The Arduino® UNO UWB Shield is an Ultra-Wideband (UWB) shield designed for the Arduino® UNO Q board. Built around the TS UWB Module based on NXP® Trimension™ SR150, which includes three embedded PCB antennas, the shield adds distance measurement and real-time location capabilities to the UNO Q. It plugs directly into the UNO headers and draws power from the +5 VDC pin through an onboard step-down converter. The shield communicates with the host microcontroller over SPI through an onboard level translator referenced to the IOREF pin. The shield can operate as an anchor in two-way ranging (TWR) and uplink time difference of arrival (UL-TDoA) systems.
 
 # Target Areas:
 
@@ -45,13 +45,13 @@ The UNO UWB Shield adds UWB ranging to the UNO Q, which combines a microcontroll
 
 ### General Specifications Overview
 
-The UNO UWB Shield is built around a Truesense UWB module based on the NXP® Trimension™ SR150 UWB transceiver. In addition to the module, the shield integrates a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts the module's signals to the host board's logic level.
+The UNO UWB Shield is built around the TS UWB Module based on NXP® Trimension™ SR150. In addition to the module, the shield integrates a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts the module's signals to the host board's logic level.
 
 The table below highlights the shield's main features.
 
 |   **Feature**    | **Description**                                                                                                |
 |:----------------:|----------------------------------------------------------------------------------------------------------------|
-|    UWB Module    | Truesense UWB module based on the NXP® Trimension™ SR150 UWB transceiver, with three embedded PCB antennas    |
+|    UWB Module    | TS UWB Module based on NXP® Trimension™ SR150, with three embedded PCB antennas                                |
 |   UWB Channels   | CH5 and CH9                                                                                                    |
 |  Host Interface  | SPI, plus interrupt (INT), ready (RDY), and reset (RST) signals                                                |
 | Level Translator | 8-bit bidirectional level translator (TXB0108) between the +1.8 VDC module signals and the IOREF voltage level |
@@ -103,7 +103,7 @@ The table below provides guidelines for optimal use of the UNO UWB Shield, outli
 
 ## Functional Overview
 
-The UNO UWB Shield's core is the Truesense UWB module. The shield also includes the power and signal-conditioning circuitry that connects the module to the host board, as described in the following subsections.
+The UNO UWB Shield's core is the TS UWB Module based on NXP® Trimension™ SR150. The shield also includes the power and signal-conditioning circuitry that connects the module to the host board, as described in the following subsections.
 
 ### Pinout
 
@@ -299,4 +299,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 
 |  **Date**  | **Revision** |  **Changes**  |
 |:----------:|:------------:|:-------------:|
-| 30/11/2026 |       1      | First release |
+| 03/12/2026 |       1      | First release |
