@@ -5,6 +5,12 @@ tags: [Arduino Cloud, MCP, AI, Developer]
 author: Karl Söderby
 ---
 
+<Alert type="note">
+
+Please note that Arduino Cloud MCP is currently in public preview and is considered an experimental feature.
+
+</Alert>
+
 This page explains how to connect an AI client to the Arduino® Cloud MCP server, verify the connection, and fix common problems. For what you can do once connected, see [MCP: Overview](/arduino-cloud/developer-tools/mcp-overview).
 
 ## Before You Start
