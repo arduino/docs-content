@@ -218,6 +218,8 @@ The complete STEP files are available and downloadable from the link below:
 
 When you open the UNO UWB Shield box, you will find the shield with its UNO headers already assembled on the bottom side. The UWB module is located on one edge of the shield and extends beyond the board outline.
 
+![Unboxing the UNO UWB Shield](assets/unboxing-1.png)
+
 <Alert type="info">
 
 **Note**: The UNO UWB Shield is not designed to work as a standalone device. It must be connected to a UNO Q board, which powers the shield and runs the sketches and applications that control it.
@@ -228,11 +230,11 @@ When you open the UNO UWB Shield box, you will find the shield with its UNO head
 
 Align the headers of the UNO UWB Shield with the UNO headers of the UNO Q, as shown in the image below:
 
-![Connecting the UNO UWB Shield to the UNO Q board](assets/user-manual-4.png)
+![Connecting the UNO UWB Shield to the UNO Q board](assets/unboxing-2.png)
 
 Then, gently press the shield onto the UNO Q until it is firmly seated, as shown in the image below:
 
-![The UNO UWB Shield with the UNO Q board](assets/user-manual-5.png)
+![The UNO UWB Shield with the UNO Q board](assets/unboxing-3.png)
 
 <Alert type="warning">
 
@@ -243,6 +245,8 @@ Then, gently press the shield onto the UNO Q until it is firmly seated, as shown
 ### Powering the Shield
 
 The UNO UWB Shield is powered exclusively through the `5V` pin of the UNO headers (+5 VDC), supplied by the UNO Q. An onboard step-down converter generates the +1.8 VDC supply the UWB module requires, and the `IOREF` pin supplies the host side of the level translator.
+
+![Powering the UNO UWB Shield with the UNO Q board](assets/power-supply.png)
 
 <Alert type="warning">
 
