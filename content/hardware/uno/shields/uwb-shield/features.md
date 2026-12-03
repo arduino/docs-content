@@ -1,6 +1,6 @@
 <FeatureDescription>
 
-The UNO UWB Shield is built around the Truesense DCU150 module, which integrates the NXP® Trimension™ SR150 UWB transceiver and three embedded PCB antennas. The module complies with the IEEE 802.15.4z HRP UWB standard and operates on channels 5 and 9, in the 6.24 to 8.24 GHz range.
+The UNO UWB Shield is built around the TS UWB Module based on NXP® Trimension™ SR150, with three embedded PCB antennas. The module complies with the IEEE 802.15.4z HRP UWB standard and operates on channels 5 and 9, in the 6.24 to 8.24 GHz range.
 
 The shield plugs into the headers of the Arduino® UNO Q and communicates with it over SPI. An onboard step-down converter and level translator provide the +1.8 VDC supply and signal levels the module requires, so no external components are needed.
 
@@ -8,9 +8,9 @@ The shield plugs into the headers of the Arduino® UNO Q and communicates with i
 
 <FeatureList>
 
-<Feature title="Truesense DCU150 UWB Module" image="location">
+<Feature title="TS UWB Module" image="location">
 
-Based on the NXP® Trimension™ SR150 UWB transceiver, compliant with the IEEE 802.15.4z HRP UWB standard, with a maximum output power (EIRP) of 14.1 dBm on channel 9.
+TS UWB Module based on NXP® Trimension™ SR150, compliant with the IEEE 802.15.4z HRP UWB standard, with a maximum output power (EIRP) of 14.1 dBm on channel 9.
 
 <FeatureWrapper>
   <FeatureLink title="Datasheet" url="https://ultrawideband.truesense.it/wp-content/uploads/2022/07/TRUESENSE-DCU150_Datasheet-V1.8.pdf" download blank/>

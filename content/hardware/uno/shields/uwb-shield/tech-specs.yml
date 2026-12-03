@@ -3,8 +3,7 @@ Shield:
   SKU: ASX00087
   Compatibility: UNO Q
 UWB Module:
-  Model: Truesense DCU150
-  Transceiver: NXP® Trimension™ SR150
+  Model: TS UWB Module based on NXP® Trimension™ SR150
   Standard: IEEE 802.15.4z HRP UWB
   Frequency Range: 6.24-8.24 GHz
   Channels: 5 and 9
