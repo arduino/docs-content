@@ -180,7 +180,7 @@ The `UnoQUWBShield` and `StellaUWB` libraries are installed manually from their 
 
 The `UnoQUWBShield` library depends on the `Arduino_RouterBridge` and `ArduinoBLE` libraries, which are not included in the ZIP file. To install them, follow these steps:
 
-- Navigate to `Tools > Manage libraries...` or click the **Library Manager** icon in the left tab of the Arduino IDE.
+- Navigate to `Tools > Manage libraries...` or click the **Library Manager** icon in the left sidebar of the Arduino IDE.
 - Search for `Arduino_RouterBridge` and install version 0.4.4 or later.
 - Search for `ArduinoBLE` and install the latest version.
 
