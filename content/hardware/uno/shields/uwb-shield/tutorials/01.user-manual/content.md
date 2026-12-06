@@ -593,7 +593,7 @@ The `setup()` function waits for the Serial Monitor to be opened before it conti
 
 </Alert>
 
-1. **Addresses and Session Setup**
+4. **Addresses and Session Setup**
 
 ```arduino
   uint8_t devAddr[]={0x22,0x22};
