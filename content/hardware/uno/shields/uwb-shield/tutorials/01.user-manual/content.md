@@ -34,7 +34,7 @@ The following hardware is required to follow the examples in this user manual:
 
 <Alert type="info">
 
-**Note**: The UNO UWB Shield is not intended as a standalone device but as a shield that works with the UNO Q board. The real-time location system example requires additional boards, which are listed in its own section.
+**Note**: The UNO UWB Shield is not intended as a standalone device but as a shield that works with the UNO Q board. The real-time location system example requires additional boards, which are listed in their own section.
 
 </Alert>
 
