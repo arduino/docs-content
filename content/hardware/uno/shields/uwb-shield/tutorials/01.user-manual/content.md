@@ -869,7 +869,7 @@ The Serial Monitor shows the same messages as in the First Use example, with the
 
 ## One-to-Many Ranging
 
-In a one-to-many (multicast) ranging session, a single controller measures its distance to several controlled devices within the same session. This allows one fixed device to monitor several mobile devices in the same area. In this example, the UNO Q with the UNO UWB Shield is the controller and ranges with up to four Arduino Stella boards.
+In a one-to-many (multicast) ranging session, a single controller measures its distance to several controlees within the same session, so one fixed device can monitor several mobile devices in the same area. In this example, the UNO Q with the UNO UWB Shield is the controller and ranges with up to four Arduino Stella boards.
 
 ### Hardware Requirements
 
