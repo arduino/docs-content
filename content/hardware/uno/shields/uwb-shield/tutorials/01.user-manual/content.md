@@ -111,7 +111,7 @@ Here is an overview of the shield's main components shown in the image:
 
 - **UWB module**: A Truesense UWB module based on the NXP® Trimension™ SR150 UWB transceiver. It supports UWB channels CH5 and CH9 and complies with the IEEE 802.15.4z HRP UWB standard.
 - **UWB antennas**: The module has three embedded PCB antennas, one for transmission and two for reception.
-- **Step-down converter**: enerates the +1.8 VDC supply the UWB module requires from the UNO headers' +5 VDC pin.
+- **Step-down converter**: Generates the +1.8 VDC supply the UWB module requires from the 5V pin of the UNO headers.
 - **Level translator**: Adapts the SPI and control signals of the UWB module, which operate at +1.8 VDC, to the voltage level of the host board's `IOREF` pin.
 - **UNO headers**: 2.54 mm headers that connect the shield directly to the UNO Q.
 
