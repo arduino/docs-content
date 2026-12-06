@@ -61,7 +61,7 @@ In addition to the UWB module, the shield includes a step-down converter that ge
 
 ### Understanding UWB Technology
 
-Ultra-Wideband (UWB) is a radio technology that uses very low energy levels for short-range communication over a large portion of the radio spectrum. Unlike narrowband radio systems such as Bluetooth® or Wi-Fi®, which operate in specific frequency bands, UWB transmits across a wide frequency band (typically 500 MHz or more), enabling more precise distance measurement and location tracking.
+Ultra-Wideband (UWB) is a radio technology that uses very low energy levels for short-range communication over a large portion of the radio spectrum. Unlike narrowband radio systems such as Bluetooth® or Wi-Fi®, which use narrow channels, UWB transmits across a wide frequency band (typically 500 MHz or more), enabling more precise distance measurement and location tracking.
 
 #### UWB vs. Traditional Narrowband Technologies
 
