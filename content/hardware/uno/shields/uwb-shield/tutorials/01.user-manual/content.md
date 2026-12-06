@@ -1797,7 +1797,7 @@ The table below describes the fields of each line.
 
 | **Field** | **Description**                                                   |
 |:---------:|-------------------------------------------------------------------|
-|   `peer`  | Bluetooth® Low Energy address of the smartphone                   |
+|   `peer`  | Bluetooth Low Energy address of the smartphone                    |
 | `ranging` | Number of ranging notifications received in the session           |
 |   `gap`   | Interval between the last two ranging notifications               |
 |   `rate`  | Ranging notifications per second                                  |
