@@ -184,6 +184,12 @@ The `UnoQUWBShield` library depends on the `Arduino_RouterBridge` and `ArduinoBL
 - Search for `Arduino_RouterBridge` and install version 0.4.4 or later.
 - Search for `ArduinoBLE` and install the latest version.
 
+Install board packages from the Boards Manager in the Arduino IDE. To install them, follow these steps:
+
+- Navigate to `Tools > Board > Boards Manager...` or click the **Boards Manager** icon in the left sidebar of the Arduino IDE.
+- Search for `Arduino UNO Q Boards` and install version 1.1.0 or later.
+- Search for `Arduino Mbed OS Stella Boards` and install the latest version.
+
 #### Installing the Library in Arduino App Lab
 
 The Arduino App Lab applications described in this user manual also require the `UnoQUWBShield` library. In Arduino App Lab, sketch libraries are added to each App individually, so the library must be added to every App that uses the shield. To add it, use the same ZIP file downloaded from the library repository and follow the instructions in the [Add Sketch Libraries](https://docs.arduino.cc/software/app-lab/apps/develop-apps/#add-sketch-libraries) section of the Arduino App Lab documentation.
