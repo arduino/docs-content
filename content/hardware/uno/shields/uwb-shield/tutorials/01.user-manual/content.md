@@ -1428,7 +1428,7 @@ void loop() {
 }
 ```
 
-For the second Arduino Stella, use the same sketch with the session 2 parameters. The lines that change are the following:
+For the second Arduino Stella, use the same sketch with the session 2 parameters. First, change the device and destination addresses:
 
 ```arduino
   uint8_t devAddr[]={0x44,0x44};
