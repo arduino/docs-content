@@ -876,7 +876,7 @@ In a one-to-many (multicast) ranging session, a single controller measures its d
 This example uses the following hardware in addition to the UNO Q with the UNO UWB Shield:
 
 - Arduino Stella (x1 to x4)
-- USB-C® cable (x1 per board)
+- USB-C cable (x1 per board)
 
 <Alert type="info">
 
