@@ -1770,7 +1770,7 @@ To test the application, follow these steps:
 1. Run the `NearbyDemo_App` application on the UNO Q. The red LED of the UNO Q toggles while the sketch is running.
 2. Open one of the compatible apps on your smartphone.
 3. Look for a device whose name starts with `TS_DCU150` in the device list of the app and connect to it.
-4. Move the smartphone closer to and further from the UNO UWB Shield.
+4. Move the smartphone closer to and farther from the UNO UWB Shield.
 
 The console of Arduino App Lab shows the messages `Client connected` and `Session started`, followed by the ranging notifications with the measured distance in centimeters. The distance is also shown in the smartphone app.
 
