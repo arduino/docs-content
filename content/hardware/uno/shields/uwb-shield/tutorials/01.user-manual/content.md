@@ -524,7 +524,7 @@ GOT RANGING DATA - Type: 1
 Distance: 123
 ```
 
-Move the Arduino Stella closer to and further from the UNO UWB Shield and check that the reported distance changes accordingly. The distance is reported in centimeters; for example, `Distance: 123` corresponds to 1.23 meters. For best results, keep a clear line of sight between both devices.
+Move the Arduino Stella closer to and farther from the UNO UWB Shield and check that the reported distance changes accordingly. The distance is reported in centimeters; for example, `Distance: 123` corresponds to 1.23 meters. For best results, keep a clear line of sight between both devices.
 
 ## Two-Way Ranging
 
