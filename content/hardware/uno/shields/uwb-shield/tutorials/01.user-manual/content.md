@@ -157,7 +157,7 @@ The [`UnoQUWBShield` library](https://github.com/arduino-libraries/UnoQUWBShield
 
 #### Arduino Stella Library
 
-Examples that use Arduino Stella as the second UWB device require the  [`StellaUWB` library](https://github.com/Truesense-it/StellaUWB) and the `Arduino Mbed OS Stella Boards` core.
+Examples that use the Arduino Stella as the second UWB device require the [`StellaUWB` library](https://github.com/Truesense-it/StellaUWB) and the `Arduino Mbed OS Stella Boards` core.
 
 #### Installing the Libraries and Board Packages
 
