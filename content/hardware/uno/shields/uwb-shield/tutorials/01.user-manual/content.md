@@ -1494,9 +1494,9 @@ The `UnoQUWBShield` library provides two implementations of this feature, which 
 - **`NearbyDemo_App`**: An Arduino App Lab application. The Bluetooth Low Energy connection is handled in the Linux environment of the UNO Q, and the sketch handles the UWB session.
 - **`NearbyDemo_BLE`**: A sketch for the Arduino IDE. The microcontroller handles the Bluetooth Low Energy connection using the `ArduinoBLE` library.
 
-<Alert type="info">
+<Alert type="warning">
 
-Important note: Both implementations use the same Bluetooth® controller of the UNO Q and cannot run at the same time. Stop the `NearbyDemo_App` application before uploading the `NearbyDemo_BLE` sketch.
+**Important note**: Both implementations use the same Bluetooth controller on the UNO Q and cannot run at the same time. Stop the `NearbyDemo_App` application before uploading the `NearbyDemo_BLE` sketch.
 
 </Alert>
 
