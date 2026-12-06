@@ -1179,7 +1179,7 @@ In multi-session ranging, a single device runs several ranging sessions at the s
 This example uses the following hardware in addition to the UNO Q with the UNO UWB Shield:
 
 - Arduino Stella (x2)
-- USB-C® cable (x1 per board)
+- USB-C cable (x1 per board)
 
 ### How It Works
 
