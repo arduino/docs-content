@@ -1525,7 +1525,7 @@ The smartphone ranging examples work as described in the following steps:
 
 ### Smartphone Ranging with Arduino App Lab
 
-The `NearbyDemo_App` application has three parts: a sketch that runs on the UNO Q microcontroller and handles the UWB session, a Brick that runs the Bluetooth Low Energy service in the Linux environment, and a Python® application that forwards data between them through the Bridge.
+The `NearbyDemo_App` application has three parts: a sketch that runs on the UNO Q microcontroller and handles the UWB session, a Brick that runs the Bluetooth Low Energy service in the Linux environment, and a Python application that forwards data between them through the Bridge.
 
 #### Running the Application
 
