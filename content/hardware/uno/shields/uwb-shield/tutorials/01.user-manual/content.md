@@ -90,7 +90,7 @@ In two-way ranging (TWR), two devices exchange messages and measure the round-tr
 1. Device A sends a message to device B and records the transmission time.
 2. Device B receives the message and sends a response after a known delay.
 3. Device A receives the response and records the reception time.
-4. The round-trip time, minus the known delay, gives the distance between both devices.
+4. The round-trip time minus the known delay, divided by two, gives the time of flight, which is converted to the distance between both devices.
 
 In uplink time difference of arrival (UL-TDoA), a mobile device transmits only short messages, and several fixed devices record each message's arrival time. A positioning server then compares these arrival times to calculate the mobile device's position. This method reduces the mobile device's activity and allows many devices to be tracked simultaneously.
 
