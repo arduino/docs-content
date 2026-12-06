@@ -1787,7 +1787,7 @@ The `NearbyDemo_BLE` example consists of several source files, so open it from t
 
 Once per second, the Serial Monitor shows one line for each connected smartphone, followed by a summary line, as in the example below:
 
-```
+```bash
 [ 42.5s] peer=72:dc:cf:c3:13:25  ranging=61  gap=198ms  rate=5.0/s  gap_avg=199ms  gap_max=210ms  dist=35cm
 [ 42.5s] peer=56:33:2d:bf:86:98  ranging=61  gap=396ms  rate=5.0/s  gap_avg=201ms  gap_max=396ms  dist=19cm
 [ 42.5s] ble=up  phones=2
