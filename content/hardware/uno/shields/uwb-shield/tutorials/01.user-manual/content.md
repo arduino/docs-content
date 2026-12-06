@@ -1720,7 +1720,7 @@ void loop() {
 
 #### Key Components of the Sketch
 
-The sketch uses the same ranging data handler and UWB thread described in the [Two-Way Ranging](#two-way-ranging) section. The parts that are specific to smartphone ranging are the following:
+The sketch uses the same ranging data handler and UWB thread structure described in the [Two-Way Ranging](#two-way-ranging) section, with a 4096-byte stack. The parts that are specific to smartphone ranging are the following:
 
 1. **Session Callbacks**
 
