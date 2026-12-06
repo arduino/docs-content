@@ -517,7 +517,7 @@ Upload the sketch to the Arduino Stella following the same steps.
 
 With both sketches uploaded, open the Serial Monitor of the UNO Q at 115200 baud. The red LED of the UNO Q toggles every second to show that the sketch is running, and the Serial Monitor shows the messages `Starting UWB ...` and `Starting session ...`, followed by the ranging notifications:
 
-```
+```bash
 Starting UWB ...
 Starting session ...
 GOT RANGING DATA - Type: 1
