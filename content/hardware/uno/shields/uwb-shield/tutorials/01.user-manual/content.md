@@ -880,7 +880,7 @@ This example uses the following hardware in addition to the UNO Q with the UNO U
 
 <Alert type="info">
 
-The example also works with a single Arduino Stella. The addresses in the controller list for boards that do not respond are skipped.
+The example also works with a single Arduino Stella. The controller skips the addresses in its list that have no responding board.
 
 </Alert>
 
