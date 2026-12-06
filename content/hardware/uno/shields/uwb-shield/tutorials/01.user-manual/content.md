@@ -1489,7 +1489,7 @@ The Serial Monitor on the UNO Q shows the messages `Starting session 1 ...`, `St
 
 The UNO UWB Shield can measure its distance to UWB-enabled iOS and Android smartphones. In this configuration, the smartphone and the UNO Q first connect over Bluetooth® Low Energy to exchange the configuration of the ranging session, and then use UWB to measure the distance.
 
-The `UnoQUWBShield` library provides two implementations of this function, which differ in where the Bluetooth Low Energy connection is handled:
+The `UnoQUWBShield` library provides two implementations of this feature, which differ in where the Bluetooth Low Energy connection is handled:
 
 - **`NearbyDemo_App`**: An Arduino App Lab application. The Bluetooth Low Energy connection is handled in the Linux environment of the UNO Q, and the sketch handles the UWB session.
 - **`NearbyDemo_BLE`**: A sketch for the Arduino IDE. The microcontroller handles the Bluetooth Low Energy connection using the `ArduinoBLE` library.
