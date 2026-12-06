@@ -57,7 +57,7 @@ The UNO UWB Shield adds Ultra-Wideband (UWB) distance measurement and real-time 
 
 ![The UNO UWB Shield](assets/front-page.png)
 
-In addition to the UWB module, the shield includes a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts the module’s signals to the logic level of the UNO Q. With the shield, the UNO Q can operate as an anchor in two-way ranging (TWR) and uplink time difference of arrival (UL-TDoA) systems. At the same time, its Linux environment handles networking and data processing.
+In addition to the UWB module, the shield includes a step-down converter that generates the +1.8 VDC supply the module requires and a level translator that adapts the module's signals to the logic level of the UNO Q. With the shield, the UNO Q can measure distances with two-way ranging (TWR) and operate as an anchor in uplink time difference of arrival (UL-TDoA) systems, while its Linux environment handles networking and data processing.
 
 ### Understanding UWB Technology
 
