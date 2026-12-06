@@ -83,7 +83,7 @@ UWB operates in frequency bands regulated by telecommunications authorities worl
 
 #### How UWB Technology Works
 
-UWB devices measure distance by timing how long a radio signal takes to travel between them. Since radio waves travel at the speed of light (approximately 30 cm per nanosecond), measuring this time with sub-nanosecond precision yields centimeter-level accuracy.
+UWB devices measure distance by timing how long a radio signal takes to travel between them. Radio waves travel at the speed of light, approximately 30 cm per nanosecond, so UWB devices measure this time with sub-nanosecond precision to reach an accuracy on the order of 10 cm.
 
 In two-way ranging (TWR), two devices exchange messages and measure the round-trip time, which removes the need for synchronized clocks. The exchange consists of the following steps:
 
