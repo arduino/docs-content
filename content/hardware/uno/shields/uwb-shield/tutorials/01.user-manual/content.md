@@ -269,7 +269,7 @@ Let's use the UNO UWB Shield with the UNO Q to measure the distance to an Arduin
 The example uses two devices with different roles in the ranging session, as described in the following steps:
 
 1. **Session setup**: Both devices start a ranging session with the same session ID (`0x11223344`) and with each other's address as the destination.
-2. **Ranging rounds**: The Arduino Stella, as controller (initiator), starts every ranging round. The UNO Q with the UNO UWB Shield, as the controlee (responder), answers.
+2. **Ranging rounds**: The Arduino Stella, as the controller (initiator), starts every ranging round. The UNO Q with the UNO UWB Shield, as the controlee (responder), answers.
 3. **Distance report**: Each completed ranging round produces a ranging notification with the measured distance, which both devices print to the Serial Monitor.
 
 <Alert type="info">
