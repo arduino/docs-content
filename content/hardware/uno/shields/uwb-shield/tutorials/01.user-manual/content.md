@@ -280,7 +280,7 @@ The example uses two devices with different roles in the ranging session, as des
 
 #### Uploading the Sketches
 
-First, connect the UNO UWB Shield to the UNO Q as described in the [Connecting the Shield](#connecting-the-shield) section. Then, connect the UNO Q to your computer with a USB-C® cable, open the Arduino IDE, and select the board.
+First, connect the UNO UWB Shield to the UNO Q as described in the [Connecting the Shield](#connecting-the-shield) section. Then, connect the UNO Q to your computer with a USB-C cable, open the Arduino IDE, and select the UNO Q board and its port.
 
 Open the `UWB_RangingControlee` example from `File > Examples > UnoQUWBShield`, or copy and paste the sketch below into a new sketch in the Arduino IDE:
 
