@@ -1,0 +1,590 @@
+---
+identifier: AKX00082
+title: Arduino® UNO Q Discovery Kit +AI
+type: maker
+author: Taddy Ho Chung
+---
+
+![](assets/featured.png)
+
+# English
+
+# Description
+
+Master edge AI hands-on with the Arduino® UNO Q Discovery Kit +AI, an all-in-one STEAM-aligned learning solution written and tested specifically for educators. At the core of this kit is the Arduino UNO Q (4 GB), which pairs a Qualcomm® Dragonwing™ QRB2210 microprocessor running Debian Linux with an STMicroelectronics STM32U585 microcontroller for real-time control. Combined with the Arduino USB Camera with built-in microphone, the Arduino USB-C® Hub (8-in-1), five Arduino Modulino™ nodes, and a standards-aligned AI curriculum, this kit simplifies setup. It allows educators to deploy real-world AI applications directly in the classroom.
+
+# Target Areas
+
+Edge AI education, STEM and STEAM curriculum delivery, vocational and technical training, professional upskilling, AI literacy programs, computer vision teaching, rapid prototyping
+
+**Product Intended Use**
+
+Arduino Hardware Products are primarily intended for development and prototyping but may also support production solutions. Developers must design and verify security controls early, based on the intended deployment environment. Security is a shared responsibility between Arduino and the solution builder, who must assess the hardware’s available security features and add any necessary protections.
+
+Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
+
+> [!NOTE]
+> **Intended Audience:** This is a general use product intended for users aged 14 and above.
+
+# Contents
+
+## Application Examples
+
+The UNO Q Discovery Kit +AI is designed to teach and apply edge AI in classrooms, vocational training, and professional upskilling. With Linux and real-time control on a single board, plus a curriculum aligned with international standards, this kit lets educators guide learners from their first steps into machine learning to deployed AI applications on the same hardware.
+
+Discover how the UNO Q Discovery Kit +AI can support your teaching and development work through the following application examples:
+
+- **Edge AI Applications**: Deploy face detection, person classification, sound recognition, anomaly detection, image classification, and keyword spotting, all running on the device in a school environment.
+
+- **Secondary School and University**: Move learners from browsing the web to building it, integrating Arduino sensors into small web dashboards, training compact machine learning models directly on the device, deploying object detection or sensor-fusion AI, and building embedded systems with real-time constraints.
+
+- **Professional Upskilling and Tech Academies**: Support adult learners, career switchers, and self-taught makers through tiered learning paths that progress from computer literacy and block programming to Arduino projects, Linux exploration, Python, JavaScript, IoT, and embedded systems.
+
+- **Research and Prototyping**: Allow engineering and R&D teams to build and test proof-of-concept solutions involving AI, computer vision, or advanced control systems.
+
+## Features
+
+### Kit Contents
+
+The UNO Q Discovery Kit +AI includes all the hardware components you need to follow the learning path, from initial setup to deployed AI applications. Below is the list of included items and their main features and specifications:
+
+![The Arduino UNO Q Discovery Kit +AI components.](assets/kit-components.png)
+
+- Arduino® UNO™ Q, 4 GB RAM and 32 GB eMMC (SKU: ABX00173) (x1)
+- Arduino® USB Camera (SKU: TPX00246) (x1)
+- Arduino® USB-C Hub (8-in-1) (SKU: TPX00241) (x1)
+- Arduino® Modulino™ Buttons (SKU: ABX00110) (x1)
+- Arduino® Modulino™ Buzzer (SKU: ABX00108) (x1)
+- Arduino® Modulino™ Thermo (SKU: ABX00103) (x1)
+- Arduino® Modulino™ Movement (SKU: ABX00101) (x1)
+- Arduino® Modulino™ Light (SKU: ABX00111) (x1)
+- Arduino® USB-C Cable (24-pin, 1 m) (SKU: TPX00243) (x1)
+- Qwiic cables (x5), one per Arduino Modulino node
+
+#### Arduino UNO Q (SKU: ABX00173)
+
+The UNO Q is a single-board computer that combines the Qualcomm Dragonwing™ QRB2210 microprocessor, a quad-core Arm® Cortex®-A53 running Debian Linux, with the STMicroelectronics STM32U585 microcontroller, an Arm Cortex-M33 running Arduino Core on Zephyr OS.
+
+The two processors communicate through Bridge, Arduino's Remote Procedure Call library, allowing sketches on the microcontroller to use Linux services while Linux applications drive real-time peripherals. The board keeps the classic UNO form factor and header layout, so it remains compatible with existing UNO shields and accessories.
+
+![The Arduino UNO Q board](assets/ABX00173.png)
+
+Below is a summary of the most important technical specifications of the UNO Q board:
+
+| **Feature**           | **Specification**                                                           |
+|-----------------------|-----------------------------------------------------------------------------|
+| **Microprocessor**    | Qualcomm® Dragonwing™ QRB2210, quad-core Arm® Cortex®-A53 @ 2.0 GHz, 64-bit |
+| **GPU**               | Adreno™ 702 @ 845 MHz                                                       |
+| **Microcontroller**   | STMicroelectronics STM32U585, Arm® Cortex®-M33 up to 160 MHz                |
+| **Memory**            | 4 GB LPDDR4X SDRAM, 2 MB Flash and 786 kB SRAM on the microcontroller       |
+| **Storage**           | 32 GB eMMC                                                                  |
+| **Connectivity**      | Wi-Fi® 5 dual-band 2.4 GHz and 5 GHz, Bluetooth® 5.1, on-board antenna      |
+| **USB Connector**     | USB-C with host and device role switching, power role switch, video output  |
+| **Camera**            | USB camera support, MIPI CSI-2 lanes on JMEDIA header                       |
+| **Video**             | DisplayPort Alt Mode over USB-C, MIPI DSI lanes on JMEDIA header            |
+| **Audio**             | Microphone in, headphone out and line out on JMISC header                   |
+| **Interfaces**        | I²C, I3C, SPI, UART, PWM, CAN, PSSI, GPIO, ADC, JTAG                        |
+| **User Interface**    | RGB LEDs (x4), 8 x 13 blue LED matrix, power button                         |
+| **Operating Systems** | Debian Linux on the MPU, Arduino Core on Zephyr OS on the MCU               |
+| **Containerization**  | Docker and Docker Compose support                                           |
+| **Input Voltage**     | +5 VDC at 3 A via USB-C, +7 to +24 VDC via VIN                              |
+| **Board Dimensions**  | 68.58 mm x 53.34 mm                                                         |
+
+> [!NOTE]
+> **Note:** For detailed information about the UNO Q board, please refer to its corresponding documentation available on [Arduino UNO Q Official Documentation](https://docs.arduino.cc/hardware/uno-q/) **[1]**
+
+#### Arduino USB Camera (SKU: TPX00246)
+
+The USB Camera is a compact, plug-and-play USB camera built around the Sony IMX376 image sensor. It delivers up to 3840 x 2160 video with autofocus, an integrated LED ring light, and a built-in microphone. The camera is compliant with the USB Video Class (UVC) standard and works without additional drivers, capturing frames directly on the Linux side of the UNO Q for on-device image classification.
+
+![The Arduino USB Camera](assets/TPX00246.png)
+
+Below is a summary of the most important technical specifications of the USB Camera:
+
+| **Feature**              | **Specification**                                                                     |
+|--------------------------|---------------------------------------------------------------------------------------|
+| **Image Sensor**         | Sony IMX376 CMOS image sensor, 1/2.8" optical format                                  |
+| **Effective Resolution** | 8 MP, 3840 (H) x 2160 (V)                                                             |
+| **Pixel Size**           | 1.0 µm native, 2.0 µm with 4-in-1 binning                                             |
+| **Video Output**         | Up to 3840 x 2160 at 30 fps in MJPEG, with lower resolutions also available at 30 fps |
+| **Output Formats**       | MJPEG and YUY2 (YUYV) uncompressed                                                    |
+| **Lens**                 | Fixed lens, F/2.0 aperture                                                            |
+| **Field of View**        | 80° diagonal, 63° horizontal, 50° vertical                                            |
+| **Focus**                | Autofocus, from 20 cm to infinity                                                     |
+| **Shutter**              | Electronic rolling shutter                                                            |
+| **Integrated Lighting**  | LED ring light, 4000 lux, warm white (3000 to 3500 K) and cool white (6000 to 6500 K) |
+| **Microphone**           | Integrated single analog microphone, exposed as a USB Audio Class device              |
+| **Interface**            | USB 2.0 High Speed, USB-A connector                                                   |
+| **Driver Support**       | USB Video Class compliant, driver-free and plug-and-play                              |
+| **Power Supply**         | USB bus-powered, +5 VDC                                                               |
+| **Dimensions**           | 70 mm x 40 mm x 90 mm                                                                 |
+| **Weight**               | 105 g                                                                                 |
+
+> [!NOTE]
+> **Note:** The USB Camera uses a USB-A connector. The UNO Q provides a single USB-C port, so the camera connects to the UNO Q through the included USB-C Hub (8-in-1).
+
+> [!NOTE]
+> **Note:** For detailed information about the USB Camera, including the full list of supported resolutions and frame rates, please refer to its corresponding documentation available on [Arduino USB Camera Official Documentation](https://docs.arduino.cc/hardware/usb-camera/) **[7]**
+
+#### Arduino USB-C Hub (8-in-1) (SKU: TPX00241)
+
+The USB-C Hub (8-in-1) is a compact multiport adapter that expands a single USB-C port into eight functional interfaces, including power delivery, USB data ports, HDMI video output, Ethernet connectivity, and SD/TF card readers. In this kit, it connects the USB-A camera to the UNO Q. In desktop mode, the hub lets you connect a display, keyboard, mouse, and camera simultaneously.
+
+![The Arduino USB-C Hub (8-in-1)](assets/TPX00241.png)
+
+Below is a summary of the most important technical specifications of the USB-C Hub (8-in-1):
+
+| **Feature**         | **Specification**                                         |
+|---------------------|-----------------------------------------------------------|
+| **Upstream Port**   | USB-C                                                     |
+| **USB-C PD Port**   | 65 W Power Delivery (x1)                                  |
+| **USB-C Data Port** | 480 Mbps (x1)                                             |
+| **USB-A Ports**     | USB-A 2.0 at 480 Mbps (x1), USB-A 3.0 at 5 Gbps (x1)      |
+| **HDMI Port**       | 4K at 30 Hz, 3840 x 2160 (x1)                             |
+| **Ethernet Port**   | RJ45, 10/100 Mbps (x1)                                    |
+| **Card Readers**    | SD card reader (x1), TF microSD card reader (x1), USB 2.0 |
+| **Cable Length**    | 175 mm                                                    |
+| **Dimensions**      | 119 mm x 27.8 mm x 16 mm                                  |
+| **Weight**          | 60 g                                                      |
+
+> [!WARNING]
+> **Important Note:** The hub requires external power delivery through its USB-C PD port. Use a power supply that provides at least 5 V at 3 A for stable operation of connected peripherals. For use with multiple high-power devices, a 65 W Power Delivery charger is recommended.
+
+> [!NOTE]
+> **Note:** For detailed information about the USB-C Hub (8-in-1), please refer to its corresponding documentation available on [Arduino USB-C Hub (8-in-1) Official Documentation](https://docs.arduino.cc/hardware/usb-c-hub/) **[8]**
+
+#### Arduino Modulino Buttons (SKU: ABX00110)
+
+The Modulino Buttons is a compact input module featuring three SPST push-buttons and three indicator LEDs, driven by an on-board STM32C011F4 microcontroller. It is designed for projects that require user interaction, menu navigation, or quick control inputs. The module connects via the Qwiic interface for simple integration with the UNO Q and can be daisy-chained with other Modulino nodes.
+
+![The Arduino Modulino Buttons module](assets/ABX00110.png)
+
+Below is a summary of the most important technical specifications of the Modulino Buttons module:
+
+| **Feature**               | **Specification**                                                   |
+|---------------------------|---------------------------------------------------------------------|
+| **Microcontroller**       | STM32C011F4                                                         |
+| **User Inputs**           | SPST push-buttons (x3)                                              |
+| **LEDs**                  | Indicator LEDs (x3), controlled by the MCU                          |
+| **Resolution**            | 12-bit ADC                                                          |
+| **Supply Voltage**        | 3.3 V via the Qwiic interface, 2.0 V to 3.6 V microcontroller range |
+| **Current Consumption**   | 2.5 mA per LED, 3.4 mA microcontroller idle                         |
+| **Interface**             | I²C via Qwiic connector, default address 0x7C                       |
+| **Operating Temperature** | -40 °C to +85 °C                                                    |
+| **Dimensions**            | 41 mm x 25.36 mm                                                    |
+
+> [!NOTE]
+> **Note:** For detailed information about the Modulino Buttons module, please refer to its corresponding documentation available on [Arduino Modulino Buttons Official Documentation](https://docs.arduino.cc/hardware/modulino-buttons/) **[2]**
+
+#### Arduino Modulino Buzzer (SKU: ABX00108)
+
+The Modulino Buzzer is a compact actuator module that generates sound alerts and tones through I²C control, driven by an on-board STM32C011F4 microcontroller. It is designed for audible notifications, alarm systems, and simple musical applications. The module connects via the Qwiic interface for simple integration with the UNO Q and can be daisy-chained with other Modulino nodes.
+
+![The Arduino Modulino Buzzer module](assets/ABX00108.png)
+
+Below is a summary of the most important technical specifications of the Modulino Buzzer module:
+
+| **Feature**               | **Specification**                                                   |
+|---------------------------|---------------------------------------------------------------------|
+| **Microcontroller**       | STM32C011F4                                                         |
+| **Actuator**              | PKLCS1212E4001 buzzer                                               |
+| **Supply Voltage**        | 3.3 V via the Qwiic interface, 2.0 V to 3.6 V microcontroller range |
+| **Current Consumption**   | 6.4 mA typical with the buzzer active                               |
+| **Interface**             | I²C via Qwiic connector, default address 0x3C                       |
+| **Operating Temperature** | -40 °C to +85 °C                                                    |
+| **Dimensions**            | 41 mm x 25.36 mm                                                    |
+
+> [!NOTE]
+> **Note:** For detailed information about the Modulino Buzzer module, please refer to its corresponding documentation available on [Arduino Modulino Buzzer Official Documentation](https://docs.arduino.cc/hardware/modulino-buzzer/) **[3]**
+
+#### Arduino Modulino Thermo (SKU: ABX00103)
+
+The Modulino Thermo is a compact environmental-sensing module featuring the HS3003 temperature and humidity sensor. It is designed for environmental monitoring, indoor climate control, and IoT applications. The module connects via the Qwiic interface for simple integration with the UNO Q and can be daisy-chained with other Modulino nodes.
+
+![The Arduino Modulino Thermo module](assets/ABX00103.png)
+
+Below is a summary of the most important technical specifications of the Modulino Thermo module:
+
+| **Feature**               | **Specification**                             |
+|---------------------------|-----------------------------------------------|
+| **Sensor**                | HS3003                                        |
+| **Measurement Range**     | 0 to 100% RH, -40 °C to +125 °C               |
+| **Accuracy**              | ±2.8% RH, ±0.25 °C                            |
+| **Resolution**            | 14-bit humidity, 14-bit temperature           |
+| **Supply Voltage**        | 3.3 V via the Qwiic interface                 |
+| **Current Consumption**   | 24.4 µA at 14-bit resolution and 3.3 V        |
+| **Interface**             | I²C via Qwiic connector, default address 0x44 |
+| **Operating Temperature** | -40 °C to +125 °C                             |
+| **Dimensions**            | 41 mm x 25.36 mm                              |
+
+> [!NOTE]
+> **Note:** For detailed information about the Modulino Thermo module, please refer to its corresponding documentation available on [Arduino Modulino Thermo Official Documentation](https://docs.arduino.cc/hardware/modulino-thermo/) **[4]**
+
+#### Arduino Modulino Movement (SKU: ABX00101)
+ 
+The Modulino Movement is a compact motion-sensing module featuring the LSM6DSOXTR sensor, which measures acceleration and rotation. It is designed for gesture recognition, pedometer, and vibration monitoring applications. The module connects via the Qwiic interface for simple integration with the UNO Q and can be daisy-chained with other Modulino nodes.
+ 
+![The Arduino Modulino Movement module](assets/ABX00101.png)
+ 
+Below is a summary of the most important technical specifications of the Modulino Movement module:
+ 
+| **Feature**               | **Specification**                                                                                 |
+|---------------------------|---------------------------------------------------------------------------------------------------|
+| **Sensor**                | LSM6DSOXTR six-axis inertial measurement unit                                                     |
+| **Measurement Range**     | ±125 dps to ±2000 dps on the gyroscope                                                            |
+| **Accuracy**              | ±20 mg on the accelerometer, ±1 dps on the gyroscope                                              |
+| **Resolution**            | 0.061 mg/LSB to 0.488 mg/LSB on the accelerometer, 4.375 mdps/LSB to 70 mdps/LSB on the gyroscope |
+| **Supply Voltage**        | 3.3 V via the Qwiic interface, 1.71 V to 3.6 V sensor range                                       |
+| **Current Consumption**   | 170 µA accelerometer, 0.55 mA gyroscope                                                           |
+| **Interface**             | I²C via Qwiic connector, default address 0x6A, selectable to 0x6B                                 |
+| **Operating Temperature** | -40 °C to +85 °C                                                                                  |
+| **Dimensions**            | 41 mm x 25.36 mm                                                                                  |
+ 
+> [!NOTE]
+> **Note:** For detailed information about the Modulino Movement module, please refer to its corresponding documentation available on [Arduino Modulino Movement Official Documentation](https://docs.arduino.cc/hardware/modulino-movement/) **[5]**
+ 
+#### Arduino Modulino Light (SKU: ABX00111)
+ 
+The Modulino Light is a compact optical-sensing module featuring the LTR-381RGB-01 ambient light, RGB, and infrared sensor. It is designed for color recognition, ambient light measurement, and infrared detection applications. The module connects via the Qwiic interface for simple integration with the UNO Q and can be daisy-chained with other Modulino nodes.
+ 
+![The Arduino Modulino Light module](assets/ABX00111.png)
+ 
+Below is a summary of the most important technical specifications of the Modulino Light module:
+ 
+| **Feature**               | **Specification**                                          |
+|---------------------------|------------------------------------------------------------|
+| **Sensor**                | LTR-381RGB-01 ambient light, RGB and infrared sensor       |
+| **Ambient Light Range**   | 0.01 lux to 120,000 lux                                    |
+| **Spectral Response**     | Red 600 to 700 nm, green 500 to 600 nm, blue 400 to 500 nm |
+| **Resolution**            | 20-bit ADC                                                 |
+| **Supply Voltage**        | 3.3 V via the Qwiic interface                              |
+| **Current Consumption**   | 200 µA during active measurement                           |
+| **Interface**             | I²C via Qwiic connector, fixed address 0x53                |
+| **Operating Temperature** | -30 °C to +70 °C                                           |
+| **Dimensions**            | 41 mm x 25.36 mm                                           |
+ 
+> [!NOTE]
+> **Note:** For detailed information about the Modulino Light module, please refer to its corresponding documentation available on [Arduino Modulino Light Official Documentation](https://docs.arduino.cc/hardware/modulino-light/) **[6]**
+
+#### Arduino USB-C Cable (24-Pin) (SKU: TPX00243)
+
+The Arduino USB-C Cable (24-pin) is a 1 m braided USB-C to USB-C cable, used in this kit to connect the UNO Q to a host computer or to a power source.
+
+![The Arduino USB-C Cable (24-pin)](assets/TPX00243.png)
+
+Below is a summary of the most important technical specifications of the USB-C Cable (24-pin):
+
+| **Feature**            | **Specification**                  |
+|------------------------|------------------------------------|
+| **Connectors**         | USB Type-C male to USB Type-C male |
+| **Data Transfer**      | USB 3.0, up to 5 Gbps              |
+| **Power Delivery**     | Up to 60 W, 20 V at 3 A            |
+| **Cable Length**       | 1000 mm                            |
+| **Cable Construction** | Braided with PVC outer jacket      |
+| **Weight**             | 37 g                               |
+
+### Kit Included Accessories
+
+- Arduino USB-C Cable (24-pin, 1 m) (SKU: TPX00243) (x1)
+- Qwiic cables (x5), one per Arduino Modulino node
+
+## Learning Content
+
+### AI Curriculum
+
+The UNO Q Discovery Kit +AI includes access to a structured AI curriculum hosted on the Arduino courses platform **[13]**, designed to help you master edge AI. The core AI curriculum is designed for secondary school.
+
+The learning path includes 30+ hours of structured content, with lessons and practical lab hours kept separate for easy integration into different institutional frameworks.
+
+The core curriculum is organized into nine modules. It starts with getting started with the kit and edge AI fundamentals, then covers machine learning, neural networks, computer vision, audio classification, and generative AI, and closes with capstone projects that integrate skills from all modules.
+
+### Curriculum Alignment
+
+Each module of the core curriculum maps to the CSTA and NGSS curriculum frameworks as follows:
+
+#### M00: Getting Started
+
+- **Description**: Onboarding covering the kit contents, Arduino App Lab, Edge Impulse, hardware setup, and an introduction to AI and physical computing
+- **CSTA**: 3A-CS-01, 3B-AP-08
+- **NGSS**: HS-ETS1-1, HS-ETS1-2
+
+#### M01: Edge AI and Setup
+
+- **Description**: Edge versus cloud, latency and privacy trade-offs, the Edge Impulse platform, first connection, and an end-to-end example application
+- **CSTA**: 3B-DA-06, 3A-DA-10
+- **NGSS**: HS-PS4-2, HS-ETS1-2
+
+#### M02: Machine Learning
+
+- **Description**: Machine learning pipeline, supervised and unsupervised learning, regression, classification, and bias
+- **Projects**: Temperature predictor, event clustering, bias recognition
+- **CSTA**: 3B-AP-08, 3A-DA-12
+- **NGSS**: HS-ETS1-4, HS-ESS3-5
+
+#### M03: Neural Networks
+
+- **Description**: Biological versus artificial neurons, layers, backpropagation, and deep versus classical machine learning
+- **Projects**: Climate neural network
+- **CSTA**: 3B-AP-09, 3A-CS-01
+- **NGSS**: HS-ETS1-4, HS-ESS3-5
+
+#### M04: Computer Vision I
+
+- **Description**: CNNs, object detection, FOMO, and the Edge Impulse pipeline
+- **Projects**: Webcam image classifier with bounding boxes
+- **CSTA**: 3A-DA-09, 3B-AP-09
+- **NGSS**: HS-PS4-2, HS-PS4-5
+
+#### M05: Computer Vision II
+
+- **Description**: Real-time inference, quantization, transfer learning, metric learning, and facial recognition ethics
+- **Projects**: People counter, posture control
+- **CSTA**: 3A-IC-25, 3A-IC-29
+- **NGSS**: HS-PS4-5, HS-ETS1-3
+
+#### M06: Audio Classification
+
+- **Description**: Keyword detection, MFCCs, spectrograms, and Nyquist and aliasing
+- **Projects**: Sound classifier, Rock Paper Scissors voice game
+- **CSTA**: 3A-DA-09, 3B-AP-09
+- **NGSS**: HS-PS4-1, HS-PS4-5
+
+#### M07: Generative AI
+
+- **Description**: LLMs, tokenization, attention, prompt engineering, and generative versus predictive AI
+- **Projects**: Voice assistant, portable encyclopedia
+- **CSTA**: 3A-IC-25, 3A-IC-24
+- **NGSS**: HS-ETS1-1, HS-ETS1-3
+
+#### M08: Projects and Verticals
+
+- **Description**: Capstone projects and vertical application tracks integrating skills from all modules
+- **CSTA**: 3A-AP-16, 3B-AP-17
+- **NGSS**: HS-ETS1-2, HS-ETS1-3
+
+> [!NOTE]
+> **Note:** Generative AI is not yet fully covered by national curricula, so module M07 aligns only partially with the subject objectives of some frameworks.
+
+### Standards Alignment
+
+Lessons are mapped to international curriculum frameworks to support adoption in formal education settings. The frameworks mapped are the following:
+
+- CSTA and AI4K12
+- NGSS
+- TeachAI and AILit (OECD and European Commission)
+- UK Department for Education curriculum reform
+- MIM Italy, Linee Guida
+- LOMLOE, Spain
+- CBSE India AI curriculum
+
+### AI Models
+
+The kit supports edge AI applications that run entirely on the UNO Q, including face detection, person classification, sound recognition, anomaly detection, image classification, and keyword spotting.
+
+## Ratings
+
+### Recommended Operating Conditions
+
+The table below provides a comprehensive guideline for the optimal use of the UNO Q Discovery Kit +AI, outlining typical operating conditions and design limits. The UNO Q Discovery Kit +AI's operating conditions are largely determined by its components' specifications.
+
+| **Parameter**          | **Symbol**  | **Min** | **Typ** | **Max** | **Unit** |
+|------------------------|-------------|---------|---------|---------|----------|
+| USB-C Input Voltage¹   | `VBUS_USBC` | 4.5     | 5.0     | 5.5     | VDC      |
+| VIN Input Voltage²     | `DC_IN`     | 7.0     | -       | 24.0    | VDC      |
+| Operating Temperature³ | `T_OP`      | 0       | -       | 50      | °C       |
+| Storage Temperature⁴   | -           | -20     | -       | 60      | °C       |
+
+¹ Input voltage via the USB-C connector on the UNO Q board.
+
+² Input voltage via the `VIN` pin on the UNO Q board, available on the JANALOG and JMEDIA headers.
+
+³ The operating temperature represents the range for the entire kit, not just an individual component. The range is bounded by the USB-C Hub (8-in-1), which operates from 0 °C to 50 °C.
+
+⁴ The storage temperature is likewise bounded by the USB-C Hub (8-in-1).
+
+The table below summarizes the operating and storage temperature ranges of each component included in the kit:
+
+| **Component**              | **Operating Min** | **Operating Max** | **Storage Min** | **Storage Max** | **Unit** |
+|----------------------------|-------------------|-------------------|-----------------|-----------------|----------|
+| Arduino UNO Q              | -10               | 60                | -               | -               | °C       |
+| Arduino USB Camera         | 0                 | 70                | -20             | 75              | °C       |
+| Arduino USB-C Hub (8-in-1) | 0                 | 50                | -20             | 60              | °C       |
+| Arduino Modulino Buttons   | -40               | 85                | -               | -               | °C       |
+| Arduino Modulino Buzzer    | -40               | 85                | -               | -               | °C       |
+| Arduino Modulino Thermo    | -40               | 125               | -               | -               | °C       |
+| Arduino Modulino Movement  | -40               | 85                | -               | -               | °C       |
+| Arduino Modulino Light     | -30               | 70                | -               | -               | °C       |
+
+The kit-level temperature range is set by the USB-C Hub (8-in-1), which has the narrowest operating and storage ranges among the included components.
+
+The table below summarizes the typical current consumption of the peripherals included in the kit, for reference when sizing the power supply:
+
+| **Component**             | **Typical Current** | **Maximum Current** | **Measurement Condition**           | **Unit** |
+|---------------------------|---------------------|---------------------|-------------------------------------|----------|
+| Arduino USB Camera        | 250                 | 290                 | LED ring light off                  | mA       |
+| Arduino USB Camera        | 410                 | 450                 | LED ring light on                   | mA       |
+| Arduino Modulino Buttons  | 3.4                 | -                   | Microcontroller idle, LEDs off      | mA       |
+| Arduino Modulino Buttons  | 10.9                | -                   | Microcontroller idle, three LEDs on | mA       |
+| Arduino Modulino Buzzer   | 6.4                 | -                   | Buzzer active                       | mA       |
+| Arduino Modulino Thermo   | 0.0244              | -                   | 14-bit resolution at 3.3 V          | mA       |
+| Arduino Modulino Movement | 0.17                | -                   | Accelerometer                       | mA       |
+| Arduino Modulino Movement | 0.55                | -                   | Gyroscope                           | mA       |
+| Arduino Modulino Light    | 0.2                 | -                   | Active measurement                  | mA       |
+
+> [!NOTE]
+> **Note:** The Modulino nodes are powered by the UNO Q through the Qwiic chain and do not require a separate supply.
+
+> [!WARNING]
+> **Important Note:** Over USB Power Delivery, the UNO Q requests a 5 V at 3 A contract only and does not request higher-voltage profiles. Use a supply and cable rated for 5 V at 3 A to avoid undervoltage during short activity peaks such as wireless bursts or display initialization.
+
+## Kit Power Supply
+
+The UNO Q Discovery Kit +AI is powered by the UNO Q, which can be supplied through the following methods:
+
+| **Source**   | **Voltage Range** | **Recommended Current** | **Connector**          |
+|--------------|-------------------|-------------------------|------------------------|
+| USB-C VBUS   | 5 V               | ≥ 3 A                   | USB-C connector        |
+| VIN (DC IN)  | 7 V to 24 V       | Sized to the 5 V budget | JMEDIA, JANALOG        |
+| `5V_SYS` pin | 5 V               | ≥ 3 A                   | JANALOG, JMISC or JSPI |
+
+Through USB Power Delivery negotiation, the board requests a 5 V at 3 A contract only and does not request higher-voltage Power Delivery profiles. A regulated external 5 V DC source can also supply the board through the `5V_SYS` pin on the JANALOG, JMISC, or JSPI headers.
+
+The USB-C VBUS input and the 5 V output of the 7 to 24 V buck converter are diode-OR'd into the system 5 V bus, `5V_SYS`. The VIN path feeds a step-down converter to 5 V whose output reaches the same `5V_SYS` node through a Schottky rectifier. Diode-OR'ing connects multiple power sources through diodes, selecting the higher-voltage source while preventing reverse current flow.
+
+> [!WARNING]
+> **Important Note:** Use a stable 5 V at 3 A source. If the supply reaches its current limit during activity peaks, such as wireless bursts or display bring-up, the resulting voltage sag may cause resets. Use a cable rated for the same current to prevent connector droop.
+
+A power supply is not included in the kit.
+
+### Powering the Peripherals
+
+The Modulino nodes draw power from the UNO Q through the Qwiic chain, so they don't need a separate supply. Data and power travel through the same daisy-chain connection, whether a node is a sensor or an actuator.
+
+The USB Camera draws all power through its USB connection at +5 VDC.
+
+The USB-C Hub (8-in-1) requires external power delivery through its own USB-C PD port, supplying at least 5 V at 3 A. We recommend a 65 W Power Delivery charger when you connect a display, keyboard, mouse, and camera at the same time.
+
+When the UNO Q operates as a USB host or OTG host, it sources 5 V on `VBUS` to power the connected peripheral. This back-drive path is gated so that `VBUS` is not driven unless the board's rails are valid.
+
+> [!CAUTION]
+> **Safety Note:** The USB Camera is powered exclusively through its USB connection. Do not attempt to supply external power to the camera. When connecting the camera through the hub, make sure the hub can supply enough current for the camera and any other connected peripherals.
+
+> [!CAUTION]
+> **Safety Note:** Always disconnect power before making hardware changes to the kit.
+
+## Device Operation
+
+### Getting Started - Arduino App Lab
+
+Arduino App Lab **[10]** is the kit's primary environment. It provides a unified workspace where you assemble applications from ready-to-use Arduino Bricks or write them directly in Python and C++, combining Arduino sketches, Linux applications, and AI models in one project. App Lab runs directly on the UNO Q or from a connected computer.
+
+The supported host operating systems are the following:
+
+| **Operating System** | **Requirement**                               |
+|----------------------|-----------------------------------------------|
+| **Windows**          | Windows 10 or later (64-bit)                  |
+| **macOS**            | macOS 11 or later (64-bit)                    |
+| **Linux**            | Ubuntu 22.04 or later, Debian Trixie (64-bit) |
+
+### Getting Started - Arduino IDE
+
+To program the UNO Q microcontroller offline, install the Arduino Desktop IDE **[11]**. Connect the UNO Q to your computer using the included USB-C cable.
+
+### Accounts and Services
+
+The learning flow requires an Arduino account and an Edge Impulse account **[14]**.
+
+### Sample Applications
+
+Applications for the UNO Q Discovery Kit +AI are built in Arduino App Lab by stacking together ready-to-use Arduino Bricks, or by writing Python and C++ directly. Examples for the Modulino nodes are available through the official Modulino library.
+
+### Online Resources
+
+Explore the endless possibilities of the UNO Q Discovery Kit +AI by checking projects on Arduino Project Hub **[15]**, the Arduino Library Reference **[16]**, and the courses platform **[13]**.
+
+## Mechanical Information
+
+The UNO Q Discovery Kit +AI offers mechanical flexibility, supporting multiple configurations based on the combination of components used. This section provides the main dimensions of the individual components for reference.
+
+### Component Dimensions
+
+The table below summarizes the dimensions of each component included in the kit:
+
+| **Component**                 | **Width** | **Length** | **Height** | **Weight** |
+|-------------------------------|-----------|------------|------------|------------|
+| Arduino UNO Q                 | 53.34 mm  | 68.58 mm   | -          | -          |
+| Arduino USB Camera¹           | 40 mm     | 70 mm      | 90 mm      | 105 g      |
+| Arduino USB-C Hub (8-in-1)²   | 27.8 mm   | 119 mm     | 16 mm      | 60 g       |
+| Arduino Modulino Buttons³     | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
+| Arduino Modulino Buzzer³      | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
+| Arduino Modulino Thermo³      | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
+| Arduino Modulino Movement³    | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
+| Arduino Modulino Light³       | 25.36 mm  | 41 mm      | 1.6 mm     | -          |
+| Arduino USB-C Cable (24-pin)⁴ | -         | 1000 mm    | -          | 37 g       |
+
+¹ Dimensions refer to the camera body only, excluding the USB-A cable. The included USB-A cable is 1 m long.
+
+² Dimensions refer to the hub body only. The attached cable is 175 mm long.
+
+³ The Modulino nodes share a common form factor with a board thickness of 1.6 mm (±0.2 mm) and four mounting holes of ⌀ 3.2 mm, spaced 16 mm vertically and 32 mm horizontally.
+
+⁴ Cable diameter is ⌀ 4.5 mm (±0.15 mm).
+
+## Product Compliance
+
+The Arduino UNO Q Discovery Kit +AI consists of multiple individual Arduino products, each of which complies with specific regulations and certifications. For detailed product compliance information, please refer to the corresponding datasheets of each component included in the kit:
+
+- [Arduino UNO Q Documentation](https://docs.arduino.cc/hardware/uno-q/) **[1]**
+- [Arduino Modulino Buttons Documentation](https://docs.arduino.cc/hardware/modulino-buttons/) **[2]**
+- [Arduino Modulino Buzzer Documentation](https://docs.arduino.cc/hardware/modulino-buzzer/) **[3]**
+- [Arduino Modulino Thermo Documentation](https://docs.arduino.cc/hardware/modulino-thermo/) **[4]**
+- [Arduino Modulino Movement Documentation](https://docs.arduino.cc/hardware/modulino-movement/) **[5]**
+- [Arduino Modulino Light Documentation](https://docs.arduino.cc/hardware/modulino-light/) **[6]**
+- [Arduino USB Camera Documentation](https://docs.arduino.cc/hardware/usb-camera/) **[7]**
+- [Arduino USB-C Hub (8-in-1) Documentation](https://docs.arduino.cc/hardware/usb-c-hub/) **[8]**
+- [Arduino USB-C Cable (24-pin) Documentation](https://docs.arduino.cc/hardware/usb-c-cable/) **[9]**
+
+## FCC Caution
+
+The components of the Arduino UNO Q Discovery Kit +AI are subject to individual FCC regulations. Please refer to the FCC documentation linked in each Arduino component's datasheet for specific compliance details:
+
+- [Arduino UNO Q Documentation](https://docs.arduino.cc/hardware/uno-q/) **[1]**
+
+## ISED Caution
+
+The components of the Arduino UNO Q Discovery Kit +AI are subject to individual Canada ISED regulations. Please refer to the ISED documentation linked in each Arduino component's datasheet for specific compliance details:
+
+- [Arduino UNO Q Documentation](https://docs.arduino.cc/hardware/uno-q/) **[1]**
+
+## Company Information
+
+| **Company Name** | **Arduino S.r.l.**                           |
+|------------------|----------------------------------------------|
+| Company Address  | Via Andrea Appiani, 25 - 20900 Monza (Italy) |
+
+## Reference Documentation
+
+| **No.** | **Reference**                                 | **Link**                                              |
+|---------|-----------------------------------------------|-------------------------------------------------------|
+| 1       | Arduino UNO Q Documentation                   | https://docs.arduino.cc/hardware/uno-q/               |
+| 2       | Arduino Modulino Buttons Documentation        | https://docs.arduino.cc/hardware/modulino-buttons/    |
+| 3       | Arduino Modulino Buzzer Documentation         | https://docs.arduino.cc/hardware/modulino-buzzer/     |
+| 4       | Arduino Modulino Thermo Documentation         | https://docs.arduino.cc/hardware/modulino-thermo/     |
+| 5       | Arduino Modulino Movement Documentation       | https://docs.arduino.cc/hardware/modulino-movement/   |
+| 6       | Arduino Modulino Light Documentation          | https://docs.arduino.cc/hardware/modulino-light/      |
+| 7       | Arduino USB Camera Documentation              | https://docs.arduino.cc/hardware/usb-camera/          |
+| 8       | Arduino USB-C Hub (8-in-1) Documentation      | https://docs.arduino.cc/hardware/usb-c-hub/           |
+| 9       | Arduino USB-C Cable (24-pin) Documentation    | https://docs.arduino.cc/hardware/usb-c-cable/         |
+| 10      | Arduino App Lab                               | https://docs.arduino.cc/software/app-lab/             |
+| 11      | Arduino IDE (Desktop)                         | https://www.arduino.cc/en/software                    |
+| 12      | Arduino UNO Q Discovery Kit +AI Documentation | https://docs.arduino.cc/hardware/uno-q-discovery-kit/ |
+| 13      | Arduino Courses Platform                      | https://courses.arduino.cc/                           |
+| 14      | Edge Impulse                                  | https://edgeimpulse.com/                              |
+| 15      | Arduino Project Hub                           | https://projecthub.arduino.cc/                        |
+| 16      | Arduino Library Reference                     | https://docs.arduino.cc/language-reference/           |
+
+## Document Revision History
+
+| **Date**   | **Revision** | **Changes**   |
+|------------|--------------|---------------|
+| 22/01/2027 | 1            | First release |
