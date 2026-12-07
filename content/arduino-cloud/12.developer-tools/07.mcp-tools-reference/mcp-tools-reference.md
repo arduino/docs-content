@@ -5,6 +5,12 @@ tags: [Arduino Cloud, MCP, AI, Developer]
 author: Karl Söderby
 ---
 
+<Alert type="note">
+
+Please note that Arduino Cloud MCP is currently in public preview and is considered an experimental feature.
+
+</Alert>
+
 A tool is an operation your AI assistant can run on your behalf through the Arduino® Cloud MCP server. You normally use natural-language requests; the names below help you understand the actions shown by your client's approval interface. Tool availability can vary by client or session.
 
 The **Essentials** column shows which tools are available when you connect with the reduced tool set, `https://api2.arduino.cc/mcp?tools=essentials`. This set is intended for smaller models that work better with fewer tools. It covers reading devices, Things, and variable values, reading history, and sending values to read-write variables. It does not include dashboards, alerts, Space listing, or creating and changing Things and devices. To work in a shared Space with the essentials set, give the assistant the Space ID, because it cannot look up a Space by name.
@@ -14,6 +20,8 @@ The **Essentials** column shows which tools are available when you connect with 
 - [Dashboards and Widgets](#dashboards-and-widgets)
 - [Alerts and Notifications](#alerts-and-notifications)
 - [Help and Reference](#help-and-reference)
+- [Review Hardware Commands and Deletions](#review-hardware-commands-and-deletions)
+- [Related Articles](#related-articles)
 
 ## Devices, Things, and Spaces
 
