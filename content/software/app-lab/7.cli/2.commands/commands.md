@@ -225,7 +225,7 @@ Creates a new Arduino App
 
 **Options:**
 
-* `-b, --bricks`: Comma-separated list of bricks to include in the app (can be repeated)
+* `-b, --bricks`: Comma-separated list of bricks to include in the app, as ID or ID@VERSION to pin a brick to a version (can be repeated)
 * `-d, --description`: Description for the app
 * `--from-app`: Create the new app from an existing app, example or App Release (path or ID)
 * `-i, --icon`: Icon for the app
@@ -252,13 +252,16 @@ By default, only starting, running, stopping and failed apps are shown. Use --al
 
 ## app restart
 
-Restart or Start an Arduino App
+Restart an Arduino App in a way equivalent to doing a stop and a start.
+If the changes since the app start are minor enough, the app will be reloaded (which is quicker).
+App releases are always stopped and started.
 
 **Usage:**
 `arduino-app-cli app restart <app_path> [flags]`
 
 **Options:**
 
+* `-f, --force`: Always stop and start the app, even if a quicker reload would be possible
 * `-v, --verbose`: Enable verbose output
 
 ## app start
@@ -270,7 +273,7 @@ Start an Arduino App
 
 **Options:**
 
-* `--no-prepare`: Start the app without preparing it first, failing if its containers or models are not already on the board
+* `--no-prepare`: Start the app without preparing it first, failing if its containers, models or third-party bricks are not already on the board
 * `-v, --verbose`: Enable verbose output
 
 ## app stop
@@ -305,7 +308,7 @@ Details of a specific brick
 
 ## brick install
 
-Install bricks from the bricks index. Without a version, the latest one that supports the board is installed.
+Install bricks from the bricks index. Without a version, the latest one is installed. It must support the board.
 Several versions of the same brick can be installed side by side.
 
 **Usage:**

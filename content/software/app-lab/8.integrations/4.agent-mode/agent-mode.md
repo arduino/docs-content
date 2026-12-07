@@ -1,23 +1,25 @@
 ---
 title: Arduino App Lab Agent Mode
 overwriteSidebar: Agent Mode
-description: Connect Claude Code or OpenCode to Arduino App Lab and build Apps with an AI coding agent that can edit your code and operate your board.
+description: Connect Claude Code, OpenCode, or Codex to Arduino App Lab and build Apps with an AI coding agent that can edit your code and operate your board.
 tags:
   - App Lab
   - AI
   - Claude Code
   - OpenCode
+  - Codex
   - Agent Mode
 ---
 
-**Agent Mode** brings an AI coding agent into Arduino App Lab. Describe what you want to build, and the agent scaffolds Apps, edits Python and sketch code, adds Bricks and AI models, runs your App, and reads its logs, all without leaving App Lab. Every action that changes your board or your files waits for your approval.
+Agent Mode brings an AI coding agent into Arduino App Lab. Describe what you want to build, and the agent scaffolds Apps, edits Python and sketch code, adds Bricks and AI models, runs your App, and reads its logs, all without leaving App Lab. Every action that changes your board or your files waits for your approval.
 
-Agent Mode supports **Claude Code™** (by Anthropic) and **OpenCode** as a **Preview**. Support for Codex is coming soon.
+Agent Mode supports **Claude Code™** (by Anthropic), **OpenCode**, and **Codex** (by OpenAI) as a **Preview**.
 
 ## Requirements
 
 - **Claude Code:** A [Claude Pro or Max](https://claude.com/pricing) subscription, or an [Anthropic API key](https://platform.claude.com/settings/keys).
 - **OpenCode:** Works out of the box with OpenCode's free models (no API key needed). You can also connect an API key or account from Google Gemini, OpenCode, Anthropic, OpenAI, OpenRouter, or GitHub Copilot.
+- **Codex:** A ChatGPT account or an [OpenAI API key](https://platform.openai.com/api-keys).
 - An internet connection. The agent runs where App Lab runs (normally your computer) and uses your own account or API key. Arduino does not host the model, and usage counts against your provider plan or API billing.
 
 ## Set Up the Agent
@@ -25,7 +27,7 @@ Agent Mode supports **Claude Code™** (by Anthropic) and **OpenCode** as a **Pr
 1. Select **Settings** (gear icon) in the left sidebar and scroll down to the **Agent** section.
 
    You can also select **Set up an agent** in the Agent panel, or select the **Agent mode** button in the status bar.
-2. Select **Install** on the **Claude Code** or **OpenCode** card. App Lab downloads the agent runtime (Node.js and the agent packages) to the device running App Lab. In Connected Mode, that is your computer, and nothing is installed on the board.
+2. Select **Install** on the **Claude Code**, **OpenCode**, or **Codex** card. App Lab downloads the agent runtime (Node.js and the agent packages) to the device running App Lab. In Connected Mode, that is your computer, and nothing is installed on the board.
 3. Connect the agent:
    - **Claude Code**: Select **Manage** on the card, then sign in using one of the two tabs:
      - **Sign in**: Select **Sign in with Anthropic**. Your browser opens the Anthropic sign-in page. When the page shows a sign-in token, copy it, paste it in the **Paste token** field in App Lab, and confirm. If the browser does not open, select **Copy link** and open the link manually.
@@ -34,17 +36,21 @@ Agent Mode supports **Claude Code™** (by Anthropic) and **OpenCode** as a **Pr
      - For an API key provider: paste your **API key** and select **Verify** (or **Cancel** to go back). App Lab checks the key with the provider before saving it. If App Lab cannot reach the provider right away, it saves the key with a warning and checks it when you send your first message.
      - For **GitHub Copilot**, your browser opens the GitHub device activation page and App Lab shows a **Device code** (**Copy sign-in page** and **Copy device code**). Enter the code on GitHub to authorize OpenCode.
      - Select **Start building** when you are ready. You can add or remove providers at any time under **AI model providers** in **Settings**.
+   - **Codex**: Select **Manage** on the card, then sign in using one of the two tabs:
+     - **Sign in**: Select **Sign in with OpenAI**. Your browser opens the OpenAI sign-in page. When running directly on a board (SBC Mode), App Lab uses a device-code flow instead and displays a link and one-time **Device code**.
+     - **API Key**: Paste your OpenAI API key and select **Verify**.
 4. When the card shows **Connected**, the agent is ready.
 
 ![Agent Mode connect screen](../../assets/playwright/agent/agent-mode-connect.png)
 
 ### Credential Storage
 
-- **API keys**: App Lab stores your Claude Code and OpenCode API keys in your system keychain. Without a keychain on Linux, OpenCode keys go in a file only your user can read, and a Claude Code key lasts only until you close App Lab.
+- **API keys**: App Lab stores your Claude Code, OpenCode, and Codex API keys in your system keychain. Without a keychain on Linux, OpenCode keys go in a file only your user can read, and a Claude Code or Codex key lasts only until you close App Lab.
 - **Claude Code sign-in**: Claude Code stores your sign-in in your system keychain. Without a keychain, it uses its own file.
+- **Codex sign-in**: Codex stores your sign-in in its own `auth.json` file (and keychain when available).
 - **GitHub Copilot sign-in**: OpenCode stores your sign-in in its own file. The **Device code** only authorizes the sign-in on GitHub, and App Lab doesn't keep it.
 
-To sign out of Claude Code and remove its stored API key, select **Manage** on its card, and then **Disconnect**. To remove an OpenCode key or GitHub Copilot sign-in, select the **Remove** button (X icon) next to the provider, or **Remove all** to keep only the free models.
+To sign out of Claude Code or Codex and remove its stored API key, select **Manage** on its card, and then **Disconnect**. To remove an OpenCode key or GitHub Copilot sign-in, select the **Remove** button (X icon) next to the provider, or **Remove all** to keep only the free models.
 
 ## Open the Agent
 
@@ -112,16 +118,15 @@ Use the **Mode** and **Model** pickers in the prompt area of the chat to adjust 
 - **Mode** controls how much the agent asks before acting:
   - In **Claude Code**:
     - **Default**: Asks for approval before changing anything.
-    - **Accept Edits**: Applies file edits without asking. Other actions still ask.
     - **Plan Mode**: Explores and proposes a plan without changing anything. When the plan is ready, review it and choose whether to proceed.
-    - **Don't Ask**: Never asks. Actions that you have not already allowed are rejected.
-    - **Bypass Permissions**: Skips all approval checks. Use with caution.
   - In **OpenCode**:
     - **Build**: The default mode. Runs tools and edits files based on your approval settings.
     - **Plan**: Read-only planning mode that disallows all edit tools.
-- **Model** selects the AI model for the session:
+  - In **Codex**: Runs in an approval-gated mode that asks before making changes or running board actions.
+- **Model** selects the AI model for the session (when 15 or more models are available, use **Search models** at the top of the menu to filter):
   - In **Claude Code**, choose between Opus (more thorough) and Sonnet or Haiku (faster and fewer tokens).
   - In **OpenCode**, the menu groups models by your connected providers, with OpenCode's free models available directly or under **Other models**. New chats start on the model you last selected, or on your connected provider's model when one is configured. Select **Add provider** at the bottom of the menu to configure another provider in **Settings**.
+  - In **Codex**, select from the OpenAI models available to your account or API key.
 
 Each agent provides its own modes and models, so they can change when you update the agent runtime. App Lab remembers the mode and model you picked for each session.
 
@@ -140,7 +145,7 @@ Sessions are stored on your computer, not on the board, and are kept per board. 
 In the **Agent** section of **Settings**, you can:
 
 - **Set as default**: When you have more than one agent installed and connected, choose which agent App Lab uses. Before switching agents, App Lab syncs any pending file edits to the board to keep your changes.
-- **Manage** the connection: For Claude Code, see the sign-in method and account, or **Disconnect**. For OpenCode, add or remove keys and sign-ins under **AI model providers** (**Add provider**, **Remove**, or **Remove all**).
+- **Manage** the connection: For Claude Code and Codex, see the sign-in method and account, or **Disconnect**. For OpenCode, add or remove keys and sign-ins under **AI model providers** (**Add provider**, **Remove**, or **Remove all**).
 - **Runtime & Packages**: See the installed agent version, Node.js version (**Node**), and disk usage, or **Uninstall** the agent runtime.
 
 ## Tips for Successful Prompting

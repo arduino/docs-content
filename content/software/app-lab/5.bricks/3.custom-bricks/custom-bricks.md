@@ -48,11 +48,13 @@ Only `brick_config.yaml` is required, and it must contain an `id`. App Lab shows
 You can generate the foundational structure for a Custom Brick directly from the App Lab interface.
 
 1. [Open an App](../../apps/manage-apps/#open-an-app).
-2. Click the **Add Brick** button at the top of the **Editor sidebar**.
+2. Select **Add Brick** in the **Bricks** section (or open the **Bricks** panel in the **Editor sidebar**).
    ![Screenshot of the App Editor in Arduino App Lab, highlighting the Add Brick button at the top of the Editor sidebar.](../../assets/playwright/editor/add-brick-button.png)
-3. At the bottom of the Bricks catalog, select **Create custom Brick**.
-4. Enter a name for your Brick and select **Create Brick**.
+3. At the bottom of the **Bricks** panel (**Build a custom Brick**), select **Create** to open the **Create a custom Brick** dialog.
+4. Enter a name for your Brick and select **Create**.
 5. App Lab generates a folder for your Custom Brick inside the `bricks/` directory, with a `brick_config.yaml`, a `README.md`, an empty `brick_compose.yaml`, and an `__init__.py` file containing a sample managed Brick class (`Greeter`) that you can replace with your own code.
+
+To rename a Custom Brick later, open its menu in the **Bricks** section to open **Rename custom Brick** (update your `main.py` imports to match the new ID). Selecting **Delete** opens **Delete custom Brick**: the folder stays inside `bricks/`, while the Brick is removed from the App.
 
 ### Configuration (`brick_config.yaml`)
 
@@ -264,11 +266,11 @@ App.run()
 
 ## AI Models in Custom Bricks
 
-In the App Lab ecosystem, there is a strict separation between **AI Bricks** (the Python interface and the container that runs inference) and **AI Models** (the model files and weights). Models are stored on the board and managed by the system, not by the Brick: they come from the board's model catalog, or from custom models you train on Edge Impulse through App Lab. See [AI Models](../../integrations/models/).
+In the App Lab ecosystem, there is a strict separation between **AI Bricks** (the Python interface and the container that runs inference) and AI models (the model files and weights). Models are stored on the board and managed by the system, not by the Brick: they come from the board's model catalog, or from custom models you train on Edge Impulse through App Lab. See [AI Models](../../integrations/models/).
 
 A Custom Brick can use a model from the board by referring to its model ID:
 
-- **Model per App**: Set `model` on the Brick entry in `app.yaml`. This is the model the App's containers receive when the App starts. App Lab doesn't show an **AI Models** tab for Custom Bricks, so edit `app.yaml` directly.
+- **Model per App**: Set `model` on the Brick entry in `app.yaml`. This is the model the App's containers receive when the App starts. App Lab doesn't show an **AI models** tab for Custom Bricks, so edit `app.yaml` directly.
 - **Default model**: Set `model_name` in `brick_config.yaml` to the ID of the model the Brick is designed for. In Custom Bricks, this default isn't passed to the containers, so also set `model` in `app.yaml`.
 
 ```yaml

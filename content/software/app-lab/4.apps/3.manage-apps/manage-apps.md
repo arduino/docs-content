@@ -135,7 +135,7 @@ App Lab builds the release on the board in the background and shows its progress
 
 <Alert type="info">
 
-**Note:** You can build one release of the same App at a time. **Create release** is disabled until the current build finishes. Apps that include a [Custom Brick](../../bricks/custom-bricks/) whose container is built from a `Dockerfile` (`build:` in `brick_compose.yaml`) cannot be packaged as a release. Use a pre-built container image instead.
+**Note:** You can build one release of the same App at a time. **Create release** is disabled until the current build finishes. Apps that include a [Custom Brick](../../bricks/custom-bricks/) whose container is built from a `Dockerfile` (`build:` in `brick_compose.yaml`) cannot be packaged as a release; use a pre-built container image instead. Releases also don't support **Community** Bricks yet: remove them from the App before creating a release.
 
 </Alert>
 

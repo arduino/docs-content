@@ -17,28 +17,36 @@ You manage Bricks through the graphical interface in Arduino App Lab. When you a
 
 You can either add a pre-built Brick from the Bricks catalog, or create a Custom Brick from scratch.
 
-### Add an Arduino Brick
+### Add a Brick from the Catalog
 
 1. [Open an App](../../apps/manage-apps/#open-an-app).
-2. Click the **Add Brick** button at the top of the **Editor sidebar** to open the Bricks catalog.
+2. Select **Add Brick** in the **Bricks** section (or select the **Bricks** icon in the **Editor sidebar**) to open the inline Bricks panel.
    ![Screenshot of the App Editor in Arduino App Lab, highlighting the Bricks section in the Editor sidebar.](../../assets/playwright/editor/add-brick-button.png)
-3. Select a Brick from the list and select **Add**.
-4. Follow the prompts to configure any required settings (e.g., credentials or thresholds).
-5. App Lab adds the Brick to your `app.yaml` file and suggests the next steps: check the Brick's **Usage examples**, and copy the code you need into `main.py`.
+3. Browse **Added** and **Available** Bricks. Use the search box or **Filter** by **Source** (**Arduino** or **Community**) and **Status** (**Installed** or **Not installed**).
+4. Select **Add** on a Brick. If a **Community** Brick isn't installed on your board yet, App Lab prompts you to **Install** it first (requires an internet connection on the board).
+5. Follow any prompts to configure required settings (e.g., credentials or thresholds). App Lab adds the Brick to your `app.yaml` file. Select the Brick in the sidebar to open its **Usage examples** and copy the code you need into `main.py`.
 
 Bricks that are not available for your board are not listed. See the **Boards** column in the [list of Bricks](../about-bricks/#list-of-bricks).
 
+### Manage Community Brick Versions
+
+Third-party **Community** Bricks are published by independent authors and can have multiple versions installed side by side on the board. Select a Community Brick to open its **Versions** tab:
+
+- **Pin a version:** In the editor, choose a specific version to keep your App on that release, or select **Always use the latest version** so the App follows updates automatically.
+- **Install or uninstall versions:** Install additional versions, select **Uninstall a version** to remove a version you no longer need, or select **Uninstall Brick** to remove all installed versions from the board.
+- **Missing version:** If an App references a version that isn't installed on the board, App Lab flags it and lets you install that version or select **Use other versions** (**Review versions**).
+
 ### Configure Brick Variables
 
-Many Bricks (both Arduino and Custom) accept configuration variables, such as API keys or threshold values.
+Many Bricks (Arduino, Community, and Custom) accept configuration variables, such as API keys or threshold values.
 
 1. Click on the Brick's name in the **Bricks** section of the Editor sidebar to open the Brick's detail page.
-2. Select **Brick configuration** and set the variables. For AI Bricks, select the model in the **AI Models** tab (see [AI Models](../../integrations/models/)).
+2. Select **Brick configuration** and set the variables. For AI Bricks, select the model in the **AI models** tab (see [AI Models](../../integrations/models/)).
 3. App Lab saves these settings to your `app.yaml` file, and passes them to the Brick as environment variables when the App runs.
 
 If a required variable is missing when you select **Run**, App Lab asks you to configure the Brick first, then starts the App. Secret variables, such as API keys, are masked in the interface.
 
-To remove a Brick from your App, open its menu in the **Bricks** section and select **Remove**.
+To remove a Brick from your App, open its menu in the **Bricks** section and select **Remove** (or select **Remove** in the **Bricks** panel).
 
 <Alert type="note">
 
@@ -105,7 +113,8 @@ Each Brick includes its own specific API and usage examples.
   - **Overview**: What the Brick does and how it works.
   - **Usage examples**: Code snippets you can copy into your App.
   - **API documentation**: The classes and functions of the Brick's Python API.
-  - **AI Models**: For AI Bricks, the models you can use. See [AI Models](../../integrations/models/).
+  - **AI models**: For AI Bricks, the models you can use. See [AI Models](../../integrations/models/).
+  - **Versions**: For Community Bricks, installed and available releases.
 
 <Alert type="success">
 
