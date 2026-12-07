@@ -1487,11 +1487,11 @@ The Serial Monitor on the UNO Q shows the messages `Starting session 1 ...`, `St
 
 ## Smartphone Ranging
 
-The UNO UWB Shield can measure its distance to UWB-enabled iOS and Android smartphones. In this configuration, the smartphone and the UNO Q first connect over Bluetooth Low Energy to exchange the configuration of the ranging session, and then use UWB to measure the distance.
+The UNO UWB Shield can measure its distance to UWB-enabled iOS and Android smartphones. In this configuration, the smartphone and the UNO Q first connect over Bluetooth® Low Energy to exchange the ranging session configuration, then use UWB to measure the distance.
 
 The `UnoQUWBShield` library provides two implementations of this feature, which differ in where the Bluetooth Low Energy connection is handled:
 
-- **`NearbyDemo_App`**: An Arduino App Lab application. The Bluetooth Low Energy connection is handled in the Linux environment of the UNO Q, and the sketch handles the UWB session.
+- **`NearbyDemo_App`**: An Arduino App Lab application. The Bluetooth Low Energy connection is handled in the UNO Q's Linux environment, and the sketch handles the UWB session.
 - **`NearbyDemo_BLE`**: A sketch for the Arduino IDE. The microcontroller handles the Bluetooth Low Energy connection using the `ArduinoBLE` library.
 
 <Alert type="warning">
@@ -1519,7 +1519,7 @@ The smartphone apps that work with these examples are the following:
 The smartphone ranging examples work as described in the following steps:
 
 1. **Advertising**: The UNO Q advertises itself over Bluetooth Low Energy with a name that starts with `TS_DCU150`.
-2. **Connection**: The smartphone app finds the UNO Q and connects to it.
+2. **Connection**: The smartphone app finds the UNO Q and connects.
 3. **Configuration exchange**: Both devices exchange the UWB ranging session parameters over the Bluetooth Low Energy connection.
 4. **UWB ranging**: The ranging session starts, and the UNO Q reports the measured distance.
 
@@ -1750,7 +1750,7 @@ The `UWBNearbySessionManager` object manages the ranging sessions with the smart
   UWBNearbySessionManager.begin( "TS_DCU150");
 ```
 
-The `Bridge.begin()` function starts the communication with the Linux environment of the UNO Q, and the `UWBNearbySessionManager.begin()` function requests the Brick to start advertising. The advertised name is `TS_DCU150` followed by the last three bytes of the MAC address of the board, for example, `TS_DCU150-A1B2C3`.
+The `Bridge.begin()` function starts communication with the UNO Q's Linux environment, and the `UWBNearbySessionManager.begin()` function requests the Brick to start advertising. The advertised name is `TS_DCU150` followed by the last three bytes of the board's MAC address (e.g., for `TS_DCU150-A1B2C3`).
 
 3. **Event Processing**
 
@@ -1761,22 +1761,22 @@ The `Bridge.begin()` function starts the communication with the Linux environmen
   }
 ```
 
-The thread calls the `UWBNearbySessionManager.poll()` function periodically to process the events received from the Linux environment. The ranging notifications are handled asynchronously by the ranging data handler.
+The thread calls the `UWBNearbySessionManager.poll()` function periodically to process the events received from the Linux environment. The ranging data handler handles ranging notifications asynchronously.
 
 #### Try It Yourself
 
 To test the application, follow these steps:
 
-1. Run the `NearbyDemo_App` application on the UNO Q. The red LED of the UNO Q toggles while the sketch is running.
-2. Open one of the compatible apps on your smartphone.
-3. Look for a device whose name starts with `TS_DCU150` in the device list of the app and connect to it.
+1. Run the `NearbyDemo_App` application on the UNO Q. The red LED on the UNO Q toggles while the sketch runs.
+2. Open a compatible app on your smartphone.
+3. In the app's device list, find a device whose name starts with `TS_DCU150` and connect to it.
 4. Move the smartphone closer to and farther from the UNO UWB Shield.
 
-The console of Arduino App Lab shows the messages `Client connected` and `Session started`, followed by the ranging notifications with the measured distance in centimeters. The distance is also shown in the smartphone app.
+The Arduino App Lab console shows the messages `Client connected` and `Session started`, followed by ranging notifications with the measured distance in centimeters. The smartphone app also shows the distance.
 
 ### Smartphone Ranging with the Arduino IDE
 
-The `NearbyDemo_BLE` example provides the same function as a sketch for the Arduino IDE, without the Linux-side application. It requires the `ArduinoBLE` library and can range with several smartphones at the same time.
+The `NearbyDemo_BLE` example provides the same functionality as an Arduino IDE sketch, without the Linux-side application. It requires the `ArduinoBLE` library and can range with several smartphones at the same time.
 
 To use this example, follow these steps:
 
@@ -1812,3 +1812,141 @@ The table below describes the fields of each line.
 |   `dist`  | Measured distance to the smartphone, in centimeters               |
 
 The lines that start with `*` report events, such as the connection or disconnection of a smartphone and the start or stop of its ranging session.
+
+## UL-TDoA Anchor
+
+In uplink time difference of arrival (UL-TDoA) systems, the tags transmit only short UWB messages, called blinks, and the anchors record the time each blink arrives. This example configures the UNO Q with the UNO UWB Shield as a UL-TDoA anchor that receives blinks from an Arduino Stella and displays the data in the Arduino App Lab console.
+
+### How It Works
+
+The example uses the `UWB_UltdoaAnchor_App` application in the `UnoQUWBShield` library, which includes a sketch that runs on the UNO Q microcontroller and a Python® application that runs in its Linux environment. The example works as described in the following steps:
+
+1. **Anchor identification**: The Python application sends the board's MAC address to the sketch through the Bridge. The sketch uses this address as the anchor identifier.
+2. **Session start**: The sketch starts a UL-TDoA anchor session with the session ID `0x11223344`.
+3. **Blink transmission**: The Arduino Stella, as a tag, transmits a blink periodically and turns its UWB radio off until the next one.
+4. **Blink reception**: The anchor receives each blink, records its arrival time, and reports the measurement.
+
+<Alert type="info">
+
+Unlike two-way ranging, a single UL-TDoA anchor does not measure distance. The anchor reports the arrival time of each blink, and a position can only be calculated by comparing the arrival times recorded by several anchors.
+
+</Alert>
+
+### Setting Up the Anchor
+
+To set up the anchor, follow these steps:
+
+1. Download the `UWB_UltdoaAnchor_App.zip` file from the `extras/app_lab/packages` folder of the [`UnoQUWBShield` library repository](https://github.com/arduino-libraries/UnoQUWBShield).
+2. Open Arduino App Lab, connect to the UNO Q, and import the ZIP file as a new App.
+3. Add the `UnoQUWBShield` library to the App, as described in the [Installing the Library in Arduino App Lab](#installing-the-library-in-arduino-app-lab) section.
+4. Open the sketch of the App and set the `DEBUG_TDOA_MEASURES` constant to `true`, as shown below.
+5. Run the App.
+
+The `DEBUG_TDOA_MEASURES` constant is defined at the beginning of the sketch. Change its default value:
+
+```arduino
+static const bool DEBUG_TDOA_MEASURES = false;
+```
+
+To the following value:
+
+```arduino
+static const bool DEBUG_TDOA_MEASURES = true;
+```
+
+With this constant set to `true`, the sketch prints the data of every received blink to the console.
+
+<Alert type="info">
+
+The application is designed to forward measurements to an MQTT broker over Wi-Fi®, which this example does not use. The sketch starts the UL-TDoA session even when the broker is not found.
+
+</Alert>
+
+### Key Components of the Anchor Sketch
+
+The sketch uses the UWB thread described in the [Two-Way Ranging](#two-way-ranging) section. The parts that are specific to the UL-TDoA anchor are the following:
+
+1. **Session Setup**
+
+```arduino
+  UWBMacAddress srcAddr(UWBMacAddress::Size::LONG, UWB_DEV_ADDR_ROTATED);
+  UWBUltdoaAnchor myAnchor(0x11223344, srcAddr);
+  myAnchor.init();
+  myAnchor.start();
+```
+
+The session is a `UWBUltdoaAnchor` object, created with the session ID and the address of the anchor. The session ID must match the tag's session ID, and the anchor address is built from the board's MAC address.
+
+2. **Ranging Data Handler**
+
+```arduino
+  if (rangingData.measureType() == (uint8_t)uwb::MeasurementType::ONE_WAY) {
+    if (DEBUG_TDOA_MEASURES)
+      printTdoaMeasures(rangingData);
+    if (rangingData.available()) {
+      RangingMesrTdoas tdoa = rangingData.tdoaMeasure();
+      for (int j = 0; j < rangingData.available(); j++)
+        notifyTdoaMeasure(rangingData, tdoa[j]);
+    }
+  }
+```
+
+The handler processes one-way measurements instead of two-way measurements. For each received blink, it prints the measurement when `DEBUG_TDOA_MEASURES` is `true`, and calls `notifyTdoaMeasure()`, which sends the measurement to the Python application with the `Bridge.notify()`.
+
+### Setting Up the Tag
+
+The tag is an Arduino Stella running the `UWB_Ultdoatag` example from the `StellaUWB` library. Open the example from `File > Examples > StellaUWB`, or copy and paste the sketch below into a new sketch in the Arduino IDE:
+
+```arduino
+[UWB_Ultdoatag sketch, same block as in the previous version of this section]
+```
+
+The tag uses the session ID `0x11223344`, the same as the anchor, and by default transmits a blink every two seconds.
+
+### Try It Yourself
+
+To test the example, follow these steps:
+
+1. Run the `UWB_UltdoaAnchor_App` application on the UNO Q.
+2. Upload the `UWB_Ultdoatag` sketch to the Arduino Stella and keep the board powered.
+3. 1. Check the Arduino App Lab console.
+
+The console first shows the messages `Bridge MAC received`, `Starting UWB ...` and `Starting UL-TDoA anchor session ...`. Then, every time the anchor receives a blink, the red LED on the UNO Q blinks briefly, and the console shows the measurement data. The table below describes the main fields.
+
+|   **Field**  | **Description**                                    |
+|:------------:|----------------------------------------------------|
+|  `available` | Number of measurements in the notification         |
+|   `status`   | Status of the measurement                          |
+|     `seq`    | Sequence counter of the notification               |
+| `frame type` | Type of the received frame                         |
+|   `frameno`  | Frame number of the blink                          |
+|    `tx ts`   | Transmission timestamp reported by the tag         |
+|    `rx ts`   | Reception timestamp recorded by the anchor         |
+|    `txId`    | Identifier of the tag that transmitted the blink   |
+|    `nLos`    | Non-line-of-sight indicator of the measurement     |
+
+### Building a Complete System
+
+The `UnoQUWBShield` library also includes the applications to build a complete real-time location system (RTLS): a synchronization anchor (`UWB_UltdoaSyncAnchor_App`) and a positioning server with a web dashboard (`UWB_UltdoaPositioningServer_App`). Because this system requires at least four anchors and an additional UNO Q for the positioning server, it is not covered in this user manual. The applications and their setup instructions are available in the [`UnoQUWBShield` library repository](https://github.com/arduino-libraries/UnoQUWBShield).
+
+## Support
+
+If you encounter any issues or have questions while working with your UNO UWB Shield, we provide various support resources to help you find answers and solutions.
+
+### Help Center
+
+Explore our Help Center, which offers a collection of articles and guides for the UNO family boards and shields. The Help Center is designed to provide in-depth technical assistance and help you make the most of your device.
+
+- [UNO family help center page](https://support.arduino.cc/hc/en-us)
+
+### Forum
+
+Join our community forum to connect with other UNO Q and UNO UWB Shield users, share your experiences, and ask questions. The Forum is an excellent place to learn from others, discuss issues, and discover new ideas and projects related to the UNO UWB Shield.
+
+- [UNO UWB Shield in the Arduino Forum](https://forum.arduino.cc/)
+
+### Contact Us
+
+Please get in touch with our support team if you need personalized assistance or have questions not covered by the help and support resources described before. We are happy to help you with any issues or inquiries about the UNO UWB Shield.
+
+- [Contact us page](https://www.arduino.cc/en/contact-us/)
