@@ -212,6 +212,45 @@ async function resetAwesomeApp(page) {
     await ensureEditorTabs(page, true);
 }
 
+// Adds a Brick from the inline Editor sidebar Bricks panel (0.13+) and returns to the Files view with the Brick open in the editor.
+async function addBrickToAwesomeApp(page, brickNamePattern, addButtonNamePattern) {
+    const brickRowInFiles = page.locator('#side').getByText(brickNamePattern).first();
+    if (await brickRowInFiles.isVisible({ timeout: 1000 }).catch(() => false)) {
+        await brickRowInFiles.click({ force: true });
+        await page.waitForTimeout(500);
+        return;
+    }
+
+    await page.locator('button[aria-label="Add Brick" i]').first().click({ force: true });
+    await page.waitForTimeout(600);
+
+    // 0.13+ inline Bricks panel in #side: search and click the Brick's Add button
+    const addBtn = page.locator('#side').getByRole('button', { name: addButtonNamePattern }).first();
+    if (!(await addBtn.isVisible({ timeout: 2000 }).catch(() => false))) {
+        const searchInput = page.locator('#side input[type="search"], #side input[placeholder*="Search" i]').first();
+        if (await searchInput.isVisible({ timeout: 2000 }).catch(() => false)) {
+            const query = brickNamePattern.source.replace(/[\^$\\().*+?[\]|]/g, ' ').trim().split(/\s+/).slice(0, 3).join(' ');
+            await searchInput.fill(query);
+            await page.waitForTimeout(500);
+        }
+    }
+    await addBtn.waitFor({ state: 'visible', timeout: 10000 });
+    await addBtn.click({ force: true });
+    await page.waitForTimeout(1500);
+
+    // Switch Editor sidebar back to Files view so the added Brick appears in the Bricks list
+    const filesNavButton = page.locator('nav[aria-label="Editor sidebar" i] button[aria-label="Files" i]').first();
+    if (await filesNavButton.isVisible({ timeout: 2000 }).catch(() => false)) {
+        await filesNavButton.click({ force: true });
+        await page.waitForTimeout(500);
+    }
+
+    const addedBrickRow = page.locator('#side').getByText(brickNamePattern).first();
+    await addedBrickRow.waitFor({ state: 'visible', timeout: 10000 });
+    await addedBrickRow.click({ force: true });
+    await page.waitForTimeout(800);
+}
+
 // Opens AwesomeApp in the editor, recreating it if missing or if a previous step added a Brick, and ensures main.py and sketch.ino tabs are open.
 async function openAwesomeApp(page) {
     await dismissAnyOpenModals(page);
@@ -501,8 +540,8 @@ module.exports = async function runAppLabFlow(page, outDir, options = {}) {
         await ensureEditorTabs(page, true);
 
         await capture(page, 'editor/add-brick-button.png', outDir, { highlight: addBrickButton, percentage: 'top 25%' });
-        await capture(page, 'editor/add-library-button.png', outDir, { highlight: addLibraryButton, percentage: 'top 25%' });
-        await capture(page, 'editor/add-file-button.png', outDir, { highlight: addFileButton, percentage: 'top 25%' });
+        await capture(page, 'editor/add-library-button.png', outDir, { highlight: addLibraryButton, percentage: 'top 30%' });
+        await capture(page, 'editor/add-file-button.png', outDir, { highlight: addFileButton, percentage: 'top 40%' });
 
         await capture(page, 'editor/topbar-hl.png', outDir, { highlight: [breadcrumbs, runButton] });
         await capture(page, 'editor/top-half.png', outDir, { percentage: 'top 50%' });
@@ -655,37 +694,30 @@ module.exports = async function runAppLabFlow(page, outDir, options = {}) {
         console.log('\n--- Step: AI Models ---');
         await openAwesomeApp(page);
 
-        // Focus sketch.ino before adding the Brick so the Brick tab opens at the end (README.md, main.py, sketch.ino, Large Language Model (LLM))
+        // Focus sketch.ino before adding the Brick so the Brick tab opens at the end (README.md, main.py, sketch.ino, Large Language Model - Text)
         const sketchTab = page.locator('ul[class*="tabs-list"] [data-file-id*="sketch.ino"]').first();
         if (await sketchTab.isVisible({ timeout: 1000 }).catch(() => false)) {
             await sketchTab.click({ force: true }).catch(() => {});
             await page.waitForTimeout(300);
         }
 
-        // Add the Language model Brick unless a previous run already did
-        const llmBrickRow = page.locator('#side').getByText(/Large Language Model/i).first();
-        if (!(await llmBrickRow.isVisible({ timeout: 1000 }).catch(() => false))) {
-            await page.locator('button[aria-label="Add Brick" i]').first().click({ force: true });
-            const addBrickDialog = page.locator('[role="dialog"]').last();
-            await addBrickDialog.getByText(/^Large Language Model( \(LLM\)| - Text)$/).first().click({ timeout: 10000 });
-            await page.waitForTimeout(500);
-            await addBrickDialog.getByRole('button', { name: 'Add', exact: true }).click({ force: true });
-            await page.getByRole('button', { name: /Check usage examples/i }).waitFor({ state: 'visible', timeout: 30000 }).catch(() => {});
-            await closeDialog(page);
-        } else {
-            await llmBrickRow.click({ force: true });
-        }
+        await addBrickToAwesomeApp(page, /Large Language Model/i, /^Add Large Language Model/i);
 
-        const aiModelsTab = page.getByText('AI Models', { exact: true }).first();
+        const aiModelsTab = page.getByRole('tab', { name: /^AI models$/i }).or(page.getByText(/^AI models$/i)).first();
         await aiModelsTab.waitFor({ state: 'visible', timeout: 10000 });
         await aiModelsTab.click({ force: true });
-        const addHuggingFaceButton = page.getByRole('button', { name: /Add model from Hugging Face/i }).first();
-        await addHuggingFaceButton.waitFor({ state: 'visible', timeout: 15000 });
-        await addHuggingFaceButton.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(1000);
-        await capture(page, 'bricks/llm-ai-models-hugging-face-hl.png', outDir, { highlight: addHuggingFaceButton });
+        await page.waitForTimeout(800);
 
-        await addHuggingFaceButton.click({ force: true });
+        // 0.13+ AI models table: "Add model" dropdown menu holds "Add model from Hugging Face"
+        const addModelButton = page.getByRole('button', { name: /^Add model$/i }).first();
+        await addModelButton.waitFor({ state: 'visible', timeout: 15000 });
+        await addModelButton.click();
+        const addHuggingFaceItem = page.locator('[role="menuitem"]').filter({ hasText: /Add model from Hugging Face/i }).first();
+        await addHuggingFaceItem.waitFor({ state: 'visible', timeout: 5000 });
+        await page.waitForTimeout(500);
+        await capture(page, 'bricks/llm-ai-models-hugging-face-hl.png', outDir, { highlight: addHuggingFaceItem });
+
+        await addHuggingFaceItem.click({ force: true });
         await page.getByRole('button', { name: /Download model/i }).waitFor({ state: 'visible', timeout: 5000 });
         await page.waitForTimeout(800);
         await capture(page, 'bricks/hugging-face-add-model-dialog.png', outDir, {});
@@ -709,57 +741,34 @@ module.exports = async function runAppLabFlow(page, outDir, options = {}) {
             await page.waitForTimeout(300);
         }
 
-        const vodBrickRow = page.locator('#side').getByText(/Video Object Detection/i).first();
-        if (!(await vodBrickRow.isVisible({ timeout: 1000 }).catch(() => false))) {
-            await page.locator('button[aria-label="Add Brick" i]').first().click({ force: true });
-            const addBrickDialog = page.locator('[role="dialog"]').last();
-            await addBrickDialog.getByText('Video Object Detection', { exact: true }).click({ timeout: 10000 });
-            await page.waitForTimeout(500);
-            await addBrickDialog.getByRole('button', { name: 'Add', exact: true }).click({ force: true });
-            await page.getByRole('button', { name: /Check usage examples/i }).waitFor({ state: 'visible', timeout: 30000 }).catch(() => {});
-            await closeDialog(page);
-        } else {
-            await vodBrickRow.click({ force: true });
-        }
+        await addBrickToAwesomeApp(page, /Video Object Detection/i, /^Add Video Object Detection$/i);
 
-        const vodAiModelsTab = page.getByText('AI Models', { exact: true }).last();
+        const vodBrickRow = page.locator('#side').getByText(/Video Object Detection/i).first();
+        const vodAiModelsTab = page.getByRole('tab', { name: /^AI models$/i }).or(page.getByText(/^AI models$/i)).last();
         await vodAiModelsTab.waitFor({ state: 'visible', timeout: 10000 });
         await vodAiModelsTab.click({ force: true });
-        const trainNewModelButton = page.getByRole('button', { name: /Train new AI Model/i }).first();
-        await trainNewModelButton.waitFor({ state: 'visible', timeout: 15000 });
-        // Hide any linked personal Edge Impulse projects so the view matches a clean account
-        await page.evaluate(() => {
-            for (const el of Array.from(document.querySelectorAll('[class*="section"] [class*="title"]'))) {
-                if ((el.textContent || '').trim() === 'Train new AI Model on Edge Impulse') {
-                    const header = el.closest('[class*="header"]');
-                    const section = header && header.parentElement;
-                    if (section) {
-                        Array.from(section.children).filter(c => c !== header).forEach(c => c.style.setProperty('display', 'none', 'important'));
-                    }
-                }
-            }
-        }).catch(() => {});
+        await page.waitForTimeout(800);
 
-        // Use a taller viewport for this shot so Suggested models and Train new AI Model fit without clipping
-        const originalViewport = page.viewportSize() || CONFIG.viewport;
-        try {
-            await page.setViewportSize({ width: originalViewport.width, height: 940 });
-            await page.waitForTimeout(500);
-            const vodBrickItem = page.locator('#side [class*="brick-item"], #side button, #side li').filter({ hasText: /^Video Object Detection$/i }).first();
-            const brickTarget = (await vodBrickItem.isVisible({ timeout: 1000 }).catch(() => false)) ? vodBrickItem : vodBrickRow;
-            const vodBrickTab = page.locator('ul[class*="tabs-list"] > *').filter({ hasText: /Video Object Detection/i }).first();
-            await capture(page, 'bricks/video-object-detection-train-model-hl.png', outDir, {
-                highlight: [
-                    { locators: brickTarget, label: '1. SELECT BRICK', labelSide: 'bottom', connectorSide: 'bottom', gap: 15, fontSize: 11, badgePadding: '2px 8px' },
-                    { locators: vodBrickTab, label: '2. BRICK TAB', labelSide: 'right', connectorSide: 'right', alignVertical: true, fontSize: 11, badgePadding: '2px 8px' },
-                    { locators: vodAiModelsTab, label: '3. AI MODELS', labelSide: 'right', connectorSide: 'right', alignVertical: true, fontSize: 11, badgePadding: '2px 8px' },
-                    { locators: trainNewModelButton, label: '4. TRAIN NEW AI MODEL', labelSide: 'left', connectorSide: 'left', alignVertical: true, fontSize: 11, badgePadding: '2px 8px' }
-                ]
-            });
-        } finally {
-            await page.setViewportSize(originalViewport);
-            await page.waitForTimeout(300);
-        }
+        // Open the "Add model" dropdown so "Train new AI model" is visible and can be highlighted
+        const addModelButton = page.getByRole('button', { name: /^Add model$/i }).last();
+        await addModelButton.waitFor({ state: 'visible', timeout: 15000 });
+        await addModelButton.click();
+        const trainNewModelItem = page.locator('[role="menuitem"]').filter({ hasText: /Train new AI model/i }).first();
+        await trainNewModelItem.waitFor({ state: 'visible', timeout: 5000 });
+        await page.waitForTimeout(500);
+
+        const vodBrickItem = page.locator('#side [class*="brick-item"], #side button, #side li').filter({ hasText: /^Video Object Detection$/i }).first();
+        const brickTarget = (await vodBrickItem.isVisible({ timeout: 1000 }).catch(() => false)) ? vodBrickItem : vodBrickRow;
+        const vodBrickTab = page.locator('ul[class*="tabs-list"] > *').filter({ hasText: /Video Object Detection/i }).first();
+        await capture(page, 'bricks/video-object-detection-train-model-hl.png', outDir, {
+            highlight: [
+                { locators: brickTarget, label: '1. SELECT BRICK', labelSide: 'bottom', connectorSide: 'bottom', gap: 15, fontSize: 11, badgePadding: '2px 8px' },
+                { locators: vodBrickTab, label: '2. BRICK TAB', labelSide: 'right', connectorSide: 'right', alignVertical: true, fontSize: 11, badgePadding: '2px 8px' },
+                { locators: vodAiModelsTab, label: '3. AI MODELS', labelSide: 'right', connectorSide: 'right', alignVertical: true, fontSize: 11, badgePadding: '2px 8px' },
+                { locators: trainNewModelItem, label: '4. TRAIN NEW AI MODEL', labelSide: 'left', connectorSide: 'left', alignVertical: true, fontSize: 11, badgePadding: '2px 8px' }
+            ]
+        });
+        await page.keyboard.press('Escape').catch(() => {});
         await resetAwesomeApp(page);
     }
 
