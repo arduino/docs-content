@@ -16,7 +16,7 @@ software:
   - ide-v2
 ---
 
-This user manual provides an overview of the Arduino® UNO UWB Shield, covering its hardware and software elements. It explains how to set up, configure, and use the shield's main features.
+This user manual provides an overview of the Arduino® UNO™ UWB Shield, covering its hardware and software elements. It explains how to set up, configure, and use the shield's main features.
 
 ![ ](assets/hero-banner.png)
 
