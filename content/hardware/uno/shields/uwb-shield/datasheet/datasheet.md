@@ -299,4 +299,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 
 |  **Date**  | **Revision** |  **Changes**  |
 |:----------:|:------------:|:-------------:|
-| 03/12/2026 |       1      | First release |
+| 09/12/2026 |       1      | First release |
