@@ -1,4 +1,4 @@
-Here are the technical specifications for the Arduino® UNO UWB Shield.
+Here are the technical specifications for the Arduino® UNO™ UWB Shield.
 
 **Note on power:** the UNO UWB Shield is powered exclusively through the UNO headers' 5V pin, supplied by the host board. The shield does not use the VIN and 3.3V pins.
 
