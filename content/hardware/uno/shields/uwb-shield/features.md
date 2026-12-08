@@ -1,6 +1,6 @@
 <FeatureDescription>
 
-The UNO UWB Shield is built around the TS UWB Module based on NXP® Trimension™ SR150, with three embedded PCB antennas. The module complies with the IEEE 802.15.4z HRP UWB standard and operates on channels 5 and 9, in the 6.24 to 8.24 GHz range.
+The Arduino® UNO™ UWB Shield is built around the TS UWB Module based on NXP® Trimension™ SR150, with three embedded PCB antennas. The module complies with the IEEE 802.15.4z HRP UWB standard and operates on channels 5 and 9, in the 6.24 to 8.24 GHz range.
 
 The shield plugs into the headers of the Arduino® UNO Q and communicates with it over SPI. An onboard step-down converter and level translator provide the +1.8 VDC supply and signal levels the module requires, so no external components are needed.
 
