@@ -1,6 +1,6 @@
 ---
 identifier: ASX00087
-title: Arduino® UNO UWB Shield
+title: Arduino® UNO™ UWB Shield
 type: maker
 author: José Bagur
 ---
