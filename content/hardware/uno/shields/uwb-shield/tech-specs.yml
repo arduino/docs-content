@@ -1,7 +1,7 @@
 Shield:
   Name: Arduino® UNO™ UWB Shield
   SKU: ASX00087
-  Compatibility: UNO Q
+  Compatibility: Arduino® UNO™ Q
 UWB Module:
   Model: TS UWB Module based on NXP® Trimension™ SR150
   Standard: IEEE 802.15.4z HRP UWB
