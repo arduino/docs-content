@@ -8,7 +8,7 @@ secondary_button_title: UNO Q
 forumCategorySlug: '/hardware/uno-familyd/uno-q/222'
 productCode: ['253']
 sku: [ASX00087]
-useCases: [prototyping, iot-wireless]
+useCases: [prototyping, industrial-automation, robotics, iot-wireless, accessories]
 releaseDate: 2026-12-09
 isNew: true
 ---
