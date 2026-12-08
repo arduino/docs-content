@@ -8,7 +8,7 @@ The shield plugs into the headers of the Arduino® UNO Q and communicates with i
 
 <FeatureList>
 
-<Feature title="TS UWB Module" image="location">
+<Feature title="TS UWB Module based on NXP® Trimension™ SR150" image="location">
 
 TS UWB Module based on NXP® Trimension™ SR150, compliant with the IEEE 802.15.4z HRP UWB standard, with a maximum output power (EIRP) of 14.1 dBm on channel 9.
 
