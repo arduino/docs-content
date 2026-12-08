@@ -290,7 +290,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 |    1    |       Arduino IDE (Desktop)       | https://www.arduino.cc/en/software                 |
 |    2    |          Arduino App Lab          | https://docs.arduino.cc/software/applab/           |
 |    3    |      `UnoQUWBShield` Library      | https://github.com/arduino-libraries/UnoQUWBShield |
-|    4    |   UNO UWB Shield Documentation    | https://docs.arduino.cc/hardware/uno-q-uwb-shield  |
+|    4    |   UNO UWB Shield Documentation    | https://docs.arduino.cc/hardware/uwb-shield  |
 |    5    |            Project Hub            | https://projecthub.arduino.cc/                     |
 |    6    |         Library Reference         | https://www.arduino.cc/reference/en/               |
 |    7    |           Arduino Store           | https://store.arduino.cc/                          |
