@@ -26,10 +26,10 @@ This user manual provides an overview of the Arduino® UNO™ UWB Shield, coveri
 
 The following hardware is required to follow the examples in this user manual:
 
-- [UNO UWB Shield (SKU: ASX00087)](https://store.arduino.cc/products/uno-uwb-shield) (x1)
-- [Arduino UNO Q (SKU: ABX00162 or ABX00173)](https://store.arduino.cc/products/uno-q) (x1)
-- [Arduino Stella (SKU: ABX00131)](https://store.arduino.cc/products/stella) (x1)
-- [USB-C® cable (SKU: TPX00094)](https://store.arduino.cc/products/usb-cable2in1-type-c) (x2)
+- [Arduino® UNO™ UWB Shield (SKU: ASX00087)](https://store.arduino.cc/products/uno-uwb-shield) (x1)
+- [Arduino® UNO™ Q (SKU: ABX00162 or ABX00173)](https://store.arduino.cc/products/uno-q) (x1)
+- [Arduino® Stella (SKU: ABX00131)](https://store.arduino.cc/products/stella) (x1)
+- [Arduino® USB-C cable (SKU: TPX00094)](https://store.arduino.cc/products/usb-cable2in1-type-c) (x2)
 - UWB-enabled smartphone (x1) (only for the smartphone ranging examples)
 
 <Alert type="info">
