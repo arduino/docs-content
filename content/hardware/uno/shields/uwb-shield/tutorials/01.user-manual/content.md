@@ -2,7 +2,7 @@
 title: 'UNO UWB Shield User Manual'
 difficulty: intermediate
 compatible-products: [uwb-shield]
-description: 'Learn about the hardware and software features of the Arduino® UNO UWB Shield.'
+description: 'Learn about the hardware and software features of the Arduino® UNO™ UWB Shield.'
 tags:
   - UWB
   - Positioning
