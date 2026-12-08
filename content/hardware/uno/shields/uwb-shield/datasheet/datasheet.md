@@ -9,7 +9,7 @@ author: José Bagur
 
 # Description
 
-The Arduino® UNO UWB Shield is an Ultra-Wideband (UWB) shield designed for the Arduino® UNO Q board. Built around the TS UWB Module based on NXP® Trimension™ SR150, which includes three embedded PCB antennas, the shield adds distance measurement and real-time location capabilities to the UNO Q. It plugs directly into the UNO headers and draws power from the +5 VDC pin through an onboard step-down converter. The shield communicates with the host microcontroller over SPI through an onboard level translator referenced to the IOREF pin. The shield can operate as an anchor in two-way ranging (TWR) and uplink time difference of arrival (UL-TDoA) systems.
+The Arduino® UNO™ UWB Shield is an Ultra-Wideband (UWB) shield designed for the Arduino® UNO™ Q board. Built around the TS UWB Module based on NXP® Trimension™ SR150, which includes three embedded PCB antennas, the shield adds distance measurement and real-time location capabilities to the UNO Q. It plugs directly into the UNO headers and draws power from the +5 VDC pin through an onboard step-down converter. The shield communicates with the host microcontroller over SPI through an onboard level translator referenced to the IOREF pin. The shield can operate as an anchor in two-way ranging (TWR) and uplink time difference of arrival (UL-TDoA) systems.
 
 # Target Areas:
 
