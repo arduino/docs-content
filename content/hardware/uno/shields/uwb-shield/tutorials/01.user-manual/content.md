@@ -1937,7 +1937,7 @@ If you encounter any issues or have questions while working with your UNO UWB Sh
 
 Explore our Help Center, which offers a collection of articles and guides for the UNO family boards and shields. The Help Center is designed to provide in-depth technical assistance and help you make the most of your device.
 
-- [UNO family help center page](https://support.arduino.cc/hc/en-us)
+- [UNO family Help Center page](https://support.arduino.cc/hc/en-us/sections/360004641859-UNO)
 
 ### Forum
 
