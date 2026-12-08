@@ -6,6 +6,7 @@ primary_button_title: User Manual
 secondary_button_url: /hardware/uno-q
 secondary_button_title: UNO Q
 forumCategorySlug: '/hardware/uno-familyd/uno-q/222'
+productCode: ['253']
 sku: [ASX00087]
 useCases: [prototyping, iot-wireless]
 releaseDate: 2026-12-09
