@@ -264,6 +264,8 @@ The UNO UWB Shield is powered exclusively through the `5V` pin of the UNO header
 
 Let's use the UNO UWB Shield with the UNO Q to measure the distance to an Arduino Stella with two-way ranging (TWR) and plot it in real time. This example serves as the `Hello World` of the shield: it verifies the connection between the shield and the UNO Q, the connection between the UNO Q and the Arduino IDE, and that the `UnoQUWBShield` library, the board, and the shield work as expected.
 
+![](assets/first-use-1.png)
+
 #### How It Works
 
 The example uses two devices with different roles in the ranging session, as described in the following steps:
@@ -277,6 +279,10 @@ The example uses two devices with different roles in the ranging session, as des
 **Note**: In UWB communication, the controller (also called initiator) is the device that starts and schedules the ranging rounds, and the controlee (also called responder) is the device that answers them. In positioning systems, mobile tags often take the controller role and fixed anchors the controlee role.
 
 </Alert>
+
+The image below shows the setup used in this example, with both devices connected to the same computer:
+
+![Setup of the two-way ranging example](assets/first-use-2.png)
 
 #### Uploading the Sketches
 
@@ -545,11 +551,11 @@ Upload the sketch to the Arduino Stella following the same steps.
 
 Once both devices are running, the Serial Monitor of the Arduino Stella displays the ranging notifications:
 
-![Arduino Stella Serial Monitor output showing the ranging notifications](assets/first-use-1.png)
+![Arduino Stella Serial Monitor output showing the ranging notifications](assets/first-use-3.png)
 
 Similarly, the Serial Monitor of the UNO Q shows both the raw and the averaged distance measurements, in centimeters:
 
-![UNO Q Serial Monitor output showing distance and average measurements](assets/first-use-2.png)
+![UNO Q Serial Monitor output showing distance and average measurements](assets/first-use-4.png)
 
 The output format of the UNO Q is optimized for visualization, showing both the immediate distance readings and the calculated moving average. For example, the line `Distance(cm):37,Average(cm):37` indicates that the devices are approximately 37 centimeters apart.
 
@@ -561,7 +567,7 @@ The output format of the UNO Q is optimized for visualization, showing both the 
 
 To plot both values in real time, close the Serial Monitor of the UNO Q and open the Serial Plotter from `Tools > Serial Plotter`:
 
-![Distance and moving average in the Serial Plotter](assets/first-use-3.gif)
+![Distance and moving average in the Serial Plotter](assets/first-use-5.gif)
 
 The Serial Plotter shows two curves: the measured distance, which follows every variation of the measurements, and its moving average, which changes more smoothly. Move the Arduino Stella closer to and further from the UNO UWB Shield and check that both curves change accordingly. For best results, keep a clear line of sight between both devices.
 
