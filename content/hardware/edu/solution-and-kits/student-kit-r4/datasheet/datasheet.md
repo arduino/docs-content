@@ -12,7 +12,7 @@ type: edu
 
 The Arduino® Student Kit™ line is an introductory learning tool for students and educators getting started with electronics and programming. Built around the Arduino UNO R4 Minima, each kit includes sensors, actuators, a multimeter and the essential components needed to follow a structured STEAM learning path. No prior coding or electronics knowledge is required. Learners can finish their journey with the Arduino Junior Certification, an online multiple-choice exam that awards an official certificate.
 
-The line is available in two sizes:
+The line is available in two variants:
 
 - **Arduino Student Kit (AKX00086)**: one set of components, made for self-directed learning and homeschooling.
 - **Arduino Education Starter Kit™ (AKX00087)**: four sets of components with a storage box for each work group, made for classroom use.
@@ -122,7 +122,7 @@ An exam activation code entitles you to a single exam attempt. Codes can be purc
 - Jumper wire female to male - black (x1)
 - Nuts and bolts (x3)
 
-#### Measurement
+#### Measurement Tools
 
 - Multimeter (x1)
 
@@ -233,7 +233,7 @@ The recommended electrical and thermal operating ranges for the Arduino UNO R4 M
 
 ### Pin Voltage and Current
 
-- **Logic Level**: 5 V on all pins except the 3.3V pin
+- **Logic Level**: 5 V on all pins
 - **Current per GPIO**: Up to 8 mA
 
 Never connect devices that draw higher current directly to a GPIO. To power external devices that need more current, such as servo motors, use an external power supply.
