@@ -55,23 +55,23 @@ The Arduino Student Kit line follows a hands-on learning approach: students appl
 
 <div style="page-break-after: always;"></div>
 
-## Arduino Student Kit Online Course
+## Arduino Student Kit Line Online Course
 
 The kits come with an online course of 9 step-by-step lessons and 2 open-ended projects, aligned with global education standards (NGSS, CSTA). Along with coding, students learn the basic concepts of electricity, safety, schematics, how to control a circuit, how to control a servo motor, how to produce sounds, tones and music, and how to measure the intensity of light.
 
-| **Lesson / Project** |
-|----------------------|
-| Getting Started      |
-| Electricity Basics   |
-| Ohm's Law            |
-| Traffic Signals      |
-| Dimmer Switch        |
-| Holiday Lights       |
-| Sports Robot         |
-| Windshield Wipers    |
-| Musical Keyboard     |
-| Light Wave Radar     |
-| Smart Greenhouse     |
+| **No.**   | **Lesson / Project** |
+|-----------|----------------------|
+| Lesson 0  | Getting Started      |
+| Lesson 1  | Electricity Basics   |
+| Lesson 2  | Ohm's Law            |
+| Lesson 3  | Traffic Signals      |
+| Lesson 4  | Dimmer Switch        |
+| Lesson 5  | Holiday Lights       |
+| Lesson 6  | Sports Robot         |
+| Lesson 7  | Windshield Wipers    |
+| Lesson 8  | Musical Keyboard     |
+| Project 1 | Light Wave Radar     |
+| Project 2 | Smart Greenhouse     |
 
 The course is available in English, Chinese, Croatian, French, German, Italian, Portuguese, Spanish and Thai. You can access it at:
 
@@ -80,7 +80,7 @@ The course is available in English, Chinese, Croatian, French, German, Italian, 
 
 ## Arduino Junior Certification
 
-The Arduino Junior Certification is an online multiple-choice exam based on the Arduino Student Kit content. It gives students a basic official certification of their knowledge of Arduino-related electronics and programming.
+The Arduino Junior Certification is an online multiple-choice exam based on the Arduino Student Kit line content. It gives students a basic official certification of their knowledge of Arduino-related electronics and programming.
 
 | **Feature**         | **Details**                                         |
 |---------------------|-----------------------------------------------------|
@@ -141,7 +141,7 @@ An exam activation code entitles you to a single exam attempt. Codes can be purc
 #### Sensors
 
 - Phototransistor (x1)
-- Temperature sensor (x1)
+- Temperature sensor - TMP36 (x1)
 
 #### Actuators
 
@@ -150,7 +150,7 @@ An exam activation code entitles you to a single exam attempt. Codes can be purc
 #### Passive Components
 
 - Potentiometers - 10 kΩ (x2)
-- Knob potentiometers (x2)
+- Knob potentiometers - 10 kΩ (x2)
 - Capacitors - 100 µF (x2)
 - Resistors - 470 Ω (x5)
 - Resistors - 560 Ω (x5)
@@ -173,7 +173,7 @@ The Arduino UNO R4 Minima is the first UNO board featuring a 32-bit microcontrol
 | USB Connector                     | USB-C                                             |
 | Power Input                       | VIN: 6-24 V / USB: 5 V                            |
 | Digital I/O Pins                  | 14                                                |
-| Analog Input Pins                 | 6                                                 |
+| Analog Input Pins                 | 6 (up to 14-bit ADC)                              |
 | PWM (Pulse Width Modulation) Outputs | 6                                              |
 | DAC (Digital-to-Analog Converter) | 1x up to 12-bit (A0 pin)                          |
 | Communication Interfaces          | UART (1), I2C (1), SPI (1), CAN (1)               |
@@ -259,15 +259,11 @@ The best place to start is the online course. Lesson 0, Getting Started, introdu
 
 ### Getting Started - IDE
 
-To program the Arduino UNO R4 Minima offline, install the Arduino Desktop IDE [4]. To connect the board to your computer, use the USB-C cable included in the kit.
-
-### Getting Started - Arduino Cloud Editor
-
-The Arduino UNO R4 Minima also works with the Arduino Cloud Editor [5] after installing a simple plugin. The Cloud Editor is hosted online, so it is always up to date with the latest features and board support. Follow the Getting Started guide [6] to start coding in the browser and upload your sketches.
+To program the Arduino UNO R4 Minima, install the Arduino Desktop IDE [4]. To connect the board to your computer, use the USB-C cable included in the kit.
 
 ### Online Resources
 
-Once you are comfortable with the basics, explore projects on Arduino Project Hub [7], the Arduino Language Reference [8] and the Arduino Library Reference [9]. When you are ready, test your knowledge with the Arduino Junior Certification [10].
+Once you are comfortable with the basics, explore projects on Arduino Project Hub [5], the Arduino Language Reference [6] and the Arduino Library Reference [7]. When you are ready, test your knowledge with the Arduino Junior Certification [8].
 
 ## Mechanical Information
 
@@ -356,13 +352,11 @@ This device complies with part 15 of the FCC Rules. Operation is subject to the 
 |    2    |       Arduino Student Kit Online Course      | https://studentkit.arduino.cc/                             |
 |    3    |  Arduino Education Starter Kit Online Course | https://aesk.arduino.cc/                                   |
 |    4    |              Arduino IDE             | https://www.arduino.cc/en/software                         |
-|    5    |         Arduino Cloud Editor         | https://create.arduino.cc/editor                           |
-|    6    | Cloud Editor Getting Started Guide   | https://docs.arduino.cc/arduino-cloud/guides/editor/       |
-|    7    |              Project Hub             | https://projecthub.arduino.cc/                             |
-|    8    |          Language Reference          | https://www.arduino.cc/reference/en/                       |
-|    9    |           Library Reference          | https://github.com/arduino-libraries/                      |
-|    10   |      Arduino Junior Certification    | https://www.arduino.cc/education/junior-certification/     |
-|    11   |             Online Store             | https://store.arduino.cc/products/arduino-student-kit      |
+|    5    |              Project Hub             | https://projecthub.arduino.cc/                             |
+|    6    |          Language Reference          | https://www.arduino.cc/reference/en/                       |
+|    7    |           Library Reference          | https://github.com/arduino-libraries/                      |
+|    8    |      Arduino Junior Certification    | https://www.arduino.cc/education/junior-certification/     |
+|    9    |             Online Store             | https://store.arduino.cc/products/arduino-student-kit      |
 
 ## Document Revision History
 
