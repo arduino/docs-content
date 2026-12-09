@@ -10,12 +10,13 @@ author: Arduino Team
 
 This page contains release notes for Arduino App Lab. Download the latest version from the [Arduino Software page](https://www.arduino.cc/en/software/#app-lab-section).
 
-## Release 0.13.0 [2026.12.03]
+## Release 0.13.0 [2026.12.09]
 
-This release adds **Codex** to Agent Mode, **Search in files**, a redesigned Editor sidebar with **Community** Bricks and version management, a revamped **AI models** table, automatic board disconnect handling, smart App reloads in Arduino App CLI 0.15, four new AI Bricks, and 19 new AI models.
+This release adds **Reload** for running Apps, **Codex** in Agent Mode, **Search in files**, a redesigned Editor sidebar with **Community** Bricks and version management, a revamped **AI models** table, automatic board disconnect handling, smart App reloads in Arduino App CLI 0.15, four new AI Bricks, and 19 new AI models.
 
 ### What's New
 
+* **Reload a Running App:** Edit files, run **Replace all**, or add Bricks while an App is running and select **Reload** in the editor header to apply your changes without manually stopping and starting. Minor Python edits reload in place, while sketch or Brick changes stop and restart automatically (prompting first for any missing Brick setup). Requires Arduino App CLI 0.15 on the board. See [Reload a Running App](../../apps/run/#reload-a-running-app).
 * **Codex in Agent Mode (Preview):** Install and connect OpenAI **Codex** with your ChatGPT account (browser sign-in on desktop or one-time **Device code** in SBC Mode) or an OpenAI API key. Also adds **Search models** in the Agent Mode model picker when 15 or more models are available, and restricts Claude Code and Codex to approval-gated modes (**Default** and **Plan Mode** for Claude Code). See [Agent Mode](../../integrations/agent-mode/).
 * **Search in Files:** Search and replace across all files and Custom Bricks in an App from the Editor sidebar or with `⇧⌘F` (`Ctrl+Shift+F`), supporting **Match case**, **Match whole word**, **Use regular expression**, **Files to include** / **Files to exclude**, **Replace all**, and **Undo**. See [Search in Files](../../apps/develop-apps/#search-in-files).
 * **Editor Sidebar & Community Bricks:** The Editor sidebar now includes an activity bar with inline **Files**, **Bricks**, **Sketch libraries**, and **Search in files** panels. Browse and filter **Arduino** and **Community** Bricks by **Source** and **Status**, install Community Bricks on the board, and manage releases in the new **Versions** tab (**Pin a version**, **Always use the latest version**, **Uninstall a version**, **Uninstall Brick**). See [Use Bricks in Arduino App Lab](../../bricks/use-bricks/).

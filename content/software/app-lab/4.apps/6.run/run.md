@@ -23,6 +23,21 @@ When you have finished writing or modifying your code in the App Lab, you can ex
 4. When the App has started, the **Python** and **Serial Monitor** tabs become available, and the **Python** tab is selected automatically.
    ![Screenshot of the Console in Arduino App Lab after the App has started, with the App launch, Python, and Serial Monitor tabs.](../../assets/playwright/editor/console/console-header-hl.png)
 
+## Reload a Running App
+
+When you edit Python code, sketch files, files imported or replaced across the App, or Bricks while an App is running, App Lab records the pending changes, logs them in the **App launch** tab, and displays a **Reload** button next to **Stop** in the top navigation bar.
+
+Select **Reload** to apply your latest changes without manually stopping and starting the App:
+
+- **In-place reload:** For minor changes such as Python edits, App Lab reloads the App inside its running container (**Reloading...** → **Done**).
+- **Full restart:** For changes that require a new sketch build or container—such as editing `sketch.ino` or adding a Brick—App Lab stops and starts the App again (**Stopping...** → **Launching...** → **Done**). If a newly added Brick requires configuration, an AI model, or Arduino Cloud provisioning, App Lab prompts you to complete it before reloading.
+
+<Alert type="info">
+
+**Note:** Reloading a running App requires Arduino App CLI 0.15 or later on the board. On an older board stack, App Lab notifies you to [update the board](../../configure/config/#manage-software-updates).
+
+</Alert>
+
 ## Run at Startup
 
 If you want your application to launch automatically whenever your board receives power, you must configure it as a **startup app**.
