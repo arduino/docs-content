@@ -215,6 +215,19 @@ Other features of the DM850:
 - Transistor (hFE) test socket
 - Dimensions: 74.5 mm x 139 mm x 33.6 mm
 
+#### Temperature Sensor (TMP36)
+
+Each set includes a TMP36 analog temperature sensor. It outputs a voltage that is linearly proportional to the temperature in degrees Celsius, so it can be read directly from any analog input of the Arduino UNO R4 Minima with no external calibration.
+
+| **Parameter**            | **Value**                                   |
+|--------------------------|---------------------------------------------|
+| Supply Voltage           | 2.7 V to 5.5 V                              |
+| Temperature Range        | -40 °C to +125 °C                           |
+| Scale Factor             | 10 mV/°C                                    |
+| Output Voltage at 25 °C  | 750 mV                                      |
+| Accuracy (typical)       | ±1 °C at 25 °C, ±2 °C over the full range   |
+| Supply Current           | Less than 50 µA                             |
+| Pinout (TO-92, 3 leads)  | Flat side facing you, left to right: +VS, VOUT, GND |
 
 ## Ratings
 
