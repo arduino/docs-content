@@ -93,13 +93,13 @@ Starting with Ubuntu 24.04, only applications with an AppArmor profile can creat
    sudo nano /etc/apparmor.d/arduino-ide
    ```
 
-3. Paste the following content, replace `/opt/arduino-ide/arduino-ide` with the path from step 1, and save the file:
+3. Paste the following content, replace `/opt/arduino-ide/arduino-ide_2.3.11_Linux_64bit.AppImage` with the path from step 1, and save the file:
 
    ```text
    abi <abi/4.0>,
    include <tunables/global>
 
-   profile arduino-ide /opt/arduino-ide/arduino-ide flags=(unconfined) {
+   profile arduino-ide /opt/arduino-ide/arduino-ide_2.3.11_Linux_64bit.AppImage flags=(unconfined) {
      userns,
      include if exists <local/arduino-ide>
    }
