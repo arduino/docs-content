@@ -53,7 +53,7 @@ The following software is required to follow the examples in this user manual:
 
 ## UNO UWB Shield Overview
 
-The UNO UWB Shield adds Ultra-Wideband (UWB) distance measurement and real-time location capabilities to the UNO Q board. It is built around a Truesense UWB module based on the NXP® Trimension™ SR150 UWB transceiver, with three embedded PCB antennas, and plugs directly into the UNO headers.
+The UNO UWB Shield adds Ultra-Wideband (UWB) distance measurement and real-time location capabilities to the UNO Q board. It is built around a TS UWB Module based on NXP® Trimension™ SR150 UWB transceiver, with three embedded PCB antennas, and plugs directly into the UNO headers.
 
 ![The UNO UWB Shield](assets/front-page.png)
 
@@ -109,7 +109,7 @@ The top view of the UNO UWB Shield is shown in the image below:
 
 Here is an overview of the shield's main components shown in the image:
 
-- **UWB module**: A Truesense UWB module based on the NXP® Trimension™ SR150 UWB transceiver. It supports UWB channels CH5 and CH9 and complies with the IEEE 802.15.4z HRP UWB standard.
+- **UWB module**: A TS UWB Module based on NXP® Trimension™ SR150 UWB transceiver. It supports UWB channels CH5 and CH9 and complies with the IEEE 802.15.4z HRP UWB standard.
 - **UWB antennas**: The module has three embedded PCB antennas, one for transmission and two for reception.
 - **Step-down converter**: Generates the +1.8 VDC supply the UWB module requires from the 5V pin of the UNO headers.
 - **Level translator**: Adapts the SPI and control signals of the UWB module, which operate at +1.8 VDC, to the voltage level of the host board's `IOREF` pin.
@@ -270,8 +270,7 @@ The example uses two devices with different roles in the ranging session, as des
 
 1. **Session setup**: Both devices start a ranging session with the same session ID (`0x11223344`) and with each other's address as the destination.
 2. **Ranging rounds**: The Arduino Stella, as the controller (initiator), starts every ranging round. The UNO Q with the UNO UWB Shield, as the controlee (responder), answers.
-3. **Distance report**: Each completed ranging round produces a ranging notification with the measured distance, which both devices print to the Serial Monitor.
-
+3. **Distance report**: Each completed ranging round produces a ranging notification on both devices. The UNO Q prints the measured distance to the Serial Monitor.
 <Alert type="info">
 
 **Note**: In UWB communication, the controller (also called initiator) is the device that starts and schedules the ranging rounds, and the controlee (also called responder) is the device that answers them. In positioning systems, mobile tags often take the controller role and fixed anchors the controlee role.
@@ -513,18 +512,24 @@ Upload the sketch to the Arduino Stella following the same steps.
 
 </Alert>
 
-#### Test It Yourself
-
 With both sketches uploaded, open the Serial Monitor of the UNO Q at 115200 baud. The red LED of the UNO Q toggles every second to show that the sketch is running, and the Serial Monitor shows the messages `Starting UWB ...` and `Starting session ...`, followed by the ranging notifications:
 
 ```bash
-Starting UWB ...
-Starting session ...
 GOT RANGING DATA - Type: 1
-Distance: 123
+Distance: 37
+GOT RANGING DATA - Type: 1
+Distance: 39
+GOT RANGING DATA - Type: 1
+Distance: 36
 ```
 
-Move the Arduino Stella closer to and farther from the UNO UWB Shield and check that the reported distance changes accordingly. The distance is reported in centimeters; for example, `Distance: 123` corresponds to 1.23 meters. For best results, keep a clear line of sight between both devices.
+Move the Arduino Stella closer to and further from the UNO UWB Shield and check that the reported distance changes accordingly. The distance is reported in centimeters; for example, `Distance: 37` corresponds to 37 centimeters. For best results, keep a clear line of sight between both devices.
+
+<Alert type="info">
+
+The Serial Monitor of the Arduino Stella shows the ranging notifications without the distance. In this configuration, the distance is reported by the UNO Q.
+
+</Alert>
 
 ## Two-Way Ranging
 
@@ -1162,7 +1167,18 @@ To test the one-to-many setup, follow these steps:
 2. Upload the `UWB_MulticastResponder` sketch to each Arduino Stella, with a different address on each board.
 3. Open the Serial Monitor of the UNO Q at 115200 baud.
 
-The UNO Q Serial Monitor shows the messages `Starting UWB ...` and `Starting multicast session ...`, followed by the ranging notifications. Each notification shows one distance for every Arduino Stella that answered.
+The Serial Monitor of the UNO Q shows the messages `Starting UWB ...` and `Starting multicast session ...`, followed by the ranging notifications. Each notification shows one distance for every Arduino Stella that answered. With a single Arduino Stella, the output is the following:
+
+```bash
+GOT RANGING DATA - Type: 1
+Distance: 19
+GOT RANGING DATA - Type: 1
+Distance: 18
+GOT RANGING DATA - Type: 1
+Distance: 27
+```
+
+The Serial Monitor of each Arduino Stella also shows its distance to the UNO Q.
 
 <Alert type="info">
 
@@ -1472,7 +1488,7 @@ The second difference is in the ranging data handler:
   Serial.println(rangingData.measureType());
 ```
 
-Both sessions share the same callback function, so the handler prints the session handle of each notification with the `sessionHandle()` function. This identifies the session, and therefore the tag, that each distance belongs to.
+Both sessions share the same callback function, so the handler prints the session handle of each notification with the `sessionHandle()` function. The session handle is an internal identifier, different from the session ID: in this example, the notifications of session 1 show the handle `0x1` and the notifications of session 2 show the handle `0x2`.
 
 ### Try It Yourself
 
@@ -1483,7 +1499,16 @@ To test the multi-session setup, follow these steps:
 3. Upload the `UWB_MultiSessionTag1` sketch with the parameters of session 2 to the second Arduino Stella.
 4. Open the Serial Monitor of the UNO Q at 115200 baud.
 
-The Serial Monitor on the UNO Q shows the messages `Starting session 1 ...`, `Starting session 2 ...` and `Multi-session anchor ready!`, followed by ranging notifications for both sessions, each with its session handle and distance.
+The Serial Monitor of the UNO Q shows the messages `Starting session 1 ...`, `Starting session 2 ...` and `Multi-session anchor ready!`, followed by the ranging notifications of both sessions, each one with its session handle:
+
+```bash
+GOT RANGING DATA - Session: 0x2 - Type: 1
+GOT RANGING DATA - Session: 0x2 - Type: 1
+GOT RANGING DATA - Session: 0x1 - Type: 1
+Distance: 18
+```
+
+The output above corresponds to a setup with only the first Arduino Stella running. The notifications of session 1 include the distance to its tag, while the notifications of session 2 show no distance until the second Arduino Stella joins the session.
 
 ## Smartphone Ranging
 
