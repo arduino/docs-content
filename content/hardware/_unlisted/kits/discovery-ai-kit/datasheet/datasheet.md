@@ -1,6 +1,6 @@
 ---
 identifier: AKX00082
-title: Arduino® UNO Q Discovery Kit +AI
+title: Arduino® UNO™ Q Discovery Kit +AI
 type: maker
 author: Taddy Ho Chung
 ---
@@ -11,7 +11,7 @@ author: Taddy Ho Chung
 
 # Description
 
-Master edge AI hands-on with the Arduino® UNO Q Discovery Kit +AI, an all-in-one STEAM-aligned learning solution written and tested specifically for educators. At the core of this kit is the Arduino UNO Q (4 GB), which pairs a Qualcomm® Dragonwing™ QRB2210 microprocessor running Debian Linux with an STMicroelectronics STM32U585 microcontroller for real-time control. Combined with the Arduino USB Camera with built-in microphone, the Arduino USB-C® Hub (8-in-1), five Arduino Modulino™ nodes, and a standards-aligned AI curriculum, this kit simplifies setup. It allows educators to deploy real-world AI applications directly in the classroom.
+Explore edge AI hands-on with the Arduino® UNO™ Q Discovery Kit +AI, an all-in-one STEAM-aligned learning solution written and tested specifically for educators. At the core of this kit is the Arduino® UNO™ Q (4 GB), which pairs a Qualcomm® Dragonwing™ QRB2210 microprocessor running Debian Linux with an STMicroelectronics STM32U585 microcontroller for real-time control. Combined with the Arduino USB Camera with built-in microphone, the Arduino® USB-C Hub (8-in-1), five Arduino® Modulino™ nodes, and a standards-aligned AI curriculum, this kit simplifies setup. It allows educators to deploy real-world AI applications directly in the classroom.
 
 # Target Areas
 
@@ -292,7 +292,7 @@ Below is a summary of the most important technical specifications of the USB-C C
 
 ### AI Curriculum
 
-The UNO Q Discovery Kit +AI includes access to a structured AI curriculum hosted on the Arduino courses platform **[13]**, designed to help you master edge AI. The core AI curriculum is designed for secondary school.
+The UNO Q Discovery Kit +AI includes access to a structured AI curriculum hosted on the Arduino courses platform **[13]**, designed to help you explore edge AI. The core AI curriculum is designed for secondary school.
 
 The learning path includes 30+ hours of structured content, with lessons and practical lab hours kept separate for easy integration into different institutional frameworks.
 
