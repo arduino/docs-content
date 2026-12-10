@@ -13,6 +13,7 @@ type: maker
 The feature packed **Arduino® Nano RP2040 Connect** brings the new **Raspberry Pi RP2040** microcontroller to the Nano form factor. Make the most of the dual core **32-bit Arm® Cortex®-M0+** to make Internet of Things projects with Bluetooth® and Wi-Fi connectivity thanks to the **u-blox® Nina W102** module. Dive into real-world projects with the onboard accelerometer, gyroscope, RGB LED and microphone. Develop robust embedded AI solutions with minimal effort using the Nano RP2040 Connect!
 
 # Target Areas 
+
 Internet of Things (IoT), machine learning, prototyping,
 
 **Product Intended Use**
@@ -22,6 +23,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Features
+
 - **Raspberry Pi RP2040** Microcontroller
   - 133 MHz 32bit Dual Core Arm® Cortex®-M0+
   - 264 kB on-chip SRAM
@@ -96,7 +98,9 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 # Contents 
 
 ## The Board
+
 ### Application Examples
+
 The Nano RP2040 Connect can be adapted to a wide range of use cases thanks to the powerful microprocessor, range of onboard sensors and Nano form factor. Possible applications include:
 
 **Edge Computing:** Make use of the fast and high RAM microprocessor to run TinyML for anomaly detection, cough detection, gesture analysis and more.
@@ -106,16 +110,19 @@ The Nano RP2040 Connect can be adapted to a wide range of use cases thanks to th
 **Voice assistant:** The Nano RP2040 Connect includes an omnidirectional microphone that can act as your personal digital assistant and enable voice control for your projects.
 
 ### Accessories
+
 - Micro USB cable
 - 15-pin 2.54 mm male headers
 - 15-pin 2.54 mm stackable headers
 
 ### Related Products
+
 - [Gravity: Nano I/O Shield](https://store.arduino.cc/gravity-shield-arduino-nano)
 
 ## Ratings
 
 ### Recommended Operating Conditions
+
 | Symbol             | Description                                | Min  | Typ | Max  | Unit |
 | ------------------ | ------------------------------------------ | ---- | --- | ---- | ---- |
 | V<sub>IN</sub>     | Input voltage from VIN pad                 | 4    | 5   | 20   | V    |
@@ -131,6 +138,7 @@ The Nano RP2040 Connect can be adapted to a wide range of use cases thanks to th
 | T<sub>OP</sub>     | Operating Temperature                      | -20  | -   | 80   | °C   |
 
 ### Power Consumption
+
 | Symbol          | Description                         | Min | Typ | Max | Unit |
 | --------------- | ----------------------------------- | --- | --- | --- | ---- |
 | P<sub>BL</sub>  | Power consumption with busy loop    |     | TBC |     | mW   |
@@ -138,11 +146,15 @@ The Nano RP2040 Connect can be adapted to a wide range of use cases thanks to th
 | P<sub>MAX</sub> | Maximum Power Consumption           |     | TBC |     | mW   |
 
 ## Functional Overview
+
 ### Block Diagram
+
 ![Block Diagram of Arduino Nano RP2040 Connect](assets/nanoRP2040BlockDiagram.svg)
 
 ### Board Topology
+
 **Front View**
+
 ![Front View of Arduino Nano RP2040 Connect Topology](assets/nanoRP2040BoardTopologyTop.png)
 
 | **Ref.** | **Description**                                  | **Ref.** | **Description**                                 |
@@ -157,41 +169,47 @@ The Nano RP2040 Connect can be adapted to a wide range of use cases thanks to th
 | JP2      | Analog Pin + D13 Pins                            | JP3      | Digital Pins                                    |
 
 **Back View**
+
 ![Back View of Arduino Nano RP2040 Connect Topology](assets/nanoRP2040BoardTopologyBack.png)
 
 | **Ref.** | **Description**         | **Ref.** | **Description**            |
 | -------- | ----------------------- | -------- | -------------------------- |
 | SJ4      | 3.3V jumper (connected) | SJ1      | VUSB jumper (disconnected) |
 
-
 ### Processor
+
 The processor is based upon the new Raspberry Pi RP2040 silicon (U1). This microcontroller provides opportunities for low-power Internet of Things (IoT) development and embedded machine learning. Two symmetric Arm® Cortex®-M0+ clocked at 133MHz provide computation power for embedded machine learning and parallel processing with low power consumption. Six independent banks of 264 KB SRAM and 2MB are provided. Direct memory access provides fast interconnect between the processors and the memory that can be made inactive along with the core to enter a sleep state. Serial wire debug (SWD) is available from boot via the pads under the board. The RP2040 runs at 3.3V and has an internal voltage regulator providing 1.1V.
 
 The RP2040 controls the peripherals and digital pins, as well as analog pins (A0-A3). The I2C connections on pins A4 (SDA) and A5 (SCL) are used for connecting to the onboard peripherals and are pulled up with a 4.7 kΩ resistor. SWD Clock line (SWCLK) and reset are also pulled up with a 4.7 kΩ resistor. An external MEMS oscillator (U7) running at 12 MHz provides the clock pulse. Programmable IO helps to the implementation of arbitrary communication protocol with minimal burden on the main processing cores. A USB 1.1 device interface is implemented on the RP2040 for uploading code.
 
 ### Wi-Fi®/Bluetooth® Connectivity
+
 Wi-Fi® and Bluetooth®  connectivity is provided by the Nina W102 (U2) module. The Nano RP2040 Connect only has 4 analog pins, and the Nina is used to extend that to the full eight as is standard in the Arduino Nano form factor with another 4 12-bit analog inputs (A4-A7). Additionally, the common anode RGB LED is also controlled by the Nina W-102 module such that the LED is off when the digital state is HIGH and on when the digital state is LOW. The internal PCB antenna in the module eliminates the need for an external antenna.
 
 The Nina W102 module also includes a dual core Xtensa LX6 CPU that can also be programmed independently of the RP2040 through the pads under the board using SWD. 
 
 ### 6-Axis IMU
+
 It is possible to obtain 3D gyroscope and 3D accelerometer data from the LSM6DSOX 6-axis IMU (U9). In addition to providing such data, it is also possible to do machine learning on the IMU for gesture detection.
 
 ### External Memory
+
 The RP2040 (U1) has access to an additional 16 MB of flash memory via a QSPI interface. The execute-in-place (XIP) feature of the RP2040 allows external flash memory to be addressed and accessed by the system as though it were internal memory,  without first copying the code to internal memory.
 
-
 ### Cryptography
+
 The ATECC608A Cryptographic IC (U4) provides secure boot capabilities alongside SHA and AES-128 encryption/decryption support for security in Smart Home and Industrial IoT (IIoT) applications. Additionally, a random number generator is also available for use by the RP2040. 
 
 ### Microphone
+
 The MP34DT06J microphone is connected via a PDM interface to the RP2040. The digital MEMS microphone is omnidirectional and operate via a capacitive sensing element with a high (64 dB) signal to noise ratio. The sensing element, capable of detecting acoustic waves, is manufactured using a specialized silicon micromachining process dedicated to produce audio sensors.
 
-
 ### RGB LED
+
 The RGB LED (DL3) is a common anode LED that is connected to the Nina W102 module. The LED are off when the digital state is HIGH and on when the digital state is LOW.
 
 ### Power Tree
+
 ![Power Tree of Arduino Nano RP2040 Connect Topology](assets/nanoRP2040PowerTree.png)
 
 The Nano RP2040 Connect can be powered by either the Micro USB port (J1) or alternatively via VIN on JP2. An onboard buck converter provides 3V3 to the RP2040 microcontroller and all other peripherals. Additionally, the RP2040 also has an internal 1V8 regulator.
@@ -200,27 +218,35 @@ The Nano RP2040 Connect can be powered by either the Micro USB port (J1) or alte
 ## Board Operation
 
 ### Getting Started - IDE
+
 If you want to program your Nano RP2040 Connect while offline you need to install the Arduino Desktop IDE **[1]** To connect the Nano RP2040 Connect to your computer, you’ll need a micro USB cable. This also provides power to the board, as indicated by the LED.
 
 ### Getting Started - Arduino Cloud Editor
+
 All Arduino boards, including this one, work out-of-the-box on the Arduino Cloud Editor **[2]**, by just installing a simple plugin. 
 
 The Arduino Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow **[3]** to start coding on the browser and upload your sketches onto your board.
 
 ### Getting Started - Arduino Cloud
+
 All Arduino IoT enabled products are supported on Arduino Cloud which allows you to Log, graph and analyze sensor data, trigger events, and automate your home or business.
 
 ### Sample Sketches
+
 Sample sketches for the Nano RP2040 Connect can be found either in the “Examples” menu in the Arduino IDE or in the “Documentation” section of the Arduino website **[4]**.
 
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on Arduino Project Hub **[5]**, the Arduino® Library Reference **[6]** and the online store **[7]** where you will be able to complement your board with sensors, actuators and more.
 
 ### Board Recovery
+
 All Arduino boards have a built-in bootloader which allows flashing the board via USB. In case a sketch locks up the processor and the board is not reachable anymore via USB it is possible to enter bootloader mode by double-tapping the reset button right after power up.
 
 ## Connector Pinouts
+
 ### J1 Micro USB
+
 | Pin | Function | Type         | Description             |
 | --- | -------- | ------------ | ----------------------- |
 | 1   | VBUS     | Power        | 5V USB Power            |
@@ -230,6 +256,7 @@ All Arduino boards have a built-in bootloader which allows flashing the board vi
 | 5   | GND      | Power        | Ground                  |
 
 ### JP1 
+
 | Pin | Function | Type    | Description             |
 | --- | -------- | ------- | ----------------------- |
 | 1   | TX1      | Digital | UART TX / Digital Pin 1 |
@@ -249,6 +276,7 @@ All Arduino boards have a built-in bootloader which allows flashing the board vi
 | 15  | D12      | Digital | Digital Pin 12          |
 
 ### JP2 
+
 | Pin | Function | Type    | Description       |
 | --- | -------- | ------- | ----------------- |
 | 1   | D13      | Digital | Digital Pin 13    |
@@ -270,6 +298,7 @@ All Arduino boards have a built-in bootloader which allows flashing the board vi
 **Note:** The analog reference voltage is fixed at +3.3V. A0-A3 are connected to the RP2040's ADC. A4-A7 are connected to the Nina W102 ADC. Additionally, A4 and A5 are shared with the I2C bus of the RP2040 and are each pulled up with 4.7 KΩ resistors.
 
 ### RP2040 SWD Pad
+
 | Pin | Function  | Type    | Description     |
 | --- | --------- | ------- | --------------- |
 | 1   | SWDIO     | Digital | SWD Data Line   |
@@ -279,6 +308,7 @@ All Arduino boards have a built-in bootloader which allows flashing the board vi
 | 5   | TP_RESETN | Digital | Reset           |
 
 ### Nina W102 SWD Pad
+
 | Pin | Function | Type    | Description |
 | --- | -------- | ------- | ----------- |
 | 1   | TP_RST   | Digital | Reset       |
@@ -287,36 +317,17 @@ All Arduino boards have a built-in bootloader which allows flashing the board vi
 | 4   | TP_GPIO0 | Digital | GPIO0       |
 
 ## Mechanical Information
+
 ![Mechanical dimensions of Arduino Nano RP2040 Connect](assets/nanoRP2040Mechanical.png)
 
 ## Certifications
-### Declaration of Conformity CE DoC (EU)
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA). 
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment. 
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed. 
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration 
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas. 
 
 ### FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions: 
@@ -375,7 +386,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | ArduinoBLE (Bluetooth®, W-102) Library | https://www.arduino.cc/en/Reference/ArduinoBLE                           |
 | IMU Library                            | https://reference.arduino.cc/reference/en/libraries/arduino_lsm6ds3/     |
 
-## Revision History
+## Change Log
 
 | **Date**   | **Revision** | **Changes**                         |
 | ---------- | ------------ | ----------------------------------- |
@@ -384,4 +395,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 12/07/2022 |       3      | General maintenance updates         |
 | 25/04/2024 |       4      | Updated link to new Cloud Editor    |
 | 20/10/2026 |       5      | Added note for Intended Use         |
-
+| 10/12/2026 |       6      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

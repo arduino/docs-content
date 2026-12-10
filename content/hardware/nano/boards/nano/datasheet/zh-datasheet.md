@@ -13,6 +13,7 @@ type: maker
 **Arduino® Nano**是一款智能开发板，旨在以最小的尺寸构建更快的原型。Arduino Nano 是 Nano 系列中最早的一款产品，可为您的试验电路板友好型应用提供足够的接口。该开发板的核心是**ATmega328 微控制器**，时钟频率为 16 MHz，功能与 Arduino Duemilanove 大致相同。该电路板提供 20 个数字输入/输出引脚、8 个模拟引脚和一个微型 USB 端口。
 
 # 目标领域：
+
 创客、安全、环境、机器人和控制系统
 
 **产品预期用途**
@@ -52,7 +53,9 @@ Arduino 硬件产品主要用于开发和原型制作，但也可能支持生产
 # 目录
 
 ## 电路板简介
+
 ### 应用示例
+
 Arduino Nano 是 Nano 系列中首款嵌入式微控制器，具有最基本的功能，专为创客社区的微型项目而设计。它拥有大量输入/输出引脚，可利用 UART、SPI 和 I2C 等多种串行通信。硬件兼容 Arduino IDE、Arduino CLI 和网络编辑器。
 
 **安全性**：高性能和低功耗的特点为开发基于安全性的应用提供了机会，如使用指纹传感器的门禁系统。利用串行通信接口连接传感器和外部设备的灵活性扩大了实用范围。
@@ -63,7 +66,6 @@ Arduino Nano 是 Nano 系列中首款嵌入式微控制器，具有最基本的�
 
 ### 配件
 
-
 ### 相关产品
 
 - Arduino Nano 33 BLE
@@ -73,18 +75,22 @@ Arduino Nano 是 Nano 系列中首款嵌入式微控制器，具有最基本的�
 ## 额定值
 
 ### 建议运行条件
+
 | 符号 | 描述                                       | 最小值        | 最大值     |
 | ------ | ------------------------------------------------- | ---------- | ------- | 
 |        |  整个电路板的保守温度极限值： |  -40 °C    | 85 °C   |
 
 ### 功耗
+
 | 符号          | 描述                         | 最小值 | 典型值 | 最大值 | 单位 |
 | --------------- | ----------------------------------- | --- | --- | --- | ---- |
 |   USB VCC       | USB 电源输入               |     | TBC |     |  mW  |
 |   VIN           | 来自 VIN 焊盘的输入                  |     | TBC |     |  mW  |
 
 ## 功能概述
+
 ### 方框图
+
 ![Arduino Nano 方框图](./assets/nano_block_diagram.png)
 
 ### 处理器
@@ -92,22 +98,28 @@ Arduino Nano 是 Nano 系列中首款嵌入式微控制器，具有最基本的�
 Arduino Nano v3.3 电路板的主处理器是高性能、低功耗的 8 位 ATmega328 微控制器，其时钟频率为 16 MHz。芯片支持 UART TTL (5V)、I2C (TWI) 和 SPI，能够通过串行通信接口连接外部设备。Arduino Nano 可通过 Arduino 软件进行编程，降低了新用户的入门门槛。最小尺寸的嵌入式硬件使其成为创客社区试验电路板友好型项目的最佳选择。
 
 ### 电源树
+
 ![Arduino Nano 电源树](./assets/nano_power_tree.png)
 
 Arduino Nano 可以通过 USB 端口或 VIN 供电。VIN 的输入电源由一个 LDO 进行调节，因此电源电压限制在 5V，使电路板在最佳状态下运行。另外还有一个稳压器，可将电压限制在 3.3V，为需要低电压的元件供电。
 
 ## 电路板操作
+
 ### 入门指南 - IDE
+
 如需在离线状态下对 Arduino® Nano 进行编程，则需要安装 Arduino® Desktop IDE **[1]** 若要将 Arduino Uno 连接到计算机，则需要使用 Micro-B USB 电缆。如 LED 指示灯所示，该电缆还可以为电路板供电。
 
 ### 入门指南 - Arduino Cloud Editor
+
 包括本电路板在内的所有 Arduino® 电路板都可以在 Arduino Cloud Editor **[2]**上开箱即用，只需安装一个简单的插件即可。
 Arduino Cloud Editor 是在线托管的，因此它将始终提供最新功能并支持所有电路板。接下来**[3]**开始在浏览器上编码并将程序上传到您的电路板上。
 
 ### 示例程序
+
 Arduino® 的示例程序可以在 Arduino® IDE 的“示例”菜单或 Arduino 网站 **[4]** 的“文档”部分找到
 
 ### 在线资源
+
 现在，您已经了解该电路板的基本功能，就可以通过查看 Arduino Project Hub **[5]**、Arduino® Library Reference **[6]** 和在线商店 **[7]** 上的精彩项目来探索它所提供的无限可能性；在这些项目中，您可以为电路板配备传感器、执行器等。
 
 ## 连接器引脚布局
@@ -115,6 +127,7 @@ Arduino® 的示例程序可以在 Arduino® IDE 的“示例”菜单或 Arduin
 ![Arduino Nano 电源树](./assets/nano_connector_pinout.png)
 
 ### 模拟
+
 | 引脚 | 功能 | 类型         | 描述             |
 | --- | -------- | ------------ | ----------------------- |
 | 1   | +3V3     | 电源        | 5V USB 电源            |
@@ -132,6 +145,7 @@ Arduino® 的示例程序可以在 Arduino® IDE 的“示例”菜单或 Arduin
 | 12  | VIN      | 电源        | 电压输入           |
 
 ### 数字
+
 | 引脚 | 功能 | 类型    | 描述             |
 | --- | -------- | ------- | ----------------------- |
 | 1   | D1/TX1   | 数字 | 数字输入 1/GPIO   |
@@ -152,6 +166,7 @@ Arduino® 的示例程序可以在 Arduino® IDE 的“示例”菜单或 Arduin
 | 16  | GND      | 电源   | 接地                  |
 
 ### ATmega328
+
 | 引脚 | 功能 | 类型         | 描述             |
 | --- | -------- | ------------ | ----------------------- |
 | 1   | PB0      | 内部     | 串行线调试       |
@@ -162,38 +177,17 @@ Arduino® 的示例程序可以在 Arduino® IDE 的“示例”菜单或 Arduin
 | 6   | PB5      | 内部     | 串行线调试       |
 
 ## 机械层信息
+
 ![Arduino Nano 机械尺寸](./assets/nano_mechanical_dimension.png)
 
 ## Certifications
 
-### Declaration of Conformity CE DoC (EU)
-
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA). 
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment. 
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed. 
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
-
 ### Conflict Minerals Declaration 
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas. 
 
 ### FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions: 
@@ -255,7 +249,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Online Store                           | https://store.arduino.cc/                                                                           |
 
 
-## Revision History
+## Change Log
 
 | **Date**   | **Revision** | **Changes**                           |
 | ---------- | ------------ | ------------------------------------- |
@@ -264,3 +258,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 25/04/2024 |       3      | Updated link to new Cloud Editor      |
 | 12/06/2025 |       4      | Updated power tree                    |
 | 20/10/2026 |       5      | Added note for Intended Use, and divided language |
+| 10/12/2026 |       6      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

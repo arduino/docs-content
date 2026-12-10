@@ -13,6 +13,7 @@ type: maker
 **Arduino® Nano** is an intelligent development board designed for building faster prototypes with the smallest dimension. Arduino Nano being the oldest member of the Nano family, provides enough interfaces for your breadboard-friendly applications. At the heart of the board is **ATmega328 microcontroller** clocked at a frequency of 16 MHz featuring more or less the same functionalities as the Arduino® Duemilanove. The board offers 20 digital input/output pins, 8 analog pins, and a mini-USB port.
 
 # Target Areas 
+
 Maker, Security, Environmental, Robotics and Control Systems
 
 **Product Intended Use**
@@ -22,6 +23,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Features
+
 - **ATmega328** Microcontroller
   - High-performance low-power 8-bit processor
   - Achieve up to 16 MIPS for 16 MHz clock frequency
@@ -52,7 +54,9 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 # Contents 
 
 ## The Board
+
 ### Application Examples
+
 Arduino Nano is the first embedded microcontroller in the Nano series with minimum functionalities, designed for mini projects from the maker community. With a large number of input/output pins gives the advantage of utilizing several serial communications like UART, SPI and I2C. The hardware is compatible with Arduino IDE, Arduino CLI and Cloud Editor.
 
 **Security**: The high-performance and low-power capabilities gives the chance to develop security based applications like access control systems using fingerprint sensors. The flexibility to interface sensors and external devices using serial communication has improved the scope of utility.
@@ -63,7 +67,6 @@ Arduino Nano is the first embedded microcontroller in the Nano series with minim
 
 ### Accessories
 
-
 ### Related Products
 
 - Arduino® Nano 33 BLE (SKU: ABX00030)
@@ -73,18 +76,22 @@ Arduino Nano is the first embedded microcontroller in the Nano series with minim
 ## Ratings
 
 ### Recommended Operating Conditions
+
 | Symbol | Description                                       | Min        | Max     |
 | ------ | ------------------------------------------------- | ---------- | ------- | 
 |        |  Conservative thermal limits for the whole board: |  -40 °C    | 85 °C   |
 
 ### Power Consumption
+
 | Symbol          | Description                         | Min | Typ | Max | Unit |
 | --------------- | ----------------------------------- | --- | --- | --- | ---- |
 |   USB VCC       | Input supply from USB               |     | TBC |     |  mW  |
 |   VIN           | Input from VIN pad                  |     | TBC |     |  mW  |
 
 ## Functional Overview
+
 ### Block Diagram
+
 ![Block Diagram of Arduino Nano](./assets/nano_block_diagram.png)
 
 ### Processor
@@ -92,23 +99,29 @@ Arduino Nano is the first embedded microcontroller in the Nano series with minim
 The primary processor in the Nano board is the high-performance and low-power 8-bit ATmega328 microcontroller that runs at a clock frequency of 16 MHz. The ability to interface external devices through serial communication supported by the chip with UART TTL (5V), I2C (TWI) and SPI. Nano can be programmed with Arduino software reducing the entry barriers for new users. Smallest dimension embedded hardware makes it a perfect choice for breadboard-friendly projects from the maker community.
 
 ### Power Tree
+
 ![Power Tree of Arduino Nano](./assets/nano_power_tree.png)
 
 The Nano can be powered by either the USB port or alternatively via VIN. The input supply of VIN is regulated by an LDO so the supply is limited to 5 V for the optimal functioning of the board. There is also another regulator which limits the voltage to 3.3V for powering the components with low voltage requirements.
 
 ## Board Operation
+
 ### Getting Started - IDE
+
 If you want to program your Nano while offline you need to install the Arduino Desktop IDE **[1]** To connect the Nano to your computer, you’ll need a Micro-B USB cable. This also provides power to the board, as indicated by the LED.
 
 ### Getting Started - Arduino Cloud Editor
+
 All Arduino boards, including this one, work out-of-the-box on the Arduino Cloud Editor **[2]**, by just installing a simple plugin.
 
 The Arduino Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow **[3]** to start coding on the browser and upload your sketches onto your board.
 
 ### Sample Sketches
+
 Sample sketches for the board can be found either in the “Examples” menu in the Arduino IDE or in Arduino Documentation **[4]**.
 
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on Arduino Project Hub **[5]**, the Arduino Library Reference **[6]** and the online store **[7]** where you will be able to complement your board with sensors, actuators and more.
 
 ## Connector Pinouts
@@ -116,6 +129,7 @@ Now that you have gone through the basics of what you can do with the board you 
 ![Power Tree of Arduino Nano](./assets/nano_connector_pinout.png)
 
 ### Analog
+
 | Pin | Function | Type         | Description             |
 | --- | -------- | ------------ | ----------------------- |
 | 1   | +3V3     | Power        | 5V USB Power            |
@@ -133,6 +147,7 @@ Now that you have gone through the basics of what you can do with the board you 
 | 12  | VIN      | Power        | Voltage Input           |
 
 ### Digital
+
 | Pin | Function | Type    | Description             |
 | --- | -------- | ------- | ----------------------- |
 | 1   | D1/TX1   | Digital | Digital Input 1 /GPIO   |
@@ -153,6 +168,7 @@ Now that you have gone through the basics of what you can do with the board you 
 | 16  | GND      | Power   | Ground                  |
 
 ### ATmega328
+
 | Pin | Function | Type         | Description             |
 | --- | -------- | ------------ | ----------------------- |
 | 1   | PB0      | Internal     | Serial Wire Debug       |
@@ -163,38 +179,17 @@ Now that you have gone through the basics of what you can do with the board you 
 | 6   | PB5      | Internal     | Serial Wire Debug       |
 
 ## Mechanical Information
+
 ![Mechanical dimensions of Arduino Nano](./assets/nano_mechanical_dimension.png)
 
 ## Certifications
 
-### Declaration of Conformity CE DoC (EU)
-
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA). 
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment. 
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed. 
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
-
 ### Conflict Minerals Declaration 
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas. 
 
 ### FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions: 
@@ -256,7 +251,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Online Store                           | https://store.arduino.cc/                                                                           |
 
 
-## Revision History
+## Change Log
 
 | **Date**   | **Revision** | **Changes**                           |
 | ---------- | ------------ | ------------------------------------- |
@@ -265,3 +260,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 25/04/2024 | 3            | Updated link to new Cloud Editor      |
 | 12/06/2025 | 4            | Updated power tree                    |
 | 20/10/2026 |       5      | Added note for Intended Use, and divided language |
+| 10/12/2026 |       6      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
