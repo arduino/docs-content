@@ -395,9 +395,12 @@ Dedicated MP5077GG-Z load switches, mostly under SOM GPIO control, gate the M.2 
 
 <Alert type="info">
 
-**Note:** While setting up the board, power it with the 65 W DC power supply before connecting it to your computer with the USB-C cable. Do not connect the board to your computer with the USB-C cable before the 65 W DC power supply is connected.
+**Note:** While setting up the board, power it with the Arduino USB-C Power Supply (65W) through the barrel jack before connecting it to your computer with the USB-C cable:
 
-Establishing a stable DC input first reduces the risk of resets during the boot sequence caused by brief undervoltage events, which can look like fault conditions.
+1. Connect the power supply's DC barrel plug to the board, then connect the power supply to the AC outlet. Do not do the reverse.
+2. Wait a few seconds, then connect the board to your computer with the USB-C cable.
+
+Establishing a stable DC input first reduces the risk of resets during the boot sequence caused by brief undervoltage events, which can look like fault conditions or cause issues when flashing the Linux image.
 
 </Alert>
 

@@ -980,7 +980,12 @@ Apps use **Bridge** to exchange data between the Linux side and the microcontrol
 
 >📝 **Note:** In **PC Hosted** mode, a USB data connection is required for first-time setup. Afterward, you can use the **Network** target over LAN (SSH).
 
->📝 **Note:** While setting up the board, power it with the 65 W DC power supply before connecting it to your computer with the USB-C cable. Do not connect the board to your computer with the USB-C cable before the 65 W DC power supply is connected. Establishing a stable DC input first reduces the risk of resets during the boot sequence caused by brief undervoltage events, which can look like fault conditions.
+>📝 **Note:** While setting up the board, power it with the Arduino USB-C Power Supply (65W) through the barrel jack before connecting it to your computer with the USB-C cable:
+>
+>1. Connect the power supply's DC barrel plug to the board, then connect the power supply to the AC outlet. Do not do the reverse.
+>2. Wait a few seconds, then connect the board to your computer with the USB-C cable.
+>
+> Establishing a stable DC input first reduces the risk of resets during the boot sequence caused by brief undervoltage events, which can look like fault conditions or cause issues when flashing the Linux image.
 
 In **Single-Board Computer** mode, no USB data link is needed, power the board and use the **Network** target once it joins your network. USB peripherals (keyboard, mouse, USB camera, microphone) can be connected directly to the onboard USB-A ports. When DisplayPort Alt-Mode is active on the USB-C port, USB data speed is reduced.
 
