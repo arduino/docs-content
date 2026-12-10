@@ -1403,7 +1403,7 @@ Les dispositifs ne doivent pas être utilisés pour commander des systèmes d'a�
 |  4  | ライブラリリファレンス       | [https://docs.arduino.cc/libraries/](https://docs.arduino.cc/libraries/)                   |
 |  5  | Arduinoストア           | [https://store.arduino.cc/](https://store.arduino.cc/)                                     |
 
-# ドキュメントの改訂履歴
+# ドキュメントの改訂履歴 <!--Update to 'Change Log'-->
 
 | **日付**   | **改訂版** | **変更点**   |
 | :--------: | :----------: | ------------- |

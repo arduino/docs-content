@@ -1401,7 +1401,7 @@ Los términos «HDMI», «HDMI High-Definition Multimedia Interface», la imagen
 |  5  | Tienda de Arduino          | [https://store.arduino.cc/](https://store.arduino.cc/)                                     |
 |  6  | Compliance Documents    | [https://docs.arduino.cc/certifications/](https://docs.arduino.cc/certifications/)         |
 
-# Historial de revisiones del documento
+# Historial de revisiones del documento <!--Update to 'Change Log'-->
 
 | **Fecha**  | **Revisión** | **Cambios**         |
 | :--------: | :----------: | ------------- |

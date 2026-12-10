@@ -1401,7 +1401,7 @@ I termini HDMI, HDMI High-Definition Multimedia Interface, l’immagine commerci
 |  5  | Negozio Arduino           | [https://store.arduino.cc/](https://store.arduino.cc/)                                     |
 |  6  | Compliance Documents    | [https://docs.arduino.cc/certifications/](https://docs.arduino.cc/certifications/)         |
 
-# Cronologia delle revisioni del documento
+# Cronologia delle revisioni del documento <!--Update to 'Change Log'-->
 
 | **Data**   | **Revisione** | **Modifiche**   |
 | :--------: | :----------: | ------------- |
