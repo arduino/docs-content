@@ -980,6 +980,8 @@ Apps use **Bridge** to exchange data between the Linux side and the microcontrol
 
 >📝 **Note:** In **PC Hosted** mode, a USB data connection is required for first-time setup. Afterward, you can use the **Network** target over LAN (SSH).
 
+>📝 **Note:** While setting up the board, power it with the 65 W DC power supply before connecting it to your computer with the USB-C cable. Do not connect the board to your computer with the USB-C cable before the 65 W DC power supply is connected. Establishing a stable DC input first reduces the risk of resets during the boot sequence caused by brief undervoltage events, which can look like fault conditions.
+
 In **Single-Board Computer** mode, no USB data link is needed, power the board and use the **Network** target once it joins your network. USB peripherals (keyboard, mouse, USB camera, microphone) can be connected directly to the onboard USB-A ports. When DisplayPort Alt-Mode is active on the USB-C port, USB data speed is reduced.
 
 For full setup instructions, initial configuration and first-use guidance, refer to the [VENTUNO Q User Manual](https://docs.arduino.cc/tutorials/ventuno-q/user-manual/).
@@ -1404,14 +1406,15 @@ The terms HDMI, HDMI High-Definition Multimedia Interface, HDMI trade dress and 
 |  5  | Arduino Store           | [https://store.arduino.cc/](https://store.arduino.cc/)                                     |
 |  6  | Compliance Documents    | [https://docs.arduino.cc/certifications/](https://docs.arduino.cc/certifications/)         |
 
-# Document Revision History
+# Change Log
 
-| **Date**   | **Revision** | **Changes**   |
-| :--------: | :----------: | ------------- |
-| 25/08/2026 |      1       | First release |
-| 28/08/2026 |      2       | Updated Certifications |
-| 31/08/2026 |      3       | Adding 6 GHz to Safety Information |
-| 29/09/2026 |      4       | Updating values for inputs |
-| 20/10/2026 |       5      | Added note for Intended Use |
-| 30/10/2026 |       6      | Added link to Compliance Page, and a note about Intended Use |
-| 09/12/2026 |      7       | Updated ESD Warning |
+|  **Date**  | **Revision** | **Changes**                                                  |
+|:----------:|:------------:|--------------------------------------------------------------|
+| 25/08/2026 |      1       | First release                                                |
+| 28/08/2026 |      2       | Updated Certifications                                       |
+| 31/08/2026 |      3       | Adding 6 GHz to Safety Information                           |
+| 29/09/2026 |      4       | Updating values for inputs                                   |
+| 20/10/2026 |      5       | Added note for Intended Use                                  |
+| 30/10/2026 |      6       | Added link to Compliance Page, and a note about Intended Use |
+| 09/12/2026 |      7       | Updated ESD Warning                                          |
+| 10/12/2026 |      8       | Added power-up order note, renamed section to Change Log     |
