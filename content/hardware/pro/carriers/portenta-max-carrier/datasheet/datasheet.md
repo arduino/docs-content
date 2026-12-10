@@ -14,6 +14,7 @@ author: Ali Jahangiri
 Enable edge AI for high performance industrial, building automation and robotics applications with the Portenta Max Carrier. The Portenta Max Carrier transforms the Arduino® Portenta family into a standardized industrial platform, ready for use as a single board computer or as a reference design. The Portenta Max Carrier provides easy access to the onboard peripherals of the Arduino® Portenta X8 including Gigabit Ethernet, microSD and PCIe. This board further augments the capabilities of the Portenta X8 with Fieldbus, LoRa®, 4G, Cat-M1 and NB-IoT connectivity providing a platform for Industry 4.0. 
 
 # Target areas:
+
 Industry 4.0, prototyping, robotics, data logging 
 
 **Product Intended Use**
@@ -23,6 +24,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Features
+
 **Note**: This board needs the Portenta X8 for full functionality. Not all features are available with the Arduino® Portenta H7.  
 
 *   **High Density connectors compatible with Portenta family**
@@ -50,7 +52,9 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 # Contents
 
 ## The Board
+
 ### Application Examples
+
 The Portenta Max Carrier provides the user with almost limitless possibilities to create edge computing applications. Together with the Portenta X8, there is a wide range of application options.
 
 **Industrial IoT:** The Portenta Max Carrier enables connectivity between the Portenta boards and Fieldbus (MODBUS/CAN bus). Join the Industry 4.0 bandwagon with edge computing and a range of connectivity options to increase the revenue on your specific application. Remotely control machinery through the Arduino Cloud or your own choice of third-party services without concern for vendor lock-in and identify process bottlenecks with continuous flow monitoring. The low power consumption and integrated Li-ion battery power management ensure reliable operation even in the face of external power failures.
@@ -60,6 +64,7 @@ The Portenta Max Carrier provides the user with almost limitless possibilities t
 **Reference Design:** The Portenta Max Carrier is a great reference design for developing your own custom products around the Portenta ecosystem that conforms to the industry standard specifications. Arduino Pro also provides full development, production and operation support to develop solutions tailored to your business needs.
 
 ### Accessories (Not Included)
+
 *   LoRa® antenna (e.g. ANT-8/9-IPW1-SMA)
 *   Cellular LTE / CAT.M1 / NB-IoT antenna (e.g. ANT-5GW-SPS1-2)
 *   Mini PCIe expansion boards
@@ -68,12 +73,14 @@ The Portenta Max Carrier provides the user with almost limitless possibilities t
 *   microSD card
 
 ### Related Products
+
 *   Portenta H7 (Partial support)
 *   Portenta X8
 
 ## Ratings
 
 ### Recommended Operating Conditions
+
 | Symbol                | Description               | Min | Typ | Max  | Unit |
 | --------------------- | ------------------------- | --- | --- | ---- | ---- |
 | T                     | Thermal limits *(1)*      | -20 | 25  | 85   | °C   |
@@ -87,9 +94,11 @@ The Portenta Max Carrier provides the user with almost limitless possibilities t
 ## Functional Overview
 
 ### Block Diagram
+
 ![Block Diagram](assets/maxCarrierBlockDiagram.svg)
 
 ### Board Topology 
+
 ![Board topology](assets/maxCarrierDesignators.png)
 
 | **Ref.** | **Description**                                        | **Ref.**       | **Description**                                      |
@@ -119,9 +128,11 @@ The Portenta Max Carrier provides the user with almost limitless possibilities t
 | PB1      | PTS820J25KSMTRLFS Power On Button                      | PB2            | PTS820J25KSMTRLFS Reset Button                       |
 
 ### Debugger 
+
 Debugging capabilities are integrated directly into the Portenta Max Carrier and are accessible via microUSB (J10). The J-link debugger is compatible with the Segger® J-Link OB and Blackmagic probes, driven by the STM32F405RGT6 controller (U15). In addition to providing access to the Portenta board JTAG ports, different sniffer channels for I2C, CAN and UART lines.  The debugger firmware can be updated via SWD on CN3. Additionally, headers for debugging the LoRa® are accessible via CN2 with SWD.
 
 ### Audio
+
 The Portenta Max Carrier enables connection connections to analog audio channels. This is done through the low power CS42L52 stereo CODEC providing ADC/DAC between analog signals and the I2S protocol. An internal Class D amplifier eliminates the need for external audio amplification circuitry. Configuration of the CS42L52 is achieved over I2C. The CS42L52 IC operates over the 1V8 rail.
 
 There are four analog audio interfaces accessible on the Portenta Max Carrier:
@@ -134,42 +145,52 @@ There are four analog audio interfaces accessible on the Portenta Max Carrier:
 **Note:** Audio not supported with the Portenta H7.
 
 ### Cell Modem 
+
 The SARA-R412M-02B (U1) is a multi-region modem capable of connecting to 2G/Cat-M1/NBIoT networks worldwide. A dedicated SMA connector (J3) allows for an external antenna. The chip operates over the 1V8 power line. A microSIM slot is available (SIM1). SN74LVC1T45 bidirectional logic level shifters (U8, U20, U21, U22) act as middleware for connecting to 3V3 serial connections. The chip is powered by 3V8 and an internal regulator provides 1V8 that is used for the SIM card and the I/O. The corresponding SIM card slot for the cell modem is on the top side of the board, directly adjacent to the module.
 
 >  (2) Functionality dependent upon connected Portenta board. Check the respective datasheet.
 
 ### LoRa® Module
+
 The Portenta Max Carrier provides long range wireless connectivity for low bandwidth applications with the on-board Murata CMWX1ZZABZ-078 LoRa® transceiver module (U23). This module operates on 3V3. A dedicated SMA connector (J9) allows for an external antenna. Serial wire debug (SWD) headers are accessible via CN2.
 
 ### Mini PCIe 
+
 The Portenta Max Carrier includes one female mini PCI Express card slot (J8). The connector is right angled and the board includes 2 removable standoffs for external module support. To use the spacer, add the plastic spacer on the top side of the board then attach the M2.5 screw from the back together with the washer. The Max Carrier supports two different Mini PCIe sizes. Pins 8, 10, 12 and 14 are reserved for UIM (in this case SIM).
 
 **Note:** USB, I2C and SIM functionality over PCIe is available only for the X8. Full PCIe functionality not provided at this time.
 
 ### USB
+
 The Portenta Max Carrier also includes a USB 2.0 Hi-Speed Hub controller based on the USB2514B/M2 (U3) that manages the 2 USB devices from the USB type A connector (J15) plus the LoRa® (U23) and PCIe (J8) modules. J15 is protected by a NCP383LMUAJAATXG (U7) power switch and current limiter. 
 
 ### Ethernet 
+
 The Gigabit Ethernet physical interface (J17) is directly connected to the high density connector to the Portenta board. The connector includes an activity LED indication (orange) and speed indication (green).
 
 **Note:** Gigabit Ethernet functionality is only supported on the Portenta X8.
 
 ### Serial Transceiver 
+
 The Portenta Max Carrier includes a multi-protocol transceiver supporting RS-232, RS-485, and RS-422 serial standards (configurable) based on the SP335 IC. It is connected to a 6P6C Connector (RJ11, RJ12, RJ14, RJ25).
 
 Default configuration:
+
 *   Full Duplex
 *   232 protocol
 *   No data rate limit
 *   Enabled
 
 ### CAN Transceiver
+
 The Portenta Max Carrier includes a high speed CAN transceiver based on the TJA1049T/3J IC. It is connected to a 4P4C connector (RJ9, RJ10, RJ22).
 
 ### Micro SD Card Slot
+
 The on board Micro SD card can be used for data logging operations.
 
 ### Features Supported By Portenta Boards
+
 The supported features depend upon your choice of Portenta board used together with the Portenta Max Carrier.
 
 | Function                 | Portenta H7 Support | Portenta X8 Support | Notes                                                                   |
@@ -191,6 +212,7 @@ The supported features depend upon your choice of Portenta board used together w
 
 
 ### Power Tree
+
 ![Power tree](assets/maxCarrierPowerTree.svg)
 
 The Portenta Max Carrier can either be powered through the power jack (X1) or a 18650 Li-ion/LiPo battery (J16, J18). The battery is charged while the minimum input voltage to X1 is met. The MPM3550EGLE (U6) provides a +5V rail to power the peripherals. This IC also provides power to the BQ24195RGET IC (U11) that manages the Li-ion battery and boosts the voltage to +5V. U11 also determines the battery status. 
@@ -204,10 +226,13 @@ The debugger circuitry has a dedicated power supply AP2112K (U14) that runs off 
 Voltage range and max current are provided as a general guideline only. Consult converter datasheet for specific details.
 
 ## Board Operation
+
 **Note:** This board is intended to operate together with Portenta X8 (see section 1.4 Solution Overview). For more information see Portenta X8 datasheet 
 
 ## Connector Pinouts
+
 ### LoRa® Header (CN2)
+
 | Pin | **Function** | **Type** | **Description**        |
 | --- | ------------ | -------- | ---------------------- |
 | 1   | +3V3         | Power    | +3V3 Power Rail        |
@@ -222,6 +247,7 @@ Voltage range and max current are provided as a general guideline only. Consult 
 | 10  | LORA_RST     | Digital  | LoRa® module reset pin |
 
 ### Debug Header (CN3)
+
 | Pin | **Function** | **Type** | **Description** |
 | --- | ------------ | -------- | --------------- |
 | 1   | 3V3_BDG      | Power    | +3V3 Power Rail |
@@ -236,6 +262,7 @@ Voltage range and max current are provided as a general guideline only. Consult 
 | 10  | RST          | Digital  | Reset pin       |
 
 ### JTAG Header (CN1)
+
 | Pin | **Function** | **Type** | **Description**        |
 | --- | ------------ | -------- | ---------------------- |
 | 1   | +3V3         | Power    | +3V3 Power Rail        |
@@ -250,6 +277,7 @@ Voltage range and max current are provided as a general guideline only. Consult 
 | 10  | JTAG_RST     | Digital  | JTAG Reset Line        |
 
 ### USB DBG0 (J10) 
+
 | Pin | **Function** | **Type**     | **Description**         |
 | --- | ------------ | ------------ | ----------------------- |
 | 1   | VBUS         | Power        | Connected to +5V_DBG    |
@@ -259,6 +287,7 @@ Voltage range and max current are provided as a general guideline only. Consult 
 | 5   | GND          | Power        | Ground                  |
 
 ### Speaker Connector (J20)
+
 | Pin | **Function** | **Type** | **Description**             |
 | --- | ------------ | -------- | --------------------------- |
 | 1   | SPK_OUTA+    | Analog   | Speaker A Positive Terminal |
@@ -267,6 +296,7 @@ Voltage range and max current are provided as a general guideline only. Consult 
 | 4   | SPK_OUTB-    | Analog   | Speaker B Negative Terminal |
 
 ### Header Connector (J5)
+
 | Pin | **Function** | **Type** | **Description**                   |
 | --- | ------------ | -------- | --------------------------------- |
 | 1   | +3V3         | Power    | +3V3 Power Rail                   |
@@ -311,6 +341,7 @@ Voltage range and max current are provided as a general guideline only. Consult 
 | 40  | CAN1_RX      | Digital  | CAN Receive Line                  |
 
 ### MicroSD Module
+
 | Pin | **Function** | **Type** | **Description**                             |
 | --- | ------------ | -------- | ------------------------------------------- |
 | 1   | DATA2        | Digital  | Data bit 2                                  |
@@ -327,6 +358,7 @@ Voltage range and max current are provided as a general guideline only. Consult 
 | G3  | GND          | Power    | Ground                                      |
 
 ### 4P4C CAN Connector (J7)
+
 | Pin | **Function** | **Type**     | **Description**              |
 | --- | ------------ | ------------ | ---------------------------- |
 | 1   | +5V          | Power        | +5V (fused)                  |
@@ -335,6 +367,7 @@ Voltage range and max current are provided as a general guideline only. Consult 
 | 4   | GND          | Power        | Ground                       |
 
 ### 6P6C Serial Connector (J6)
+
 Note: Functions of pins 2-5 are dependent upon the configured protocol for the SP335
 
 | Pin | **Function** | **Type** | **Description** |
@@ -348,6 +381,7 @@ Note: Functions of pins 2-5 are dependent upon the configured protocol for the S
 
 
 ### PCIe Connector
+
 **Note:** Only USB, I2C and USIM is available. PCIe functionality is reserved for future use and is not supported at this time
 
 | Pin | **Function** | **Type**     | **Description**                         |
@@ -408,43 +442,27 @@ Note: Functions of pins 2-5 are dependent upon the configured protocol for the S
 <div style="break-after:page"></div>
 
 ## Mechanical Information
+
 ### Board Outline
+
 ![Board outline](assets/maxCarrierBoardOutline.png)
 
 ### Mounting Holes
+
 ![Mounting holes](assets/maxCarrierBoardOutlineHoles.png)
 
 ### Connector Positions
+
 ![Connectors outline](assets/maxCarrierConnectors.png)
 
 ## Certifications
-### Declaration of Conformity CE DoC (EU)
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA). 
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment. 
-
-| Substance                              | **Maximum limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed. 
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration 
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas. 
 
 ## FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions: 
@@ -491,11 +509,13 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 2.4 GHz, 40 channels | TBC                  |
 
 ## Company Information
+
 | Company name    | Arduino SRL                                  |
 | --------------- | -------------------------------------------- |
 | Company Address | Via Andrea Appiani 25, 20900 Monza MB, Italy |
 
 ## Reference Documentation
+
 | Reference                    | **Link**                                                                        |
 |------------------------------|---------------------------------------------------------------------------------|
 | Arduino IDE (Desktop)        | https://www.arduino.cc/en/Main/Software                                         |
@@ -506,7 +526,8 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Online Store                 | https://store.arduino.cc/                                                       |
 | Arduino Max Carrier Docs     | https://docs.arduino.cc/hardware/portenta-max-carrier                           |
 
-## Revision History
+## Change Log
+
 | Date       | **Revision** | **Changes**                               |
 |------------|--------------|-------------------------------------------|
 | 10/05/2022 | 1            | First Release                             |
@@ -514,4 +535,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 03/09/2024 | 3            | Cloud Editor updated from Web Editor      |
 | 28/02/2025 | 4            | General information and trademark revision |
 | 20/10/2026 |       5      | Added note for Intended Use |
-
+| 10/12/2026 |       6      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
