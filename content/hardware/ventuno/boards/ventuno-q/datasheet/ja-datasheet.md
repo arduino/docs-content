@@ -1182,7 +1182,9 @@ Håll ett minsta avstånd på 20 cm mellan enheten och användaren under drift.
 
 ## ESD Warning
 
-This product is a development board that contains ESD-sensitive components. Appropriate anti-static precautions should be taken when handling the device. Avoid touching exposed connectors, pins, or circuitry. Where a heatsink is installed, handle the board by the heatsink to minimise the risk of electrostatic discharge damage. Improper handling or exposure to electrostatic discharge may result in permanent damage to the product.
+**Proper Handling of the Device – Electrostatic Discharge (ESD) Damage**
+
+This product is a development board that contains ESD-sensitive components. Improper handling or exposure to electrostatic discharge may cause permanent damage to the product. To prevent damage to the product, use appropriate anti-static precautions when handling the device. Where a heatsink is installed, handle the board by the heatsink to minimize the risk of ESD damage to the product.
 
 ## Antenna Use and Compliance
 
@@ -1411,3 +1413,4 @@ Les dispositifs ne doivent pas être utilisés pour commander des systèmes d'a�
 | 2026年8月28日 |      2       | 認証情報の更新 |
 | 2026年8月31日 |      3       | 安全情報に6 GHzを追加 |
 | 2026年9月25日 |      4       | 入力値の更新 |
+| 10/12/2026 |      5       | Updated ESD Warning |
