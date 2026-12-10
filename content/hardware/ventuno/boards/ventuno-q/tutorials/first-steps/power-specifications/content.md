@@ -393,6 +393,17 @@ Dedicated MP5077GG-Z load switches, mostly under SOM GPIO control, gate the M.2 
 
 </Alert>
 
+<Alert type="info">
+
+**Note:** While setting up the board, power it with the Arduino USB-C Power Supply (65W) through the barrel jack before connecting it to your computer with the USB-C cable:
+
+1. Connect the power supply's DC barrel plug to the board, then connect the power supply to the AC outlet. Do not do the reverse.
+2. Wait a few seconds, then connect the board to your computer with the USB-C cable.
+
+Establishing a stable DC input first reduces the risk of resets during the boot sequence caused by brief undervoltage events, which can look like fault conditions or cause issues when flashing the Linux image.
+
+</Alert>
+
 ## Conclusion
 
 In this tutorial, you learned how the VENTUNO Q takes power from USB-C® PD (9-20 V) or DC inputs via the barrel jack and screw terminal (both 7-24 V), how all input paths are TVS-protected and routed through a power-OR switching stage into the buck converters, and how the `+3V3`, `+5V`, `+1V8`, `+1V1` and `+1.28V` rails are each supplied and what they power.
