@@ -14,6 +14,7 @@ author: Pedro Sousa Lima
 The Modulino® Distance, featuring the **VL53L4CDV0DH/1** time-of-flight sensor, provides accurate distance measurements in a compact, easy-to-use form factor. Ideal for proximity detection, obstacle avoidance, and various smart sensing applications.
 
 # Target Areas
+
 Maker, beginner, education
 
 **Product Intended Use**
@@ -25,6 +26,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 # Contents
 
 ## Application Examples
+
 - **Robotics Navigation**
   Detect objects or obstacles up to about 1200 mm away, enabling mobile robots to sense and avoid collisions.
 
@@ -37,6 +39,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 <div style="page-break-after: always;"></div>
 
 ## Features
+
 - Uses the **VL53L4CDV0DH/1** sensor for precise **time-of-flight** distance measurements (0–1200 mm).
 - **I2C (Qwiic)** interface for solder-free integration; operates at **3.3 V**.
 - **Additional GPIO1** pin for interrupt signaling, **XSHUT** pin for power saving or reset.
@@ -50,6 +53,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 
 
 ## Related Products
+
 - **SKU: ASX00027** – [Arduino® Sensor Kit](https://store.arduino.cc/products/arduino-sensor-kit)
 - **SKU: K000007** – [Arduino® Starter Kit](https://store.arduino.cc/products/arduino-starter-kit-multi-language)  
 - **SKU: AKX00026** – [Arduino® Oplà IoT Kit](https://store.arduino.cc/products/opla-iot-kit)
@@ -57,28 +61,34 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 ## Rating
 
 ### Recommended Operating Conditions
+
 - **Sensor supply range:** 2.6 V – 3.5 V
 - **Powered at 3.3 V** through the Qwiic interface (in accordance with the Qwiic standard)
 - **Operating temperature:** –40 °C to +85 °C
 
 **Typical current consumption:**
+
 - ~40 mA peak (active ranging)
 - ~24 mA during active measurement, ~4 mA I2C idle
 
 ## Power Tree
+
 The power tree for the Modulino® node can be consulted below:
 
 ![Modulino® Distance Power Tree](assets/Modulino_Distance_Power_Tree.png)
 
 ## Block Diagram
+
 This module is designed to be placed on an I2C bus, allowing the on-board VL53L4CDV0DH/1 sensor to communicate with a host microcontroller via I2C.
 
 ![Modulino® Distance block diagram](assets/BlockDiagramDistance.png)
 
 ## Functional Overview
+
 The Modulino® Distance node uses a **time-of-flight** measuring principle to detect objects from 0 to ~1200 mm. It communicates via I2C (through the Qwiic connector at 3.3 V). **GPIO1** can signal an interrupt when a threshold is reached or measurement is ready, while **XSHUT** can place the sensor in shutdown mode to save power.
 
 ### Technical Specifications
+
 | **Specification**       | **Details**                                      |
 | ----------------------- | ------------------------------------------------ |
 | **Sensor**              | VL53L4CDV0DH/1                                   |
@@ -92,6 +102,7 @@ The Modulino® Distance node uses a **time-of-flight** measuring principle to de
 ### Pinout
 
 **Qwiic / I2C (1×4 Header)**  
+
 | **Pin** | **Function**            |
 | ------- | ----------------------- |
 | GND     | Ground                 |
@@ -102,6 +113,7 @@ The Modulino® Distance node uses a **time-of-flight** measuring principle to de
 These pads and the Qwiic connectors share the same I2C bus. You can optionally solder header pins here.
 
 **Additional 1×4 Header (Distance Sensor Signals)**  
+
 | **Pin** | **Function**                         |
 | ------- | ------------------------------------ |
 | GND   | Ground         |
@@ -114,10 +126,12 @@ These pads and the Qwiic connectors share the same I2C bus. You can optionally s
 ![Pinout Overview](assets/DistancePinouts.png)
 
 ### Power Specifications
+
 - **Nominal operating voltage:** 3.3 V via Qwiic
 - **Sensor voltage range:** 2.6 V–3.5 V
 
 ### Mechanical Information
+
 ![Modulino® Distance Mechanical Information](assets/DistanceMec.png)
 
 - Board dimensions: 41 mm × 25.36 mm
@@ -126,6 +140,7 @@ These pads and the Qwiic connectors share the same I2C bus. You can optionally s
   - Hole spacing: 16 mm vertically, 32 mm horizontally
 
 ### I2C Address Reference
+
 | **Board Silk Name** | **Sensor**       | **Modulino® I2C Address (HEX)** | **Editable Addresses (HEX)**              | **Hardware I2C Address (HEX)** |
 |---------------------|------------------|--------------------------------|-------------------------------------------|--------------------------------|
 | MODULINO DISTANCE   | VL53L4CDV0DH/1   | 0x29                           | Any custom address (via software config.) | 0x29                           |
@@ -133,9 +148,11 @@ These pads and the Qwiic connectors share the same I2C bus. You can optionally s
 **Note:** The default address is **0x29**. Multiple units of the same sensor may require address reconfiguration in software to avoid collisions.
 
 ## Device Operation
+
 The Modulino® Distance node operates as an I2C target device on the Qwiic bus. A host microcontroller can read distance values, set thresholds, or configure measurement timing. If using multiple distance sensors, you may need to set unique addresses or toggle XSHUT lines.
 
 ### Getting Started
+
 Use any standard Arduino or microcontroller environment at 3.3 V. Library support for the VL53 series sensors can simplify reading distance measurements. Ensure the sensor’s field of view is unobstructed for accurate results.
 
 # Certifications
@@ -151,31 +168,6 @@ Use any standard Arduino or microcontroller environment at 3.3 V. Library supp
 |        RoHS       |     Yes    |
 |       REACH       |     Yes    |
 |        WEEE       |     Yes    |
-
-## Declaration of Conformity CE DoC (EU)
-
-<p style="text-align: justify;">We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).</p>
-
-## Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-
-<p style="text-align: justify;">Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.</p>
-
-| Substance                              | **Maximum limit (ppm)** |
-|----------------------------------------|-------------------------|
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl) phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions: No exemptions are claimed.
-
-<p style="text-align: justify;">Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.</p>
 
 ## FCC WARNING
 
@@ -204,6 +196,7 @@ This product contains a laser emitter and corresponding drive circuitry. The las
 Do not increase the laser output power by any means. Do not use any optics to focus the laser beam.
 
 **Caution:**  
+
 Use of controls or adjustments, or performance of procedures other than those specified herein may result in hazardous radiation exposure.
 
 ![](assets/classOneLaserProduct_40.png)
@@ -227,7 +220,8 @@ Use of controls or adjustments, or performance of procedures other than those sp
 | Library Reference         | [https://github.com/arduino-libraries/](https://github.com/arduino-libraries/)                                                                                                                 |
 | Online Store              | [https://store.arduino.cc/](https://store.arduino.cc/)                                                                                                                      |
 
-# Revision History
+# Change Log
+
 | **Date**   | **Revision** | **Changes**                       |
 | ---------- | ------------ | --------------------------------- |
 | 14/05/2025 | 1            | First release                     |
@@ -236,5 +230,4 @@ Use of controls or adjustments, or performance of procedures other than those sp
 | 01/07/2025 | 4            | Certification                     |
 | 07/07/2025 | 5            | Add laser safety section          |
 | 20/10/2026 |       6      | Added note for Intended Use |
-
-
+| 10/12/2026 |       7      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
