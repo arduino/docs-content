@@ -25,6 +25,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # CONTENTS
+
 ## Application Examples
 
 <p style="text-align: justify;">The Arduino Portenta Proto Kit VE (Vision Environment) is not just a prototyping platform; it is a powerful toolkit for developing real-time vision-based applications in industrial automation, quality inspection and machine vision. With onboard AI processing capabilities and seamless Cloud connectivity, the kit enables efficient image recognition, object detection and automation workflows. Discover how the Portenta Proto Kit VE can accelerate innovation through the following application examples:</p>
@@ -44,6 +45,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
   - <p style="text-align: justify;"><strong>Driver assistance and safety</strong>: Integrate object detection models to monitor driver behavior, detect obstacles and improve road safety through real-time alerts.</p>
 
 ## Features
+
 ### Kit Contents
 
 <p style="text-align: justify;">The Arduino Portenta Proto Kit VE includes all the hardware components necessary to prototype vision-based applications effectively. Below is the list of included items and its main features and specifications:</p>
@@ -410,7 +412,7 @@ The figures below show the main dimensions of the kit in a stacked configuration
 |    12   | Portenta Mid Carrier Proto Shield Documentation | https://docs.arduino.cc/hardware/portenta-mid-carrier-proto-shield/ |
 |    13   | Arduino Pro 4G Module Documentation             | https://docs.arduino.cc/hardware/pro-4g-module/                     |
 
-## Document Revision History
+## Change Log
 
 |  **Date**  | **Revision** |                      **Changes**                     |
 |:----------:|:------------:|:----------------------------------------------------:|

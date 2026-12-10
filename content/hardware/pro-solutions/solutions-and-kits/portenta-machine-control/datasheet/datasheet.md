@@ -14,6 +14,7 @@ author: Julián Caro Linares
 The Arduino® Portenta Machine Control is powered with a 24V DC power supply and provides several input/output digital and analog pins. This makes the board capable of driving high-power relays, sampling analog signals and measuring temperature with different probes.
 
 # Target Areas
+
 Industry 4.0, system integrators
 
 **Product Intended Use**
@@ -23,6 +24,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Features
+
 - **STM32H747XI dual Cortex® Microcontroller**
   - Arm® Cortex®-M7 core at up to 480 MHz + Arm® 32-bit Cortex®-M4 core at up to 240 MHz
   - 2 MB of Flash Memory with read-while-write support
@@ -83,8 +85,11 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 ***Note: ESD protection on all inputs/outputs***
 
 # Contents
+
 ## The Board
+
 ### Application Examples
+
 - **Food processing:** The Portenta Machine Control is the perfect solution to meet your food processing needs by providing control to your lab and industrial operation's demands across the beverage, drying, and fermentation fields. Access professional support from Arduino or take advantage of the community support to reduce your time-to-market. With the Portenta Machine Control, you will have real-time information about the status of your process being able to improve the yield and minimize waste by adjusting the food processing parameters using edge computing.
 
 - **Glass bottle manufacturing:** Make use of the fast-edge computing capabilities of the Portenta range for minimal latency control of industrial components used in glass bottle manufacturing. Ensure the consistency of glass bottles created while simultaneously increasing the overall equipment effectiveness and increasing the generated revenue. Make use of custom thermal control algorithms to ensure optimum annealing processes with minimal resource consumption. All while increasing the bottles per minute ratio (BPM).
@@ -92,6 +97,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 - **Packaging:** Develop and control machines that fill, freeze, wrap, seal, label, and much more to ensure that your product is safely packaged to reach your consumer. Interconnect different processes of your manufacturing line with Arduino's advanced technologies such as the Arduino Cloud infrastructure. Reduce labor costs and achieve a fully automated line with minimal human interaction to meet the strongest hygiene and quality standards.
 
 ### Related Products
+
 - Portenta H7
 
 <div style="page-break-after:always;"></div>
@@ -101,6 +107,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 ![The Portenta Machine control exploded view](assets/MachineControlMount3D.png)
 
 ## Ratings
+
 ### Recommended Operating Conditions
 
 | Symbol          | Description                                      | Min            | Max            |
@@ -126,10 +133,13 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 <div style="page-break-after:always;"></div>
 
 ## Functional Overview
+
 ### Block Diagram
+
 ![Block Diagram of Portenta Machine Control](assets/MachineControlBlockDiagram.svg)
 
 ### Board Topology
+
 ![Portenta Machine Control topology](assets/MachineControlOutline.png)
 
 | **Ref.** | **Description**                                    | **Ref.** | **Description**                       |
@@ -144,6 +154,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 | PB1      | RESET Push Button                                  | U10      | MAX31855KASA+T Thermocouple converter |
 
 ### Digital Inputs
+
 The digital inputs connector has 8x channels, each is a 680 kΩ and 100 kΩ resistor divider: a 0-24V input is scaled down to 0-3V.
 
 ### Digital Outputs
@@ -158,6 +169,7 @@ The digital output connector (J6) has a 24V IN pin which must be supplied with 2
 The supply voltage can be the same 24V which is powering the board.
 
 ### Programmable Digital I/O
+
 The **programmable digital I/O** connector has a 24V IN pin which must be supplied with 24V DC.
 
 The 24V IN pin is not galvanically isolated: the input voltage must be referred to the same GND of the board.
@@ -165,18 +177,22 @@ The 24V IN pin is not galvanically isolated: the input voltage must be referred 
 The supply voltage can be the same 24V which is powering the board. There are 3x **TPS4H160AQPWPRQ1** chipsets, one for each channel, having a total of 12x high-side switches.
 
 #### Current Limit
+
 - The nominal value is 0.6A per channel, however, due to the internal **TPS4H160AQPWPRQ1** circuit tolerances the real value can be reach up to 0.9A.
 - It is possible to change the behavior of the 12 channels when the current limit is reached:
   - **Latch**: when the current limit is reached the channel is shut down and the co-respective channel *enable* pin must be toggled to activate the channel again.
   - **Retry**: when the current limit is reached the channel is shut down and re-connected after a short period of time.
 
 #### Kick-Back Protection
+
 There is an internal inductive loads kick-back protection with an additional external protection of a 60V, 2A Schottky diode **PMEG6020ER**:
 
 - 12x digital input channels, each is a 680 kΩ and 100 kΩ resistor divider: a 0-24V input is scaled down to 0-3V.
+  
   Although the high-side switches are independent of the digital input channels, it is possible to read the status of the high-side switches through the digital input channels.
 
 ### Analog Input
+
 The internal A/D converter of the microcontroller has a range resolution of 12-16 bits, delivering decimal values from 0 to a maximum of 65535 and being configurable by the user via software.
 
 There are three independent analog input channels available. Each of them has an analog switch **TS12A44514PWR** which is switching between three modes:
@@ -191,6 +207,7 @@ The input is connected to a 3V voltage reference (**REF3330AIRSER**) with a 100 
 An output pin provides 24V to power sensors. A 500mA PTC resettable fuse protects the 24V output pin.
 
 ### Analog Output
+
 Four independent analog output channels are available. Each of them has a double low-pass filter and a high-current op-amp arranged in a non-inverting topology with a gain of 3.3.
 
 ![Analog Output Circuit](assets/MachineControlAnalogOutputScheme.svg)
@@ -206,33 +223,42 @@ Analog Out Channel 2 (AO2) is connected to pin PG7 on the Portenta H7 and featur
 For applications requiring periods longer than 1.3 ms, consider using Analog Out Channels 0, 1, or 3, which use standard timers.
 
 ### Temperature Measurements
+
 Three independent temperature measurement channels are available.
 
 Each channel can measure non-grounded thermocouples or PT100 sensors, but not both at the same time.
 
 **NOTE**: **Do not connect both a thermocouple and a PT100 to one channel**.
+
 Only a single channel at a time is available to be read, according to the analog switch's position.
 
 ### Front-Ends
+
 There are two front ends on the board:
+
 - MAX31855KASA+T dedicated to thermocouples.
 - MAX31865ATP+T dedicated to PT100.
 
 The front ends are multiplexed to the three channels via:
+
   - A single low-ohmic single-pole double-throw analog switch **NX3L4053HR,115** which is switching between one front end or the other.
   - Three quadruple single pole single throw analog switches **TMUX1511RSVR** which are switching the active channel between the three available.
 
 ### Connecting Thermocouples
+
 **WARNING**: Connect only **non-grounded** thermocouples. Do not connect a thermocouple and a PT100 to the same channel.
 
 Connect a **thermocouple** to a channel `CH` (0-2):
+
   - Connect the thermocouple positive pin to **TP**`CH`.
   - Connect the thermocouple negative pin to **TN**`CH`.
 
 **NOTE**: Depending on the region and normative, thermocouples can have different cables color codes. Please check the meaning of each cable code before connecting them do the device. Do not connect the thermocouple negative pin to GND.
 
 ### Connecting Two Wires RTDs (PT100)
+
 Connect a **two-wire RTD** to a channel `CH` (0-2):
+
   - Connect one RTD pin to **TP**`CH`.
   - Connect the other RTD pin to **TN**`CH`.
   - Connect a jumper between TP0 and **RTD**`CH`.
@@ -240,7 +266,9 @@ Connect a **two-wire RTD** to a channel `CH` (0-2):
 **NOTE**: Depending on the region and normative, RTD sensors like the PT100 can have different cables color codes. Please check the meaning of each cable code before connecting them do the device. Do not connect the RTD negative pin to GND.
 
 ### Connecting Three Wires RTDs (PT100)
+
 Connect a **three-wire RTD** to a channel `CH` (0-2):
+
   - Connect one RTD pin to **TP**`CH`.
   - Connect a second RTD pin to **TN**`CH`. **Do not connect this pin to GND**.
   - Connect the third RTD pin to **RTD**`CH`.
@@ -248,11 +276,14 @@ Connect a **three-wire RTD** to a channel `CH` (0-2):
 **NOTE**: Depending on the region and normative, RTD sensors like the PT100 can have different cables color codes. Please check the meaning of each cable code before connecting them do the device. Do not connect the RTD negative pin to GND.
 
 ### Encoders
+
   - Two independent ABZ encoder channels are available.
   - Each channel is pulled-up to the board 24V supply with a 10 kΩ pull-up resistor.
 
 ### CAN
+
 The on-board transceiver is the **TJA1049T/3J** and implements the CAN physical layer as defined in *ISO 11898-2:2016* and *SAE J2284-1* to *SAE J2284-5*. It is compatible with a 12V or 24V bus:
+
   - **Nominal** maximum data rate: 5 Mbit/s.
   - Integrated ESD protection.
   - 60 Ω termination resistors are on board, with 4.7 nF to GND.
@@ -260,6 +291,7 @@ The on-board transceiver is the **TJA1049T/3J** and implements the CAN physical 
 A 500mA PTC resettable fuse protects the 24V OUT pin.
 
 ### RS-232/RS-422/RS-485
+
 The on-board transceiver is the **TJA1049T/3J**, which can be SW configured for RS-232, RS-442 or RS-485 half/full duplex:
 
   - **Nominal** data rates are: 20 Mbps for the RS-485 and 1 Mbps for the RS-232.
@@ -269,48 +301,62 @@ The on-board transceiver is the **TJA1049T/3J**, which can be SW configured for 
   - A 500mA PTC resettable fuse protects the 24V output pin.
 
 ### I2C
+
   - Grove connector.
   - 10 kΩ pull-ups on board.
 
 ### Ethernet
+
   - On-board transformer.
   - The 10/100 Ethernet physical interface is directly connected to the internal Ethernet MAC and provides full duplex communication with automatic *MDIX* support.
 
 ### USB-A Connector
+
   - Transfer rates of up to 480 Mbps.
   - It can be used both as a host and as a device.
   - ESD protection.
 
 ### Micro-USB Connector
+
 The Half-Speed USB interface of the Portenta board is connected to the micro-USB connector of the Portenta Machine Control.
+
   - It can be used to program the Portenta board via a micro-USB cable.
   - It can be used to power the Portenta board while the 24V power supply is off.
   - ESD protection.
 
 ### RTC
+
 The on-board real-time clock/calendar is the **PCF8563T/F4** which clock is provided by a dedicated external crystal oscillator:
+
   - A 100 mF supercapacitor (**FC0V104ZFTBR24**) provides power to the **PCF8563T/F4** when the board power supply is disconnected. The RTC chipset will be powered by the supercapacitor for at least 48 hours.
   - 32,768 kHz crystal clock (**Q13FC1350000400**).
 
 ### Power Tree
+
 ![Portenta Machine Control Power Tree](assets/MachineControlPowerTree.png)
 
 ## Board Operation
+
 ### Getting Started - IDE
+
 If you want to program your *Arduino Machine Control* while being offline you need to install the Arduino Desktop IDE [[1]](#11-reference-documentation) To connect the *Arduino Machine Control* to your computer, you’ll need a micro-B USB cable. This also provides power to the board, as indicated by the LED.
 
 ### Getting Started - Arduino Cloud Editor
+
 All Arduino boards, including this one, work out-of-the-box on the Arduino Cloud Editor [[2]](#11-reference-documentation), by just installing a simple plugin.
 
 The Arduino Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow [[3]](#11-reference-documentation) to start coding on the browser and upload your sketches onto your board.
 
 ### Getting Started - Arduino Cloud
+
 All Arduino IoT-enabled products are supported on Arduino Cloud which allows you to Log, graph and analyze sensor data, trigger events, and automate your home or business.
 
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on ProjectHub [[4]](#11-reference-documentation), the Arduino Library Reference [[5]](#11-reference-documentation) and the online store [[6]](#11-reference-documentation) where you will be able to complement your board with sensors, actuators and more.
 
 ## Connector Pinouts
+
 ### Power Supply (J4)
 
 | Pin | **Type** | **Description**                                  |
@@ -470,47 +516,19 @@ The MTBF figure (in hours/years) for the Portenta Machine Control can be found i
 **Important note**: MTBF is the statistical representation of the likelihood of a unit failing and _does not necessarily represent a product's life_. 
 
 ## Mechanical Information
+
 ### Board Outline
 
 ![Portenta Machine Control Outline](assets/MachineControlRail.svg)
 
 ## Certifications
-### Declaration of Conformity CE DoC (EU)
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).
-
-**ROHS 2 Directive 2011/65/EU**
-Conforms to:    EN50581:2012
-
-**Directive 2014/35/EU. (LVD)**
-Conforms to:    EN 60950-1:2006/A11:2009/A1:2010/A12:2011/AC:2011
-
-**Directive 2004/40/EC & 2008/46/EC & 2013/35/EU, EMF**
-Conforms to:    EN 62311:2008
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.
-
-| Substance                              | **Maximum limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed.
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas.
 
 ## FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions:
@@ -571,7 +589,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Library Reference         | https://www.arduino.cc/reference/en/                                                                |
 | Online Store              | https://store.arduino.cc/                                                                           |
 
-## Revision History
+## Change Log
 
 | **Date**    | **Revision** | **Changes**                                                                                                                                                           |
 |-------------|:------------:|----------------------------------------------------------------------------------------------------------------------------------------|
@@ -585,3 +603,5 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 03/09/2024  |      8       | Cloud Editor updated from Web Editor                                                                                                   |
 | 19/11/2024  |      9       | Updated analog output channel details                                                                                                  |
 | 20/10/2026 |       10      | Added note for Intended Use |
+| 10/12/2026 |       11      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
+
