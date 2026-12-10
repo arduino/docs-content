@@ -12,7 +12,7 @@ type: maker
 
 The **Arduino® Make Your UNO Kit** is the perfect kit to learn the basics of electronics and coding by assembling your own **Arduino® UNO**. Become familiar with soldering by mounting every single component, unleash your creativity with the **Audio Synth Shield**, and learn how to code using your new **UNO** board to create amazing projects!
 
-# Target areas: 
+# Target Areas: 
 
 Maker, introduction, education
 

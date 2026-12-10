@@ -13,7 +13,7 @@ author: Linnea Akerberg, Ali Jahangiri
 
 Arduino® Nano Screw Terminal Adapter is a quick, secure and solderless solution for your next Nano project. Easily connect external connections to the screw terminals and use the onboard prototyping area to evaluate ideas and solutions. Easily switch between the various Nano family boards without soldering, while leaving the rest of your project intact.
 
-# Target areas:
+# Target Areas:
 
 Maker, Nano projects, Prototyping
 
@@ -44,7 +44,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 
 As it turned out that Arduino users have a need of a quick and easy way to securely build projects as well as adding small circuits for extra control, the Nano Screw Terminal Adapter was developed to assist in building such robust projects, without the need of soldering.
 
-### Compatible boards
+### Compatible Boards
 
 | Product name                                     | SKU               | Min voltage | Max voltage | 
 | ------------------------------------------------ | ----------------- | ----------- | ----------- |
