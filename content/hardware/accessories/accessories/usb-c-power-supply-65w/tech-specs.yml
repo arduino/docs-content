@@ -7,7 +7,7 @@ General:
   Output Connector: USB-C (USB Type-C)
   Dimensions: 64 × 64 × 30 mm (folded plug)/64 × 80.06 × 30 mm (unfolded plug)
   Material: PC (Polycarbonate) housing
-  Regional Plugs: US (Type A), EU (Type C), UK (Type G)
+  Regional Plugs: US (Type A), EU (Type C), UK (Type G). Not compatible with Australian (Type I) power outlets
 Input:
   Rated Voltage: 100 - 240 VAC
   Voltage Range: 90 - 264 VAC
@@ -40,4 +40,4 @@ Safety:
   Protection Class: Class II (double insulated)
 Included Accessories:
   Region-specific plug: 1
-  USB-C to jack adapter (20V X 3A): 1
+  USB-C to jack adapter (20V × 3A): 1

@@ -1176,7 +1176,9 @@ Håll ett minsta avstånd på 20 cm mellan enheten och användaren under drift.
 
 ## ESD Warning
 
-This product is a development board that contains ESD-sensitive components. Appropriate anti-static precautions should be taken when handling the device. Avoid touching exposed connectors, pins, or circuitry. Where a heatsink is installed, handle the board by the heatsink to minimise the risk of electrostatic discharge damage. Improper handling or exposure to electrostatic discharge may result in permanent damage to the product.
+**Proper Handling of the Device – Electrostatic Discharge (ESD) Damage**
+
+This product is a development board that contains ESD-sensitive components. Improper handling or exposure to electrostatic discharge may cause permanent damage to the product. To prevent damage to the product, use appropriate anti-static precautions when handling the device. Where a heatsink is installed, handle the board by the heatsink to minimize the risk of ESD damage to the product.
 
 ## Antenna Use and Compliance
 
@@ -1410,3 +1412,4 @@ Les termes « HDMI », « HDMI High-Definition Multimedia Interface », l’habi
 | 31/08/2026 |      3       | Adding 6 GHz to Safety Information |
 | 29/09/2026 | 4 | Updating values for inputs |
 | 30/10/2026 |       5      | Added link to Compliance Page, and a note about Intended Use |
+| 10/12/2026 |      6       | Updated ESD Warning |

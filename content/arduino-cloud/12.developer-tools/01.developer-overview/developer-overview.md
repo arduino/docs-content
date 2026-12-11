@@ -19,6 +19,7 @@ author: Karl Söderby, Fabrizio Mirabito
 
 - **Administer the account** (create a Thing, provision a device, read history, bulk-tag devices): use the [REST API](/arduino-cloud/developer-tools/rest-api-sdks), an SDK, or [arduino-cloud-cli](/arduino-cloud/developer-tools/cli-install-credentials).
 - **Connect a running device** and exchange live variable values: use the [device library](/arduino-cloud/device-libraries/arduino-cpp) for your language.
+- **Work through an AI assistant** (describe a project, build dashboards, query history in natural language): connect your AI client to the [Arduino Cloud MCP server](/arduino-cloud/developer-tools/mcp-overview).
 - **Script repeatable terminal operations** (CI/CD, mass OTA): the [CLI](/arduino-cloud/developer-tools/cli-install-credentials) wraps the common REST operations. Anything the CLI doesn't expose yet (e.g. raw history/Series queries) needs a direct REST call.
 
 <Alert type="warning">
@@ -37,3 +38,4 @@ The REST API is versioned per resource group (for example Devices and Things are
 - [Device & Client Libraries](/arduino-cloud/device-libraries/arduino-cpp)
 - [CLI: Install & Credentials](/arduino-cloud/developer-tools/cli-install-credentials)
 - [CLI Commands](/arduino-cloud/developer-tools/cli-commands)
+- [MCP: Overview](/arduino-cloud/developer-tools/mcp-overview)
