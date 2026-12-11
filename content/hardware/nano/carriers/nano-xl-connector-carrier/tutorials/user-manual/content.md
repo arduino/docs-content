@@ -682,7 +682,7 @@ The header **J5** provides connections to an ESP-01 Wi-Fi module via UART1 and G
 
 **Leveraging the Wi-Fi Library:**
 
-Because the underlying Zephyr architecture handles the UART-to-AT command translation internally, you can use the familiar `ZephyrClient.h` and the standard `WiFi.h` libraries just as you would on any native Wi-Fi Arduino board.
+Because the underlying Zephyr architecture handles the UART-to-AT command translation internally, you can use the standard `WiFi.h` library just as you would on any native Wi-Fi Arduino board.
 
 The ESP8266 can be flashed with the proper __AT Firmware__ using the `SerialBridge` sketch inside the __WiFi__ examples. With the Nano XL Link and the ESP8266 mounted on the carrier, flash the sketch and follow the steps below:
 
