@@ -1043,11 +1043,11 @@ The Serial Plotter shows the measured distance, its moving average, and the thre
 
 The RGB LED of the UNO Q shows the state of the system, as described in the table below.
 
-| **LED Color** | **State**                                                      |
-|:-------------:|----------------------------------------------------------------|
-|      Blue     | No valid measurements received during the last two seconds     |
-|     Green     | The Arduino Stella is within 100 centimeters                   |
-|      Red      | The Arduino Stella is further than 100 centimeters             |
+| **LED Color** |                          **State**                         |
+|:-------------:|:----------------------------------------------------------:|
+|    Blue 🔵    | No valid measurements received during the last two seconds |
+|    Green 🟢   |        The Arduino Stella is within 100 centimeters        |
+|     Red 🔴    |     The Arduino Stella is further than 100 centimeters     |
 
 The white LED of the Arduino Stella blinks faster as the devices get closer, and blinks at a fast and constant rate when no measurements are received.
 
@@ -1059,317 +1059,528 @@ The white LED of the Arduino Stella blinks faster as the devices get closer, and
 
 ## One-to-Many Ranging
 
-In a one-to-many (multicast) ranging session, a single controller measures its distance to several controlees within the same session, so one fixed device can monitor several mobile devices in the same area. In this example, the UNO Q with the UNO UWB Shield is the controller and ranges with up to four Arduino Stella boards.
+In a one-to-many (multicast) ranging session, a single controller measures its distance to several controlees within the same session. This section uses this mode to build a multi-tag monitoring system: the UNO Q with the UNO UWB Shield, as a fixed controller, tracks the distance to up to four Arduino Stella boards and identifies each one by its address.
 
 ### Hardware Requirements
 
 This example uses the following hardware in addition to the UNO Q with the UNO UWB Shield:
 
 - Arduino Stella (x1 to x4)
-- USB-C cable (x1 per board)
-
-<Alert type="info">
-
-The example also works with a single Arduino Stella. The controller skips the addresses in its list that have no responding board.
-
-</Alert>
+- USB-C® cable (x1 per board)
 
 ### How It Works
 
-All the devices use the same session ID (`0x11223344`). The controller has the address `0x1111` and holds a list of its controlees' addresses, as shown in the table below.
+All the devices use the same session ID (`0x11223344`). The controller holds a list with the addresses of its controlees, as shown in the table below.
 
-|     **Device**     |          **Role**          | **Address** |
-|:------------------:|:--------------------------:|:-----------:|
-|  UNO Q with shield |   Controller (initiator)   |   `0x1111`  |
-|  Arduino Stella 1  |   Controlee (responder)    |   `0x2222`  |
-|  Arduino Stella 2  |   Controlee (responder)    |   `0x3333`  |
-|  Arduino Stella 3  |   Controlee (responder)    |   `0x4444`  |
-|  Arduino Stella 4  |   Controlee (responder)    |   `0x5555`  |
+|     **Device**    |        **Role**        | **Address** |
+|:-----------------:|:----------------------:|:-----------:|
+| UNO Q with shield | Controller (initiator) |   `0x1111`  |
+|  Arduino Stella 1 |  Controlee (responder) |   `0x2222`  |
+|  Arduino Stella 2 |  Controlee (responder) |   `0x3333`  |
+|  Arduino Stella 3 |  Controlee (responder) |   `0x4444`  |
+|  Arduino Stella 4 |  Controlee (responder) |   `0x5555`  |
 
-In each ranging round, the controller ranges with the controlees on its list, and the ranging notification contains one measurement for each controlee that answered.
+The example works as described in the following steps:
 
-### Example Sketches
+1. **Ranging rounds**: In each ranging round, the UNO Q ranges with all the controlees of its list. The addresses without a responding board are skipped.
+2. **Tag identification**: Each measurement includes the address of the controlee that answered. The UNO Q uses this address to store the distance of each tag separately.
+3. **Monitoring**: The UNO Q prints the distance of every active tag in the format of the Serial Plotter and shows the state of the group on its RGB LED.
+4. **Visual feedback**: Each Arduino Stella changes the blink rate of its white LED according to its own distance to the UNO UWB Shield.
 
-For the UNO Q, open the `UWB_OneToMany` example from `File > Examples > UnoQUWBShield`, or copy and paste the sketch below into a new sketch in the Arduino IDE:
+The image below shows the setup used in this example:
+
+![Setup of the multi-tag monitoring example](assets/one-to-many-2.png)
+
+### Uploading the Sketches
+
+First, connect the UNO UWB Shield to the UNO Q as described in the [Connecting the Shield](#connecting-the-shield) section. Then, connect the UNO Q to your computer with a USB-C cable, open the Arduino IDE, and select the UNO Q board and its port.
+
+Copy and paste the sketch below into a new sketch in the Arduino IDE:
 
 ```arduino
-/*
- * This example shows how to use the UnoQUWBShield library to measure the distance
- * to several boards at once with multicast Two-Way Ranging (TWR).
- *
- * This board is the controller, with the address 0x1111. It ranges with up to four
- * controlees in session 0x11223344, identified by the addresses 0x2222, 0x3333,
- * 0x4444 and 0x5555. Addresses without a responding board are simply skipped.
- * Each ranging notification is printed with its measurement type, followed by the
- * distance of every valid measurement.
- * The red LED of the UNO Q toggles every second to show that the sketch is running.
- *
- * Hardware setup:
- * - 1x Arduino UNO Q with UWB Shield running this sketch
- * - Up to 4x Arduino Stella running the UWB_MulticastResponder example of the
- *   StellaUWB library
- *
- * Instructions:
- * 1. Upload this sketch to the UNO Q.
- * 2. Upload UWB_MulticastResponder to each Stella. It uses the address 0x2222;
- *    change devAddr on every additional Stella to 0x3333, 0x4444 or 0x5555.
- * 3. Open the Serial Monitor (or the App Lab console) to see the distances.
- *
- * This example code is in the public domain.
- */
+/**
+  One-to-Many Ranging Controller Example for the UNO UWB Shield
+  Name: uno_uwb_one_to_many_controller.ino
+  Purpose: This sketch configures the UNO Q with the UNO UWB Shield as the
+  controller (initiator) of a multicast Two-Way Ranging session with up to
+  four controlees. It identifies each controlee by its address, prints the
+  distance of every active tag in the format of the Serial Plotter, and shows
+  the state of the group on the RGB LED of the UNO Q.
 
+  @author Arduino Product Experience Team
+  @version 1.0 10/12/26
+*/
+
+// Include the Zephyr kernel header, required to create the UWB thread
 extern "C" {
 #include <zephyr/kernel.h>
 }
 
+// Include the UWB library
 #include <UnoQUWBShield.h>
 
-// handler for ranging notifications
-void rangingHandler(UWBRangingData &rangingData) {
-  Serial.print("GOT RANGING DATA - Type: "  );
-  Serial.println(rangingData.measureType());
-  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
-  {
+// Tag configuration: each tag uses a short address with two equal bytes
+// (0x22 corresponds to the address 0x2222)
+#define MAX_TAGS 4
+const uint8_t tagAddress[MAX_TAGS] = {0x22, 0x33, 0x44, 0x55};
 
-    RangingMeasures twr=rangingData.twoWayRangingMeasure();
-    for(int j=0;j<rangingData.available();j++)
-    {
+// Monitoring configuration
+#define NEARBY_THRESHOLD 100       // Distance threshold for the nearby state (cm)
+#define CONNECTION_TIMEOUT 2000    // Time without measurements to consider a tag lost (ms)
 
-      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
-      {
-        Serial.print("Distance: ");
-        Serial.println(twr[j].distance);
-      }
-    }
+// State of each tag, shared between the ranging handler and the main loop
+volatile long tagDistance[MAX_TAGS] = {0, 0, 0, 0};
+volatile unsigned long tagLastSeen[MAX_TAGS] = {0, 0, 0, 0};
+volatile bool tagSeen[MAX_TAGS] = {false, false, false, false};
 
+/**
+  Checks if a tag sent a valid measurement within the timeout.
+  @param index Position of the tag in the tag list.
+  @return True if the tag is active.
+*/
+bool isTagActive(int index) {
+  if (!tagSeen[index]) {
+    return false;
   }
 
+  if (millis() - tagLastSeen[index] > CONNECTION_TIMEOUT) {
+    return false;
+  }
+
+  return true;
 }
 
+/**
+  Processes the ranging data received from the UWB stack.
+  Stores the distance of each tag and prints the distances of the active tags.
+  @param rangingData Reference to the UWB ranging data object.
+*/
+void rangingHandler(UWBRangingData &rangingData) {
+  // Process only Two-Way Ranging measurements
+  if (rangingData.measureType() != (uint8_t)uwb::MeasurementType::TWO_WAY) {
+    return;
+  }
+
+  // Get the Two-Way Ranging measurements
+  RangingMeasures twr = rangingData.twoWayRangingMeasure();
+
+  // Go through all the available measurements
+  for (int j = 0; j < rangingData.available(); j++) {
+    // Process only valid measurements
+    if (twr[j].status == 0 && twr[j].distance != 0xFFFF) {
+      // Find the tag that sent the measurement by its address
+      for (int i = 0; i < MAX_TAGS; i++) {
+        if (twr[j].peer_addr[0] == tagAddress[i] && twr[j].peer_addr[1] == tagAddress[i]) {
+          tagDistance[i] = twr[j].distance;
+          tagLastSeen[i] = millis();
+          tagSeen[i] = true;
+        }
+      }
+    }
+  }
+
+  // Print the distance of every active tag in Serial Plotter format
+  bool printed = false;
+  for (int i = 0; i < MAX_TAGS; i++) {
+    if (isTagActive(i)) {
+      Serial.print("Tag_");
+      Serial.print(tagAddress[i], HEX);
+      Serial.print(tagAddress[i], HEX);
+      Serial.print("(cm):");
+      Serial.print(tagDistance[i]);
+      Serial.print(",");
+      printed = true;
+    }
+  }
+
+  // Close the line with the threshold
+  if (printed) {
+    Serial.print("Threshold(cm):");
+    Serial.println(NEARBY_THRESHOLD);
+  }
+}
+
+/**
+  Sets the color of the RGB LED of the UNO Q (LED4).
+  The LED is active low: a LOW level turns a color on.
+  @param red True to turn the red color on.
+  @param green True to turn the green color on.
+  @param blue True to turn the blue color on.
+*/
+void setStatusLed(bool red, bool green, bool blue) {
+  // Red color
+  if (red) {
+    digitalWrite(LED4_R, LOW);
+  } else {
+    digitalWrite(LED4_R, HIGH);
+  }
+
+  // Green color
+  if (green) {
+    digitalWrite(LED4_G, LOW);
+  } else {
+    digitalWrite(LED4_G, HIGH);
+  }
+
+  // Blue color
+  if (blue) {
+    digitalWrite(LED4_B, LOW);
+  } else {
+    digitalWrite(LED4_B, HIGH);
+  }
+}
+
+/**
+  Runs the UWB code in a dedicated Zephyr thread.
+  Starts the UWB stack and the multicast ranging session.
+  @param p1 Unused thread argument.
+  @param p2 Unused thread argument.
+  @param p3 Unused thread argument.
+*/
 static void uwb_loop(void *p1, void *p2, void *p3) {
   (void)p1;
   (void)p2;
   (void)p3;
 
-  // Define the source (this device) MAC address using 2-bytes MAC
-  uint8_t devAddr[]={0x11,0x11};
-  UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT,devAddr);
+  // Define the address of this device (0x1111)
+  uint8_t devAddr[] = {0x11, 0x11};
+  UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT, devAddr);
 
-  // Define multiple destination MAC addresses (controlees)
-  uint8_t destination1[]={0x22,0x22};
-  uint8_t destination2[]={0x33,0x33};
-  uint8_t destination3[]={0x44,0x44};
-  uint8_t destination4[]={0x55,0x55};
+  // Define the addresses of the tags (0x2222, 0x3333, 0x4444, and 0x5555)
+  uint8_t destination1[] = {tagAddress[0], tagAddress[0]};
+  uint8_t destination2[] = {tagAddress[1], tagAddress[1]};
+  uint8_t destination3[] = {tagAddress[2], tagAddress[2]};
+  uint8_t destination4[] = {tagAddress[3], tagAddress[3]};
+  UWBMacAddress dstAddr1(UWBMacAddress::Size::SHORT, destination1);
+  UWBMacAddress dstAddr2(UWBMacAddress::Size::SHORT, destination2);
+  UWBMacAddress dstAddr3(UWBMacAddress::Size::SHORT, destination3);
+  UWBMacAddress dstAddr4(UWBMacAddress::Size::SHORT, destination4);
 
-  UWBMacAddress dstAddr1(UWBMacAddress::Size::SHORT,destination1);
-  UWBMacAddress dstAddr2(UWBMacAddress::Size::SHORT,destination2);
-  UWBMacAddress dstAddr3(UWBMacAddress::Size::SHORT,destination3);
-  UWBMacAddress dstAddr4(UWBMacAddress::Size::SHORT,destination4);
-
-  // Create a list of destination addresses
-  UWBMacAddressList dest(UWBMacAddress::Size::SHORT);
-  dest.add(dstAddr1);
-  dest.add(dstAddr2);
-  dest.add(dstAddr3);
-  dest.add(dstAddr4);
+  // Create the list of destination addresses
+  UWBMacAddressList tagList(UWBMacAddress::Size::SHORT);
+  tagList.add(dstAddr1);
+  tagList.add(dstAddr2);
+  tagList.add(dstAddr3);
+  tagList.add(dstAddr4);
 
   delay(1000);
 
-  // register the ranging notification handler before starting
+  // Register the ranging data handler before starting the UWB stack
   UWB.registerRangingCallback(rangingHandler);
 
+  // Start the UWB stack, using Serial for the log output
   Serial.println("Starting UWB ...");
-  UWB.begin(Serial); //start the UWB stack, use Serial for the log output
+  UWB.begin(Serial);
 
-  //wait until the stack is initialised
-  while(UWB.state()!=0)
+  // Wait until the UWB stack is initialized
+  while (UWB.state() != 0) {
     delay(10);
+  }
 
+  // Create the multicast controller session with the session ID 0x11223344
   Serial.println("Starting multicast session ...");
-  //setup a multicast session with ID 0x11223344
-  UWBRangingController myController(0x11223344, srcAddr, dest);
+  UWBRangingController myController(0x11223344, srcAddr, tagList);
 
-  //prepare the session applying the default parameters
+  // Prepare the session with the default parameters
   myController.init();
 
-  //start the session
+  // Start the session
   myController.start();
 
-  while (1)
+  // Keep the thread alive; ranging data is handled by the callback
+  while (1) {
     delay(10);
+  }
 }
-// The UWB thread is created in setup(): K_THREAD_DEFINE stops a sketch loaded
-// in Dynamic link mode (arduino/ArduinoCore-zephyr#243).
+
+// Stack and control block of the UWB thread. The thread is created in setup()
+// because K_THREAD_DEFINE stops a sketch loaded in dynamic link mode
+// (arduino/ArduinoCore-zephyr#243)
 K_THREAD_STACK_DEFINE(uwb_stack, 8192);
 static struct k_thread uwb_thread;
 
 void setup() {
-  // Start the UWB thread 5 s after boot, without waiting for the Serial Monitor.
+  // Create the UWB thread, which starts five seconds after boot
   k_thread_create(&uwb_thread, uwb_stack, K_THREAD_STACK_SIZEOF(uwb_stack),
                   uwb_loop, NULL, NULL, NULL, 8, 0, K_MSEC(5000));
 
+  // Initialize serial communication at 115200 bits per second
+  // and wait up to three seconds for the Serial Monitor
   Serial.begin(115200);
-  while (!Serial);
+  uint32_t t = millis();
+  while (!Serial && (millis() - t < 3000)) {
+    delay(10);
+  }
 
-#if defined(ARDUINO_UNO_Q)
-  /* Only the UNO Q has an RGB LED. */
+  // Configure the RGB LED of the UNO Q and show the no-tags state (blue)
   pinMode(LED4_R, OUTPUT);
-  digitalWrite(LED4_R, LOW);
-#endif
-
+  pinMode(LED4_G, OUTPUT);
+  pinMode(LED4_B, OUTPUT);
+  setStatusLed(false, false, true);
 }
 
 void loop() {
-#if defined(ARDUINO_UNO_Q)
-  /* Only the UNO Q has an RGB LED. */
-  digitalWrite(LED4_R, !digitalRead(LED4_R));
-#endif
-  delay(1000);
+  // Count the active tags and check if any of them is beyond the threshold
+  int activeTags = 0;
+  bool tagBeyondThreshold = false;
+
+  for (int i = 0; i < MAX_TAGS; i++) {
+    if (isTagActive(i)) {
+      activeTags++;
+      if (tagDistance[i] > NEARBY_THRESHOLD) {
+        tagBeyondThreshold = true;
+      }
+    }
+  }
+
+  if (activeTags == 0) {
+    // No active tags: blue
+    setStatusLed(false, false, true);
+  } else if (tagBeyondThreshold) {
+    // At least one active tag beyond the threshold: red
+    setStatusLed(true, false, false);
+  } else {
+    // All the active tags within the threshold: green
+    setStatusLed(false, true, false);
+  }
+
+  delay(100);
 }
 ```
 
-For each Arduino Stella, open the `UWB_MulticastResponder` example from `File > Examples > StellaUWB`, or copy and paste the sketch below into a new sketch:
+Click the **Verify** button to compile the sketch and check for errors, then click the **Upload** button to program the UNO Q.
+
+Next, connect the first Arduino Stella to your computer and select it in the Arduino IDE. Copy and paste the sketch below into a new sketch:
 
 ```arduino
+/**
+  One-to-Many Ranging Tag Example for the Arduino Stella
+  Name: stella_uwb_one_to_many_tag.ino
+  Purpose: This sketch configures the Arduino Stella as a controlee (responder)
+  of a multicast Two-Way Ranging session started by a UNO Q with the UNO UWB
+  Shield. The white LED blinks faster as the measured distance decreases.
+
+  @author Arduino Product Experience Team
+  @version 1.0 10/12/26
+*/
+
+// Include the UWB library
 #include "StellaUWB.h"
 
+// Address of this tag: 0x22 corresponds to the address 0x2222.
+// Use 0x33, 0x44, or 0x55 for every additional tag
+#define TAG_ADDRESS 0x22
+
+// Pin definitions
+#define LED_PIN p37                // White LED of the Arduino Stella (active low)
+
+// Distance and timing parameters
+#define MAX_DISTANCE 300           // Maximum distance considered for the blink rate (cm)
+#define MIN_BLINK_TIME 50          // Fastest blink interval (ms)
+#define MAX_BLINK_TIME 1000        // Slowest blink interval (ms)
+#define LOST_BLINK_TIME 100        // Blink interval when the link is lost (ms)
+#define CONNECTION_TIMEOUT 2000    // Time without measurements to consider the link lost (ms)
+
+// System state variables, shared between the ranging handler and the main loop
+volatile unsigned long lastMeasurement = 0;
+volatile long lastDistance = 0;
+volatile bool newMeasurement = false;
+volatile int currentBlinkInterval = MAX_BLINK_TIME;
+
+// LED state variables
+unsigned long lastBlink = 0;
+bool ledState = false;
+
 /**
- * Two-Way Ranging - Responder / Controlee in a multicast session
- *
- * Sets up the Arduino Stella as a Responder/Controlee joining a multicast
- * (one-to-many) session started by a Controller, and prints the measured
- * distance.
- *
- * Hardware: 2 or more boards.
- *   This board    : UWB_MulticastResponder (own MAC 0x2222, controller 0x1111)
- *   Controller    : UWB_OneToMany on another Stella, or a Portenta configured
- *                   as a multicast initiator
- *
- * To run several responders, give each board a unique devAddr (0x2222, 0x3333,
- * 0x4444, 0x5555) matching the controller's destination list.
- */
-
-
-// handler for ranging notifications
+  Processes the ranging data received from the UWB stack.
+  Stores the measured distance and updates the blink interval of the LED.
+  @param rangingData Reference to the UWB ranging data object.
+*/
 void rangingHandler(UWBRangingData &rangingData) {
-  Serial.print("GOT RANGING DATA - Type: "  );
-  Serial.println(rangingData.measureType());
-  if(rangingData.measureType()==(uint8_t)uwb::MeasurementType::TWO_WAY)
-  {
-    
-    RangingMeasures twr=rangingData.twoWayRangingMeasure();
-    for(int j=0;j<rangingData.available();j++)
-    {
+  // Process only Two-Way Ranging measurements
+  if (rangingData.measureType() == (uint8_t)uwb::MeasurementType::TWO_WAY) {
+    // Get the Two-Way Ranging measurements
+    RangingMeasures twr = rangingData.twoWayRangingMeasure();
 
-      if(twr[j].status==0 && twr[j].distance!=0xFFFF)
-      {
-        Serial.print("Distance: ");
-        Serial.println(twr[j].distance);  
+    // Go through all the available measurements
+    for (int j = 0; j < rangingData.available(); j++) {
+      // Process only valid measurements
+      if (twr[j].status == 0 && twr[j].distance != 0xFFFF) {
+        long distance = twr[j].distance;
+
+        // Calculate the blink interval: the closer the devices, the faster the blink
+        if (distance > MAX_DISTANCE) {
+          currentBlinkInterval = MAX_BLINK_TIME;
+        } else {
+          currentBlinkInterval = map(distance, 0, MAX_DISTANCE, MIN_BLINK_TIME, MAX_BLINK_TIME);
+        }
+
+        // Store the measurement; it is printed by the main loop
+        lastDistance = distance;
+        lastMeasurement = millis();
+        newMeasurement = true;
       }
     }
-   
   }
-  
 }
 
 void setup() {
+  // Initialize serial communication at 115200 bits per second
+  // and wait up to three seconds for the Serial Monitor
   Serial.begin(115200);
- 
-  
-  //define the source (this device) and destination MAC addresses, using 2-bytes MACs
-  uint8_t devAddr[]={0x22,0x22};
-  uint8_t destination[]={0x11,0x11};
-  UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT,devAddr);
-  UWBMacAddress dstAddr(UWBMacAddress::Size::SHORT,destination);
-  
-
-  // register the ranging notification handler before starting
-  UWB.registerRangingCallback(rangingHandler);
-  
-  UWB.begin(); //start the UWB stack, use Serial for the log output
-  Serial.println("Starting UWB ...");
-
-  //wait until the stack is initialised
-  while(UWB.state()!=0)
+  uint32_t t = millis();
+  while (!Serial && (millis() - t < 3000)) {
     delay(10);
+  }
+  delay(1000);
 
-  //setup the session
-  Serial.println("Starting TAG (Responder) session in multicast ...");
-  //setup a session with ID 0x11223344, Stella acts as RESPONDER/CONTROLEE
-  //participating in a multicast session initiated by a Controller
-  
-  MulticastResponder mytag(0x11223344,srcAddr,dstAddr);
+  // Configure the white LED and turn it off
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, HIGH);
 
+  // Define the addresses of this tag and of the controller (0x1111)
+  uint8_t devAddr[] = {TAG_ADDRESS, TAG_ADDRESS};
+  uint8_t destination[] = {0x11, 0x11};
+  UWBMacAddress srcAddr(UWBMacAddress::Size::SHORT, devAddr);
+  UWBMacAddress dstAddr(UWBMacAddress::Size::SHORT, destination);
 
-  //add the session to the session manager, in case you want to manage multiple connections
-  UWBSessionManager.addSession(mytag);
+  // Register the ranging data handler before starting the UWB stack
+  UWB.registerRangingCallback(rangingHandler);
 
-  //prepare the session applying the default parameters
-  mytag.init();
-  
-  //start the session
-  mytag.start();
+  // Start the UWB stack
+  Serial.println("Starting UWB ...");
+  UWB.begin();
+
+  // Wait until the UWB stack is initialized
+  while (UWB.state() != 0) {
+    delay(10);
+  }
+
+  // Create the multicast responder session with the session ID 0x11223344
+  Serial.println("Starting multicast responder session ...");
+  MulticastResponder myTag(0x11223344, srcAddr, dstAddr);
+
+  // Add the session to the session manager
+  UWBSessionManager.addSession(myTag);
+
+  // Prepare the session with the default parameters
+  myTag.init();
+
+  // Start the session
+  myTag.start();
 }
 
 void loop() {
+  unsigned long currentTime = millis();
 
-  delay(1000);
+  // Print the last measured distance in centimeters
+  if (newMeasurement) {
+    newMeasurement = false;
+    Serial.print("Distance(cm):");
+    Serial.println(lastDistance);
+  }
+
+  // Select the blink interval: fixed when the link is lost,
+  // distance-based during normal operation
+  unsigned long interval;
+  if (currentTime - lastMeasurement > CONNECTION_TIMEOUT) {
+    interval = LOST_BLINK_TIME;
+  } else {
+    interval = currentBlinkInterval;
+  }
+
+  // Toggle the LED when the interval has elapsed
+  if (currentTime - lastBlink >= interval) {
+    lastBlink = currentTime;
+    ledState = !ledState;
+
+    if (ledState) {
+      digitalWrite(LED_PIN, LOW);
+    } else {
+      digitalWrite(LED_PIN, HIGH);
+    }
+  }
+
+  delay(10);
 }
 ```
 
+Upload the sketch to the Arduino Stella following the same steps.
+
 <Alert type="warning">
 
-**Important note**: The `UWB_MulticastResponder` sketch uses the address `0x2222`. Before uploading it to each additional Arduino Stella, change the `devAddr` variable to `{0x33,0x33}`, `{0x44,0x44}` or `{0x55,0x55}`, so that each board has its own address.
+**Note**: Every tag needs its own address. Before uploading the sketch to an additional Arduino Stella, change the `TAG_ADDRESS` constant to `0x33`, `0x44`, or `0x55`.
 
 </Alert>
 
-### Key Components of the Example Sketch
+### Key Components of the Sketches
 
-The `UWB_OneToMany` sketch follows the structure described in the [Two-Way Ranging](#two-way-ranging) section. The difference lies in how the destination is defined:
+The most important parts of the sketch of the UNO Q are the following:
 
-```arduino
-  // Create a list of destination addresses
-  UWBMacAddressList dest(UWBMacAddress::Size::SHORT);
-  dest.add(dstAddr1);
-  dest.add(dstAddr2);
-  dest.add(dstAddr3);
-  dest.add(dstAddr4);
-```
-
-Instead of a single destination address, the sketch creates a `UWBMacAddressList` object and adds the address of each controlee to it.
+1. **Destination List**
 
 ```arduino
-  UWBRangingController myController(0x11223344, srcAddr, dest);
+  UWBMacAddressList tagList(UWBMacAddress::Size::SHORT);
+  tagList.add(dstAddr1);
+  tagList.add(dstAddr2);
+  tagList.add(dstAddr3);
+  tagList.add(dstAddr4);
 ```
 
-When the `UWBRangingController` class receives a list of addresses instead of a single address, it configures the session as multicast. It sets the number of controlees to the list's size.
-
-### Try It Yourself
-
-To test the one-to-many setup, follow these steps:
-
-1. Connect the UNO UWB Shield to the UNO Q and upload the `UWB_OneToMany` sketch to the UNO Q.
-2. Upload the `UWB_MulticastResponder` sketch to each Arduino Stella, with a different address on each board.
-3. Open the Serial Monitor of the UNO Q at 115200 baud.
-
-The Serial Monitor of the UNO Q shows the messages `Starting UWB ...` and `Starting multicast session ...`, followed by the ranging notifications. Each notification shows one distance for every Arduino Stella that answered. With a single Arduino Stella, the output is the following:
-
-```bash
-GOT RANGING DATA - Type: 1
-Distance: 19
-GOT RANGING DATA - Type: 1
-Distance: 18
-GOT RANGING DATA - Type: 1
-Distance: 27
+```arduino
+  UWBRangingController myController(0x11223344, srcAddr, tagList);
 ```
 
-The Serial Monitor of each Arduino Stella also shows its distance to the UNO Q.
+Instead of a single destination address, the sketch creates a `UWBMacAddressList` object and adds the address of each tag to it. When the `UWBRangingController` class receives a list of addresses, it configures the session as multicast and sets the number of controlees to the size of the list.
 
-<Alert type="info">
+2. **Tag Identification**
 
-The example prints the distances without identifying the controlee that each one belongs to.
+```arduino
+        if (twr[j].peer_addr[0] == tagAddress[i] && twr[j].peer_addr[1] == tagAddress[i]) {
+          tagDistance[i] = twr[j].distance;
+          tagLastSeen[i] = millis();
+          tagSeen[i] = true;
+        }
+```
 
-</Alert>
+Each ranging notification contains one measurement for every controlee of the list. The `peer_addr` field of a measurement holds the address of the controlee it belongs to. The handler compares this address with the tag list and stores the distance and the time of the measurement of each tag separately.
+
+3. **Group Monitoring**
+
+```arduino
+    if (isTagActive(i)) {
+      activeTags++;
+      if (tagDistance[i] > NEARBY_THRESHOLD) {
+        tagBeyondThreshold = true;
+      }
+    }
+```
+
+A tag is active when it sent a valid measurement during the last two seconds. The `loop()` function counts the active tags and checks if any of them is beyond the threshold of 100 centimeters, and sets the color of the RGB LED accordingly.
+
+On the Arduino Stella, the sketch uses the `MulticastResponder` class, which configures the board as a controlee of a multicast session. The rest of the sketch is the same as in the [Two-Way Ranging](#two-way-ranging) section.
+
+### Testing the Example
+
+Once the UNO Q and the tags are running, the Serial Monitor of the UNO Q shows one line for each ranging round, with the distance of every active tag and the threshold, in centimeters:
+
+![UNO Q Serial Monitor output showing the distance of each tag](assets/user-manual-15.png)
+
+To plot these values in real time, close the Serial Monitor of the UNO Q and open the Serial Plotter from `Tools > Serial Plotter`:
+
+![Distance of each tag and threshold in the Serial Plotter](assets/user-manual-16.gif)
+
+The Serial Plotter shows one curve for each active tag and the threshold as a horizontal line. Move the tags closer to and further from the UNO UWB Shield and check how each curve changes independently.
+
+The RGB LED of the UNO Q shows the state of the group of tags, as described in the table below.
+
+| **LED Color** |                          **State**                          |
+|:-------------:|:-----------------------------------------------------------:|
+|    Blue 🔵    | No tag sent a valid measurement during the last two seconds |
+|    Green 🟢   |        All the active tags are within 100 centimeters       |s
+|     Red 🔴    |   At least one active tag is further than 100 centimeters   |
+
+The white LED of each Arduino Stella blinks faster as the tag gets closer to the UNO UWB Shield, and blinks at a fast and constant rate when no measurements are received.
 
 ## Multi-Session Ranging
 
