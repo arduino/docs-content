@@ -1405,7 +1405,7 @@ The terms HDMI, HDMI High-Definition Multimedia Interface, HDMI trade dress and 
 |  5  | Arduino Shop            | [https://store.arduino.cc/](https://store.arduino.cc/)                                     |
 |  6  | Compliance Documents    | [https://docs.arduino.cc/certifications/](https://docs.arduino.cc/certifications/)         |
 
-# Versionshistorie des Dokuments
+# Versionshistorie des Dokuments <!--update to 'Change Log'-->
 
 | **Datum**   | **Revision** | **Änderungen**         |
 | :--------: | :----------: | ------------- |

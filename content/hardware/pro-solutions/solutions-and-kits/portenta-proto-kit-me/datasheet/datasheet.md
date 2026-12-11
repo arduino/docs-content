@@ -24,6 +24,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # CONTENTS
+
 ## Application Examples
 
 <p style="text-align: justify;">The Arduino Portenta Proto Kit ME (Motion Environment) is not just a prototyping platform, it is a versatile toolkit for innovation in motion detection and environmental monitoring, designed for applications across industrial automation, smart buildings and logistics. Discover how the Portenta Proto Kit ME can bring your ideas to life through the following application examples:</p>
@@ -43,6 +44,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
   - <p style="text-align: justify;"><strong>Route optimization</strong>: Collect motion and environmental data to optimize delivery routes, integrating real-time insights through Cloud analytics for enhanced operational efficiency.</p>
 
 ## Features
+
 ### Kit Contents
 
 <p style="text-align: justify;">The Arduino Portenta Proto Kit ME includes all the hardware components necessary to prototype motion detection and environmental monitoring applications effectively. Below is the list of included items and its main features and specifications:</p>
@@ -347,7 +349,7 @@ The figures below show the main dimensions of the kit in a stacked configuration
 |    10   |  Portenta Mid Carrier Documentation | https://docs.arduino.cc/hardware/portenta-mid-carrier/  |
 |    11   | Arduino Pro 4G Module Documentation | https://docs.arduino.cc/hardware/pro-4g-module/         |
 
-## Document Revision History
+## Change Log
 
 |  **Date**  | **Revision** |   **Changes**  |
 |:----------:|:------------:|:--------------:|

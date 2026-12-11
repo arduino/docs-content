@@ -16,6 +16,7 @@ The **Arduino® Nicla Voice** packs machine-learning capabilities on the edge in
 Implement always-on speech recognition with the Nicla Voice. The board integrates a dedicated Neural Decision Processor **Syntiant® NDP 120** able to run multiple AI algorithms at the same time. Leverage the built-in microphone, nRF52832 microcontroller, Bluetooth® Low Energy module, 6-axis IMU and 3-axis magnetometer to create your own wireless sensor network for machine learning applications with low power consumption capabilities.
 
 # Target areas:
+
 noise and vibration detection, low-power speech recognition, contactless operations, gesture recognition
 
 **Product Intended Use**
@@ -95,6 +96,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 ## The Board
 
 ### Application Examples
+
 The Arduino® Nicla Voice is your cutting edge development and deployment solution taking advantage of Syntiant® NDP120, a neural decision processor that will let you run multiple AI algorithms. Deploy predictive maintenance, gesture and speech recognition, and contactless applications in a miniaturized form factor. A 6-axis motion sensor, a magnetometer, and always-on speech recognition on the edge are at your disposal for unrestricted research and development. On-board Bluetooth® Low Energy connectivity grants interoperability with compatible Nicla, Portenta, and MKR devices for scalability. Ultra-low power consumption enables long lasting device life-time and wide range of deployment possibilities.
 
 - **Automated Intruder Detection System**:
@@ -107,22 +109,25 @@ Nicla Voice can be used to predict the wear of industrial equipment, machinery a
 With the built-in microphone and its tiny form factor, you can easily equip an existing setup with the Nicla Voice to improve the workflow by adding speech recognition like voice commands. Moreover, an always-on speech recognition application can be developed thanks to the ultra low-power Syntiant® NDP120 Neural Decision Processor™.
 
 ### Accessories (Not Included)
+
 - Single-cell Li-ion/Li-Po battery
 
 ### Related Products
+
 - ESLOV connector
 - Arduino® Portenta H7 (SKU: ABX00042)
 - Arduino® Portenta H7 Lite (SKU: ABX00045)
 - Arduino® Portenta H7 Lite Connected (SKU: ABX00046)
 - Arduino® Nicla Sense ME (SKU: ABX00050)
 
-
 ### Assembly Overview
+
 ![Example: Example of a typical solution for remote environmental sensing including an Arduino® Nicla Voice, Arduino® Portenta H7 and battery. Notice the orientation of the battery's cable in the board's connector.](assets/niclaVoiceSolutionOverview.png)
 
 **Note**: The NTC pin on the battery connector is optional. This is a feature that allows safer use and thermal shutoff of the PMIC.
 
 ## Ratings
+
 | Symbol               | Description                      | Min                                 | Typ | Max                                 | Unit |
 | -------------------- | -------------------------------- | ----------------------------------- | --- | ----------------------------------- | ---- |
 | V<sub>IN</sub>       | Input voltage from VIN pad       | 3.5                                 | 5.0 | 5.5                                 | V    |
@@ -135,6 +140,7 @@ With the built-in microphone and its tiny form factor, you can easily equip an e
 **Note** : V<sub>DDIO_EXT</sub> is software programmable. While the ADC inputs can accept up to 3.3 V, the maximum value is at the ANNA-B112 operating voltage.
 
 All I/O pins operate at V<sub>DDIO_EXT</sub> apart from the following:
+
 - ADC1 and ADC2 - 1.8 V
 - JTAG_SAMD11 - 3.3 V
 - JTAG_ANNA - 1.8 V
@@ -144,6 +150,7 @@ All I/O pins operate at V<sub>DDIO_EXT</sub> apart from the following:
 **<sup>2</sup>** : If the internal V<sub>DDIO_EXT</sub> is disabled by software, it is possible to supply it externally.
 
 ## Power Consumption
+
 | Description                                                   | Min | Typ  | Max | Unit |
 | ------------------------------------------------------------- | --- | ---- | --- | ---- |
 | Standby                                                       | -   | 0.46 | -   | mA   |
@@ -193,26 +200,33 @@ The measurements have been performed with VBAT = 3.7 V. Alexa demo corresponds t
 ![Nicla Voice Front View](assets/front.svg)
 
 ### Microcontroller
+
 The Arduino® Nicla Voice is powered by a nRF52832 SoC within the ANNA-B112 module (MD1). The nRF52832 SoC is built around an Arm® Cortex®-M4 microcontroller with floating point unit running at 64 MHz. Sketches are stored inside the nRF52832 internal 512 KB FLASH which is shared with the bootloader. 64 KB SRAM is available to the user. The ANNA-B112 acts as the SPI host for the data logging 16MB flash (U7). While the module itself runs at 1.8 V, a level shifter can adjust the logic level between 1.8 V and 3.3 V depending on the LDO set in BQ25120 (U9). An external oscillator (Y1) provides a 32 KHz signal. The ANNA-B112 acts as the SPI host for the data logging 16MB flash (U7) and the Syntiant® NDP120 IC (U3).
 
 ### Neural Decision Processor
+
 The Arduino® Nicla Voice integrates a Neural Decision Processor™ NDP120 from Syntiant® (U3). The NDP120 leverages Syntiant Core 2™ ultra-low-power deep neural network inference engine to move larger neural networks into always-on domains with the capacity to run multiple applications simultaneously with minimal power consumption, including keyword spotting and event detection. The Syntiant® NDP120 IC (U3) also acts as the SPI host for the BMM150 3-axis magnetometer (U4) and the BMI270 6-axis IMU (U15).
 
 ### IMU
+
 The Nicla Voice provides 9-axis IMU capabilities, by the combination of the 3-axis BMM150 (U4) and 6-axis BMI270 (U15) ICs. The BMI270 includes both a three-axis gyroscope as well as a three-axis accelerometer, while the BMM150 is capable of sensing magnetic field variations in all three dimensions. The information obtained can be used for measuring raw movement parameters as well as for machine learning. Both are connected via an SPI connection to the Syntiant® NDP120 IC (U3).
 
 ### RGB LED
+
 An I2C LED driver (U8) drives the common anode RGB LED (DL1) and is capable of a maximum output of 40 mA. It is driven by the ANNA-B112 (U5) microcontroller.
 
 ### Microphone
+
 The IM69D130V01XTSA1 microphone IC (U2) includes two near identical MEMS microphones with a common membrane. The audio signal is transported over a PDM channel to the NDP120 (U3). An external microphone can be added using the J6 connector, which is also connected to the NDP120 (U3) over a separate PDM channel. Internal microphone (U2) and optional external microphone (J6) are on PDM 0 and PDM 1 channels respectively. 
 
 ### USB Bridge
+
 The SAMD11 microcontroller (U1) is dedicated to act as both the USB bridge as well as the JTAG controller for the ANNA-B112. A logic level translator (U13) acts as an in between to translate 3.3 V logic to 1.8 V for the ANNA-B112. The 3.3 V voltage is generated from the USB voltage by a LDO (U14).
 
 <div style="page-break-after: always;"> </div>
 
 ### Power Tree
+
 ![Nicla Voice Power Tree](assets/niclaVoice_Power_Tree.png)
 
 The **Arduino® Nicla Voice** can be powered via micro USB (J7), ESLOV (J5) or VIN pin. The input power is converted into the relevant voltages via the BQ2512BAYFPR IC (U9). A Schottky diode provides reverse polarity protection to the USB and ESLOV voltages. When voltage is supplied via the micro USB, a linear 3.3 V regulator also provides power to the SAMD11 microcontroller used for programming the board as well as for JTAG and SWD. The LED driver (U8) and RGB Leds (DL1) are driven by a boost voltage of 5V. All other components operate off the 1.8 V rail regulated by a buck converter. PMID acts as an OR switch between VIN and BATT and operates the LED driver. All I/O broken out to the pins are fed through a bi-direction voltage translator running at V<sub>DDIO_EXT</sub>.
@@ -220,22 +234,26 @@ The **Arduino® Nicla Voice** can be powered via micro USB (J7), ESLOV (J5) or V
 Additionally, the BQ25120AYFPR (U9) also provides support for a single cell 3.7 V LiPo/Li-ion battery pack connected to J4, allowing the use of the board as a wireless sensor network.
 
 ## Board Operation
+
 ### Getting Started - IDE
+
 If you want to program your Arduino® Nicla Voice while offline you need to install the Arduino® Desktop IDE **[1]**. To connect the Arduino® Nicla Voice to your computer, you’ll need a micro USB cable.
 
 ### Getting Started - Arduino Cloud Editor
+
 All Arduino® boards, including this one, work out-of-the-box on the Arduino® Cloud Editor **[2]**, by just installing a simple plugin. 
 
 The Arduino® Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow **[3]** to start coding on the browser and upload your sketches onto your board.
 
 ### Getting Started - Arduino Cloud
+
 All Arduino® IoT enabled products are supported on Arduino® Cloud which allows you to log, graph and analyze sensor data, trigger events, and automate your home or business.
 
 ### Getting Started - ESLOV
 
 The Nicla Voice board features an onboard ESLOV connector meant as an **extension** of the I2C communication bus; the board itself can act as a secondary ESLOV controller or peripheral. The ESLOV connector simplifies connecting various sensors, actuators, and other modules to the Nicla Voice without soldering or wiring.
 
- The ESLOV connector is a small 5-pin connector with a 1.00 mm pitch; the mechanical details of the connector can be found in the connector's datasheet.
+The ESLOV connector is a small 5-pin connector with a 1.00 mm pitch; the mechanical details of the connector can be found in the connector's datasheet.
 
 The pin layout of the Nicla Voice ESLOV connector is the following:
 
@@ -250,15 +268,19 @@ The manufacturer part number of the ESLOV connector is SM05B-SRSS and its matchi
 **Note**: Pin 1 of the ESLOV connector of the Nicla Voice board is a **5V voltage input**, not a voltage output. This means that the Nicla Voice is intended to be used as a secondary or a peripheral board of a main board or controller with an ESLOV connector with a 5V output like, for example, the Portenta H7.
 
 ### Sample Sketches
+
 Sample sketches for the Arduino® Nicla Voice can be found either in the “Examples” menu in the Arduino® IDE or in the “Documentation” section of the Arduino® Pro website **[4]**.
 
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on ProjectHub **[5]**, the Arduino® Library Reference **[6]** and the online store **[7]** where you will be able to complement your board with sensors, actuators and more.
 
 ### Board Recovery
+
 All Arduino® boards have a built-in bootloader which allows flashing the board via USB. In case a sketch locks up the processor and the board is not reachable anymore via USB, it is possible to enter bootloader mode by double-tapping the reset button right after power up.
 
 ## Connector Pinouts
+
 All the pins on J1 and J2 (excluding fins) are referenced to the V<sub>DDIO_EXT</sub> voltage which can be generated internally or supplied externally.
 
 ### J1 Nicla Header A
@@ -366,34 +388,12 @@ The product labeling of the Arduino Nicla Voice is shown in the image below.
 
 ![Nicla Voice Product Labeling](assets/niclaVoice-leaflet.png)
 
-
-### Declaration of Conformity CE DoC (EU)
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed.
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
-
 ### Conflict Minerals Declaration
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas.
 
 ## FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions:
@@ -457,7 +457,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Project Hub                        | https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending                            |
 | Online Store                       | https://store.arduino.cc/                                                                           |
 
-## Revision History
+## Change Log
 
 | **Date**   | **Revision** | **Changes**                          |
 |------------|--------------|--------------------------------------|
@@ -467,7 +467,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 11/06/2024 | 4            | Product Labeling section added       |
 | 03/09/2024 | 5            | Cloud Editor updated from Web Editor |
 | 20/10/2026 |       6      | Added note for Intended Use |
-
+| 10/12/2026 |       7      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
 
 ## Product Warnings and Disclaimers
 

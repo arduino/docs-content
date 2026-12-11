@@ -9,9 +9,11 @@ type: maker
 # 中文 (ZH)
 
 # 描述
+
 Arduino UNO R3 是熟悉电子技术和编码的完美开发板。这款多功能开发板配备了著名的 ATmega328P 和 ATMega 16U2 处理器。该开发板将为您带来 Arduino 世界绝佳的初次体验。
 
 # 目标领域：
+
 创客、介绍、工业领域
 
 **产品预期用途**
@@ -21,6 +23,7 @@ Arduino 硬件产品主要用于开发和原型制作，但也可能支持生产
 请访问 [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/)，查看完整的《Arduino 硬件产品：预期用途与安全模型》。
 
 # 特点
+
 * **ATMega328P** 处理器
     * **内存**
         * AVR CPU 频率高达 16 MHz
@@ -56,8 +59,11 @@ Arduino 硬件产品主要用于开发和原型制作，但也可能支持生产
         * 2.7-5.5 伏特
 
 # 目录
+
 ## 电路板简介
+
 ### 应用示例
+
 UNO 电路板是 Arduino 的旗舰产品。无论您是初次接触电路板产品，还是将 UNO 用作教育或工业相关任务的工具，UNO 都能满足您的需求。 
 
 **初次接触电子技术:** 如果这是您第一次参与编码和电子技术项目，那么就从我们最常用、记录最多的电路板 Arduino UNO 开始吧。它配备了著名的 ATmega328P 处理器、14 个数字输入/输出引脚、6 个模拟输入、USB 连接、ICSP 接头和复位按钮。该电路板包含了您获得良好的 Arduino 初次体验所需的一切。
@@ -67,6 +73,7 @@ UNO 电路板是 Arduino 的旗舰产品。无论您是初次接触电路板产�
 **教育用途:** 尽管我们推出 UNO R3 电路板已有大约十年之久，但它仍被广泛用于各种教育用途和科学项目。该电路板的高标准和一流性能使其成为从传感器采集实时数据和触发复杂实验室设备等各种应用场合的绝佳资源。 
 
 ### 相关产品
+
 * Starter Kit
 * Arduino UNO R4 Minima
 * Arduino UNO R4 WiFi
@@ -93,6 +100,7 @@ UNO 电路板是 Arduino 的旗舰产品。无论您是初次接触电路板产�
 ## 功能概述
 
 ### 电路板拓扑结构
+
 俯视图
 
 ![电路板拓扑结构](assets/boardTopology.png)
@@ -108,6 +116,7 @@ UNO 电路板是 Arduino 的旗舰产品。无论您是初次接触电路板产�
 | Y1       | ECS-160-20-4X-DU 振荡器    |          |                                       |
 
 ### 处理器
+
 主处理器是 ATmega328P，运行频率高达 20 MHz。它的大部分引脚都与外部接头相连，但也有一些引脚用于与 USB 桥协处理器进行内部通信。
 
 ### 电源树
@@ -117,25 +126,31 @@ UNO 电路板是 Arduino 的旗舰产品。无论您是初次接触电路板产�
 ## 电路板操作
 
 ### 入门指南 - IDE
+
 如需在离线状态下对 Arduino UNO R3 进行编程，则需要安装 [Arduino Desktop IDE](https://www.arduino.cc/en/Main/Software) [1] 若要将 Arduino UNO 连接到计算机，需要使用 USB-B 电缆。如 LED 指示灯所示，该电缆还可以为电路板供电。
 
 ### 入门指南 - Arduino Cloud Editor
+
 包括本电路板在内的所有 Arduino 电路板，都可以在 [Arduino Cloud Editor](https://create.arduino.cc/editor) [2] 上开箱即用，只需安装一个简单的插件即可。
 
 Arduino Cloud Editor 是在线托管的，因此它将始终提供最新功能并支持所有电路板。接下来**[3]**开始在浏览器上编码并将程序上传到您的电路板上。
 
 ### 示例程序
+
 Arduino UNO R3 的示例程序可以在 Arduino IDE 的“示例”菜单或 [Arduino 网站](https://www.arduino.cc/) [4] 的“文档”部分找到
 
 ### 在线资源
+
 现在，您已经了解该电路板的基本功能，就可以通过查看 Arduino [Project Hub](https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending) **[5]**、[Arduino Library Reference](https://www.arduino.cc/reference/en/) **[6]** 以及在线 [Arduino 商店](https://store.arduino.cc/) **[7]**上的精彩项目来探索它所提供的无限可能性；在这些项目中，您可以为电路板配备传感器、执行器等。
 
 <div style="page-break-after:always;"></div>
 
 ## 连接器引脚布局
+
 ![布局](assets/pinout.png)
 
 ### JANALOG
+
 | 引脚  | **功能** | **类型**         | **描述**                                 |
 | ---- | ------------ | ---------------- | ----------------------------------------------- |
 | 1    | NC           | NC               | 未连接                                   |
@@ -185,45 +200,6 @@ Arduino UNO R3 的示例程序可以在 Arduino IDE 的“示例”菜单或 [Ar
 ![电路板外形图](assets/boardOutline.png)
 
 ## Certifications
-
-### Declaration of Conformity CE DoC (EU)
-
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA). 
-
-|                                                         |                                                   |
-| ------------------------------------------------------- | ------------------------------------------------- |
-| **ROHS 2 Directive 2011/65/EU**                         |                                                   |
-| Conforms to:                                            | EN50581:2012                                      |
-| **Directive 2014/35/EU. (LVD)**                         |                                                   |
-| Conforms to:                                            | EN 60950-1:2006/A11:2009/A1:2010/A12:2011/AC:2011 |
-| **Directive 2004/40/EC & 2008/46/EC & 2013/35/EU, EMF** |                                                   |
-| Conforms to:                                            | EN 62311:2008                                     |
-
- 
-
-
-
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment. 
-
-| Substance                              | **Maximum limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions: No exemptions are claimed. 
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration 
 
@@ -291,7 +267,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Library Reference                      | https://www.arduino.cc/reference/en/                                     |
 | Arduino Store                          | https://store.arduino.cc/                                                |
 
-## Revision History
+## Change Log
 
 | Date       | **Revision** | **Changes**                      |
 | ---------- | ------------ | -------------------------------- |
@@ -299,3 +275,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 26/07/2023 | 2            | General Update                   |
 | 25/04/2024 | 3            | Updated link to new Cloud Editor |
 | 20/10/2026 | 4            | Added note for Intended Use, and divided language |
+| 10/12/2026 |       5      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

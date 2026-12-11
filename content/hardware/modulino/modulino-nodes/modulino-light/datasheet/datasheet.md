@@ -24,6 +24,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Contents
+
 ## Application Examples
 
 - **Colour Recognition**
@@ -38,6 +39,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 <div style="page-break-after: always;"></div>
 
 ## Features
+
 - **LTR-381RGB-01 sensor** providing ambient light, RGB colour, and infrared measurements.
 - **High-precision colour detection** with separate red, green, and blue channels for accurate colour identification.
 - **Ambient light sensing** with wide dynamic range for automatic lighting control.
@@ -45,12 +47,14 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 - **I2C (Qwiic)** interface for solder-free integration; operates at **3.3V**.
 
 ### Contents
+
 | **SKU**    | **Name**            | **Purpose**                                   | **Quantity** |
 | ---------- | ------------------- | --------------------------------------------- | ------------ |
 | ABX00111   | Modulino® Light     | Ambient light, RGB and infrared sensor       | 1            |
 |            | I2C Qwiic cable     | Compatible with the Qwiic standard            | 1            |
 
 ## Related Products
+
 - *SKU: ASX00027* - [Arduino® Sensor Kit](https://store.arduino.cc/products/arduino-sensor-kit)
 - *SKU: K000007* - [Arduino® Starter Kit](https://store.arduino.cc/products/arduino-starter-kit-multi-language)
 - *SKU: AKX00026* - [Arduino® Oplà IoT Kit](https://store.arduino.cc/products/opla-iot-kit)
@@ -59,27 +63,31 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 ## Rating
 
 ### Recommended Operating Conditions
+
 - **Powered at 3.3 V** through the Qwiic interface (in accordance with the Qwiic standard)
 - **Operating temperature:** -30 °C to +70 °C
 
 **Typical current consumption:**
 - ~200 µA active measurement
 
-
 ## Power Tree
+
 The power tree for the Modulino® Light can be consulted below:
 
 ![Modulino® Light Power Tree](assets/Modulino_Light_Power_Tree.png)
 
 ## Block Diagram
+
 This node is designed to be placed on an I2C bus, allowing the on-board LTR-381RGB-01 sensor to communicate with a host microcontroller via I2C.
 
 ![Modulino® Light block diagram](assets/Modulino_Light_Block_Diagram.png)
 
 ## Functional Overview
+
 The Modulino® Light uses the LTR-381RGB-01 sensor to measure ambient light levels, detect RGB colour components, and sense infrared radiation. The sensor communicates via I2C (through the Qwiic connector at 3.3V) and provides an interrupt output for event-driven applications. The sensor can distinguish between different light sources and accurately measure colour characteristics.
 
 ### Technical Specifications
+
 | **Specification**       | **Details**                                      |
 | ----------------------- | ------------------------------------------------ |
 | **Sensor**              | LTR-381RGB-01                                    |
@@ -93,6 +101,7 @@ The Modulino® Light uses the LTR-381RGB-01 sensor to measure ambient light leve
 ### Pinout
 
 **Qwiic / I2C (1×4 Header)**  
+
 | **Pin** | **Function**            |
 | ------- | ----------------------- |
 | GND     | Ground                 |
@@ -102,7 +111,8 @@ The Modulino® Light uses the LTR-381RGB-01 sensor to measure ambient light leve
 
 These pads and the Qwiic connectors share the same I2C bus. You can optionally solder header pins here.
 
-**Additional 1×4 Header (LTR-381RGB-01 Signals)**  
+**Additional 1×4 Header (LTR-381RGB-01 Signals)** 
+
 | **Pin** | **Function**                         |
 | ------- | ------------------------------------ |
 | GND     | Ground                              |
@@ -115,9 +125,9 @@ These pads and the Qwiic connectors share the same I2C bus. You can optionally s
 ![Pinout Overview](assets/LightPinouts.png)
 
 ### Power Specifications
+
 - **Nominal operating voltage:** 3.3 V via Qwiic
 
-### Mechanical Information
 ### Mechanical Information
 
 ![Modulino® Light Mechanical Information](assets/LightMec.png)
@@ -130,6 +140,7 @@ These pads and the Qwiic connectors share the same I2C bus. You can optionally s
 ![Modulino® Node Shape](assets/GenMech.png)
 
 ### I2C Address Reference
+
 | **Board Silk Name** | **Sensor**       | **Modulino® I2C Address (HEX)** | **Editable Addresses (HEX)**              | **Hardware I2C Address (HEX)** |
 |---------------------|------------------|--------------------------------|-------------------------------------------|--------------------------------|
 | MODULINO LIGHT      | LTR-381RGB-01    | 0x53                           | Fixed hardware address                     | 0x53                           |
@@ -137,9 +148,11 @@ These pads and the Qwiic connectors share the same I2C bus. You can optionally s
 **Note:** The default and only address is **0x53**. This sensor has a fixed I2C address that cannot be changed.
 
 ## Device Operation
+
 The Modulino® Light operates as an I2C target device on the Qwiic bus. A host microcontroller can read ambient light values, RGB colour components, and infrared levels.  The INT pin can be configured to trigger interrupts when measurements exceed programmed thresholds.
 
 ### Getting Started
+
 Use any standard Arduino or microcontroller environment at 3.3 V. The Arduino_LTR381RGB library provides comprehensive functions for colour detection, ambient light measurement, and infrared sensing. The sensor should be positioned to face the light source or object being measured, with the sensing area unobstructed.
 
 # Certifications
@@ -155,31 +168,6 @@ Use any standard Arduino or microcontroller environment at 3.3 V. The Arduino_LT
 |        RoHS       |     Yes    |
 |       REACH       |     Yes    |
 |        WEEE       |     Yes    |
-
-## Declaration of Conformity CE DoC (EU)
-
-<p style="text-align: justify;">We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).</p>
-
-## Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-
-<p style="text-align: justify;">Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.</p>
-
-| Substance                              | **Maximum limit (ppm)** |
-|----------------------------------------|-------------------------|
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl) phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions: No exemptions are claimed.
-
-<p style="text-align: justify;">Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.</p>
 
 ## FCC WARNING
 
@@ -220,8 +208,10 @@ Operation is subject to the following two conditions:
 | Library Reference         | [https://github.com/arduino-libraries/](https://github.com/arduino-libraries/)                                                                                                            |
 | Online Store              | [https://store.arduino.cc/](https://store.arduino.cc/)                                                                                                                                    |
 
-# Revision History
+# Change Log
+
 | **Date**   | **Revision** | **Changes**                       |
 |------------|--------------|-----------------------------------|
 | 14/10/2025 | 1            | First release                     |
 | 20/10/2026 |       2      | Added note for Intended Use |
+| 10/12/2026 |       3      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

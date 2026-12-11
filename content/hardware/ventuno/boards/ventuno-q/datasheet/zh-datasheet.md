@@ -1403,7 +1403,7 @@ Les dispositifs ne doivent pas être utilisés pour commander des systèmes d'a�
 |  5  | Arduino Store     | [https://store.arduino.cc/](https://store.arduino.cc/)                                     |
 |  6  | Compliance Documents    | [https://docs.arduino.cc/certifications/](https://docs.arduino.cc/certifications/)         |
 
-# 文档修订历史
+# 文档修订历史 <!--Update to 'Change Log'-->
 
 | **日期**   | **修订号** | **变更内容**   |
 | :--------: | :----------: | ------------- |

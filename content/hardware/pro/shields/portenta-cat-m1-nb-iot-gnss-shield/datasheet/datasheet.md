@@ -11,6 +11,7 @@ author: Ali Jahangiri
 Unleash the global connectivity and positioning capabilities of your Portenta or MKR board with the **Arduino® Portenta Cat. M1/NB IoT GNSS Shield**. This shield enables cellular connectivity to both Cat. M1 and NB-IoT networks. Easily track your valuable assets across the city or worldwide with your choice of GPS, GLONASS, Galileo or BeiDou.
 
 # Target areas:
+
 Internet of Things, outdoor asset tracking, positioning, cellular connectivity, fleet management
 
 # Features
@@ -53,12 +54,12 @@ Internet of Things, outdoor asset tracking, positioning, cellular connectivity, 
 - MKR and Portenta Compatible
   - MKR requires headers
  
-
 # Contents
 
 ## The Board
 
 ### Application Examples
+
 Enter the world of global asset tracking with the **Arduino® Portenta Cat. M1/NB IoT GNSS Shield**. This shield can connect to your Portenta/MKR board enabling a wide range of applications.
 
 - **Global asset tracking**
@@ -71,19 +72,24 @@ Enter the world of global asset tracking with the **Arduino® Portenta Cat. M1/N
   Manage your MaaS (Mobility as a Service) solution across the city or between borders. Track, analyze and dynamically manage your fleet to optimize fuel usage, increase your customers' satisfaction and reduce transport times. Enable predictive maintenance and remote diagnostics to ensure your business runs smoothly with minimal downtime.
 
 ### Accessories (Not Included)
+
 - Active GNSS Antenna (e.g. ECHO19/0.1M/UFL/S/S/17)
 - GSM/UMTS Antenna (SKU: X000016)
 
 ### Related Products
+
 - Arduino® Portenta H7 (SKU: ABX00042)
 - Arduino® Portenta H7 Lite (SKU: ABX00045)
 - Arduino® Portenta H7 Lite Connected (SKU: ABX00046)
 
 ### Assembly Overview
+
 ![Example of a typical assembly including an Arduino® Portenta H7 and Arduino® Portenta Cat. M1/NB IoT GNSS Shield.](assets/thalesShieldSolutionOverview_60.png)
 
 ## Ratings
+
 ### Recommended Operating Conditions
+
 | Symbol           | Description                        | Min  | Typ  | Max  | Unit |
 | ---------------- | ---------------------------------- | :--: | :--: | :--: | :--: |
 | V<sub>cc</sub>   | Input Voltage from Portenta        | 3.2  | 3.3  | 3.4  |  V   |
@@ -93,11 +99,15 @@ Enter the world of global asset tracking with the **Arduino® Portenta Cat. M1/N
 **<sup>(1)</sup>:** Temperatures under -30°C may cause instability in the TX62 operation.
 
 ## Functional Overview
+
 ### Block Diagram
+
 ![Portenta Cat. M1/NB IoT GNSS Shield Block Diagram](assets/thalesShieldBlockDiagram.svg)
 
 ### Board Topology
+
 ### Top View
+
 ![Portenta Cat. M1/NB IoT GNSS Shield Top View](assets/thalesShieldTopTopology.svg)
 
 | **Ref.** |         **Description**          | **Ref.** |        **Description**        |
@@ -107,6 +117,7 @@ Enter the world of global asset tracking with the **Arduino® Portenta Cat. M1/N
 |    U1    |   TX62-W Cellular-GNSS Module    | U2,U5,U7 | 74LVCH2T45GT Level Translator |
 
 ### Bottom View
+
 ![Portenta Cat. M1/NB IoT GNSS Shield Bottom View](assets/thalesShieldBackTopology.svg)
 
 | **Ref.** |                    **Description**                    | **Ref.** |                  **Description**                  |
@@ -117,6 +128,7 @@ Enter the world of global asset tracking with the **Arduino® Portenta Cat. M1/N
 
 
 ### Cellular Connectivity
+
 The **Arduino® Portenta Cat. M1/NB IoT GNSS Shield** provides access to various cellular networks via the TX62-W Module (U1). It is possible to connect an external cellular antenna via a micro UFL connector (J7). Both SMS and data transfer functionality are provided. SMS messages can be stored in the SIM card module.  The modem is addressable via AT commands. Modem status is provided by the RGB LED (DL1). The input impedance for the cellular antenna is 50Ω.
 
 <div style="background-color: #FFFFE0; border-left: 6px solid #FFD700; margin: 20px 0; padding: 15px;">
@@ -125,9 +137,8 @@ The **Arduino® Portenta Cat. M1/NB IoT GNSS Shield** provides access to various
 </p>
 </div>
 
-
-
 ### Service Provider Compatibility and End-Device Certification
+
 Please be aware that the Portenta Cat. M1/NB IoT GNSS Shield is not certified as an end device by all cellular network providers. 
 
 If you encounter difficulties with network connection, we recommend checking with your service provider to verify if End-Device certification is required for network access. Switching to a provider that does not have such requirements may resolve these issues.
@@ -135,6 +146,7 @@ If you encounter difficulties with network connection, we recommend checking wit
 We advise reviewing this compatibility information during setup to ensure optimal device performance and to prevent potential service interruptions.
 
 ### Positioning
+
 Four major GNSS systems are supported by the **Arduino® Portenta Cat. M1/NB IoT GNSS Shield**. NMEA protocol is used for the transmission of GNSS information. An active antenna can be connected via the micro UFL connector (J8) and should have a bias voltage of 3.0V. The input impedance for the GNSS antenna connector is 50Ω. For compatibility with all GNSS systems, the antenna should support bands over the 1559 - 1606 MHz frequency range.
 
 <div style="background-color: #FFFFE0; border-left: 6px solid #FFD700; margin: 20px 0; padding: 15px;">
@@ -144,6 +156,7 @@ Four major GNSS systems are supported by the **Arduino® Portenta Cat. M1/NB IoT
 </div>
 
 ### Power Tree
+
 ![Portenta Cat. M1/NB IoT GNSS Shield Power Tree](assets/thalesShieldPowerTree.svg)
 
 Power to the **Arduino® Portenta Cat. M1/NB IoT GNSS Shield** is provided by the host Portenta board via the high-density connector. A 3.0V voltage is provided via TC1185-3.0VCT713 (U8) for the active GNSS antenna.
@@ -158,53 +171,30 @@ Power to the **Arduino® Portenta Cat. M1/NB IoT GNSS Shield** is provided by th
 
 
 ### Sample Sketches
+
 Sample sketches for the **Arduino® Portenta Cat. M1/NB IoT GNSS Shield** can be found either in the “Examples” menu in the Arduino® IDE or in the “Documentation > Tutorials” section of the Arduino® Pro website **[4]**
 
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board, you can explore the endless possibilities it provides by checking exciting projects on ProjectHub **[5]**, the Arduino® Library Reference **[6]** and the online store **[7]**, where you will be able to complement your board with sensors, actuators and more.
 
 ## Mechanical Information
+
 ![Portenta Cat. M1/NB IoT GNSS Shield Mechanical Dimensions](assets/thalesShieldMeMech.svg)
 
 ## Pinout
+
 ![Portenta Cat. M1/NB IoT GNSS Shield Pinouts](assets/thalesPinout.svg)
 
 
 ## Certifications
 
-### Declaration of Conformity CE DoC (EU)
-We declare under our sole responsibility that the products above are in conformity with the
-essential requirements of the following EU Directives and therefore qualify for free movement
-within markets comprising the European Union (EU) and European Economic Area (EEA).
-Radio Equipment Directive (RED) 2014/53/EU
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3
-Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in
-electrical and electronic equipment
-
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl) phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions: No exemptions are claimed.
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
-
 ### Conflict Minerals Declaration
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence, Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas.
 
 ## FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions: 
@@ -270,10 +260,11 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Library Reference                  | https://github.com/arduino/ArduinoCore-mbed/tree/master/libraries/GSM                               |
 | Online Store                       | https://store.arduino.cc/                                                                           |
 
-## Revision History
+## Change Log
 
 | **Date**   | **Revision** | **Changes**                                       |
 |------------|--------------|---------------------------------------------------|
-| 13/02/2025 | 3            | Updated board compatibility list                  |
-| 09/05/2024 | 2            | Additional notes and warnings added. Format fixes |
 | 31/01/2022 | 1            | Initial Version                                   |
+| 09/05/2024 | 2            | Additional notes and warnings added. Format fixes |
+| 13/02/2025 | 3            | Updated board compatibility list                  |
+| 10/12/2026 |       4      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

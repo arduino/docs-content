@@ -30,6 +30,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 # Contents
 
 ## Application Examples
+
 <div style="text-align:justify;">
 
 **Effortless Transition:** Move seamlessly from prototyping to production with the familiar RA4M1 microcontroller present already in the UNO R4 family.
@@ -44,6 +45,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 </div>
 
 ## Features
+
 ### General Specifications Overview
 
 The Nano R4 is an evolution of its predecessor, the Nano Classic, which was previously based on 8-bit AVR microcontrollers. There are thousands of guides, tutorials and books written about the Nano board, where Nano R4 continues its legacy.
@@ -272,6 +274,7 @@ An overview of the Nano R4 high-level architecture is illustrated in the figure 
 ![Arduino Nano R4 Block Diagram](assets/Nano_R4_Block_Diagram.png)
 
 ## Board Topology
+
 ### Overall View
 
 ![Top View of Arduino Nano R4](assets/topViewNanoR4.png)
@@ -320,6 +323,7 @@ The Nano R4 (ABX00142) has dual castellated/through-hole pins around the two lon
 The Nano R4 with headers pre-installed (ABX00143) is also available, providing convenient access for probing and testing.
 
 ### Board Dimensions
+
 Nano R4 board outline and mounting holes dimensions can be seen in following figure; all the dimensions are in mm.
 
 ![Mechanical View of Arduino Nano R4](assets/mechanicalDrawingNanoR4.png)
@@ -350,31 +354,6 @@ The Nano R4 was designed to be usable as a surface-mount module and presents a d
 |     IC (Canada)     |    Yes     |
 |      UKCA (UK)      |    Yes     |
 |   RCM (Australia)   |    Yes     |
-
-### Declaration of Conformity CE DoC (EU)
-
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl) phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed.
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs ([https://echa.europa.eu/web/guest/candidate-list-table](https://echa.europa.eu/web/guest/candidate-list-table)), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration
 
@@ -449,4 +428,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 23/05/2025 | 2            | Headers variant added                 |
 | 07/07/2025 | 3            | ADC and current limitation info added |
 | 20/10/2026 |       4      | Added note for Intended Use |
-
+| 10/12/2026 |       5      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

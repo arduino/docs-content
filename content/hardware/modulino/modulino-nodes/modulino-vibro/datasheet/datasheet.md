@@ -24,6 +24,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Contents
+
 ## Application Examples
 
 - **Haptic Feedback**
@@ -38,6 +39,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 <div style="page-break-after: always;"></div>
 
 ## Features
+
 - **Compact vibration motor** (VZ43FM1B8230001L) providing strong tactile feedback at 12,000 rpm.
 - Integrated **STM32C011F4** microcontroller providing I2C interface by default.
 - **N-channel MOSFET** (2N7002KT1G) for efficient motor control..
@@ -45,12 +47,14 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 - Ideal for **haptic feedback** and **vibration alerts** in interactive projects.
 
 ### Contents
+
 | **SKU**    | **Name**              | **Purpose**                            | **Quantity** |
 | ---------- | --------------------- | -------------------------------------- | ------------ |
 | ABX00130   | Modulino® Vibro       | Vibration motor for haptic feedback    | 1            |
 |            | I2C Qwiic cable       | Compatible with the Qwiic standard     | 1            |
 
 ## Related Products
+
 - *SKU: ASX00027* - [Arduino® Sensor Kit](https://store.arduino.cc/products/arduino-sensor-kit)
 - *SKU: K000007* - [Arduino® Starter Kit](https://store.arduino.cc/products/arduino-starter-kit-multi-language)
 - *SKU: AKX00026* - [Arduino® Oplà IoT Kit](https://store.arduino.cc/products/opla-iot-kit)
@@ -59,27 +63,33 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 ## Rating
 
 ### Recommended Operating Conditions
+
 - **Powered at 3.3 V** through the Qwiic interface (in accordance with the Qwiic standard)
 - **Operating temperature:** -40 °C to +85 °C
 
 **Typical current consumption:**
+
 - Microcontroller: ~3.4 mA
 - Motor active: ~67 mA typical, 85 mA maximum
 
 ## Power Tree
+
 The power tree for the Modulino® Vibro can be consulted below:
 
 ![Modulino® Vibro Power Tree](assets/Modulino_Vibro_Power_Tree.png)
 
 ## Block Diagram
+
 This node includes an STM32C011F4 microcontroller that controls a vibration motor through an N-channel MOSFET. It communicates via I2C by default, but can be reprogrammed via SWD for custom functionality.
 
 ![Modulino® Vibro Block Diagram](assets/Modulino_Vibro_Block_Diagram.png)
 
 ## Functional Overview
+
 The Modulino® Vibro node receives vibration commands via I2C and controls the VZ43FM1B8230001L motor through a 2N7002KT1G N-channel MOSFET. The STM32C011F4 microcontroller manages PWM control for variable intensity vibration patterns. Advanced users can re-flash the microcontroller via SWD for custom vibration sequences or additional logic.
 
 ### Technical Specifications (Module-Specific)
+
 | **Specification**       | **Details**                                     |
 | ----------------------- | ----------------------------------------------- |
 | **Microcontroller**     | STM32C011F4                                     |
@@ -93,6 +103,7 @@ The Modulino® Vibro node receives vibration commands via I2C and controls the V
 ### Pinout
 
 **Qwiic / I2C (1×4 Header)**  
+
 | **Pin** | **Function**              |
 |---------|---------------------------|
 | GND     | Ground                   |
@@ -103,6 +114,7 @@ The Modulino® Vibro node receives vibration commands via I2C and controls the V
 These pads and the Qwiic connectors share the same I2C bus at 3.3 V.
 
 **Additional 1×8 Header (Motor & MCU Signals)**
+
 | **Pin** | **Function**   |
 |---------|----------------|
 | GND     | Ground          |
@@ -119,6 +131,7 @@ These pads and the Qwiic connectors share the same I2C bus at 3.3 V.
 ![Pinout Overview](assets/VibroPinouts.png)
 
 ### Power Specifications
+
 - **Nominal operating voltage:** 3.3 V via Qwiic
 
 ### Mechanical Information
@@ -134,11 +147,13 @@ These pads and the Qwiic connectors share the same I2C bus at 3.3 V.
 ![Modulino® Node Shape](assets/GenMech.png)
 
 ### I2C Address Reference
+
 | **Board Silk Name** | **Sensor/Actuator**     | **Modulino® I2C Address (HEX)** | **Editable Addresses (HEX)**                | **Hardware I2C Address (HEX)** |
 |---------------------|-------------------------|--------------------------------|---------------------------------------------|--------------------------------|
 | MODULINO VIBRO      | Vibration Motor         | 0x3A                           | Any custom address (via software config.)   | 0x1D                           |
 
  **Note:**
+
  - Default I2C address is **0x3A**.
  - A white rectangle on the bottom silk allows users to write a new address after reconfiguration.
 
@@ -154,9 +169,11 @@ These are positioned near the Qwiic connector on the power LED side.
 ![Generic pull-up resistor position](assets/ResistorsPullupGen.png)
 
 ## Device Operation
+
 By default, the board is an I2C target device. It manages motor control through integrated firmware via PWM signals to the MOSFET gate. Simply connect it to a 3.3 V Qwiic interface and send I2C commands for various vibration patterns. If needed, you can reprogram the STM32C011F4 via SWD to modify or extend functionality.
 
 ### Getting Started
+
 Use any standard Arduino workflow-desktop IDE or Arduino Cloud Editor. The official Modulino library provides simple commands for vibration control including intensity and duration settings. Ensure your power supply can handle the additional 67-85 mA current when the motor is active.
 
 # Certifications
@@ -172,31 +189,6 @@ Use any standard Arduino workflow-desktop IDE or Arduino Cloud Editor. The offic
 |        RoHS       |     Yes    |
 |       REACH       |     Yes    |
 |        WEEE       |     Yes    |
-
-## Declaration of Conformity CE DoC (EU)
-
-<p style="text-align: justify;">We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).</p>
-
-## Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-
-<p style="text-align: justify;">Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.</p>
-
-| Substance                              | **Maximum limit (ppm)** |
-|----------------------------------------|-------------------------|
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl) phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions: No exemptions are claimed.
-
-<p style="text-align: justify;">Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.</p>
 
 ## FCC WARNING
 
@@ -237,8 +229,10 @@ Operation is subject to the following two conditions:
 | Library Reference         | [https://github.com/arduino-libraries/](https://github.com/arduino-libraries/)                                                                                                            |
 | Online Store              | [https://store.arduino.cc/](https://store.arduino.cc/)                                                                                                                                    |
 
-# Revision History
+# Change Log
+
 | **Date**   | **Revision** | **Changes**                       |
 |------------|--------------|-----------------------------------|
 | 14/10/2025 | 1            | First release                     |
 | 20/10/2026 |       2      | Added note for Intended Use |
+| 10/12/2026 |       3      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

@@ -360,7 +360,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 
 <div style="page-break-after:always;"></div>
 
-## Revision History
+## Change Log
 
 | **Date**   | **Revision** | **Changes**                                        |
 | ---------- | ------------ | -------------------------------------------------- |
