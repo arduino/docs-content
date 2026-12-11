@@ -145,7 +145,7 @@ An exam activation code entitles you to a single exam attempt. Codes can be purc
 
 #### Actuators
 
-- Small servo motor (x1)
+- Small servo motor - SM-S2309S (x1)
 
 #### Passive Components
 
@@ -228,6 +228,21 @@ Each set includes a TMP36 analog temperature sensor. It outputs a voltage that i
 | Accuracy (typical)       | ±1 °C at 25 °C, ±2 °C over the full range   |
 | Supply Current           | Less than 50 µA                             |
 | Pinout (TO-92, 3 leads)  | Flat side facing you, left to right: +VS, VOUT, GND |
+
+#### Servo Motor (SM-S2309S)
+
+Each set includes a SpringRC SM-S2309S micro analog servo motor. It moves its shaft to a specific angle based on the control signal it receives from the Arduino UNO R4 Minima, which makes it a good fit for projects that need precise, repeatable movement.
+
+| **Parameter**            | **Value**                                        |
+|--------------------------|--------------------------------------------------|
+| Type                     | Micro analog servo                               |
+| Gears                    | 4 plastic gears, 1 copper gear                   |
+| Rotation Angle           | ±60°                                             |
+| Speed                    | 0.11 s/60° at 4.8 V, 0.09 s/60° at 6 V           |
+| Torque                   | 1.1 kg·cm at 4.8 V, 1.3 kg·cm at 6 V             |
+| Dimensions               | 22.9 mm x 12.3 mm x 22.2 mm                      |
+| Weight                   | 9.9 g                                            |
+| Cable Length             | 20 cm                                            |
 
 ## Ratings
 
