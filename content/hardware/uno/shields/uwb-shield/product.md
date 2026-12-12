@@ -5,7 +5,7 @@ primary_button_url: /tutorials/uno-uwb-shield/user-manual
 primary_button_title: User Manual
 secondary_button_url: /hardware/uno-q
 secondary_button_title: UNO Q
-forumCategorySlug: '/hardware/uno-familyd/uno-q/222'
+forumCategorySlug: '/official-hardware/uno-family/uno-uwb-shield/234'
 productCode: ['253']
 sku: [ASX00087]
 useCases: [prototyping, industrial-automation, robotics, iot-wireless, accessories]
