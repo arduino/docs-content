@@ -1,0 +1,1 @@
+Here you will find the technical specifications for the Arduino® Student Kit™ (AKX00086) and the Arduino® Education Starter Kit™ (AKX00087). The component list below applies to a single Arduino Student Kit R4. The Arduino Education Starter Kit contains four of these sets.
