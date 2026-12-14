@@ -14,7 +14,7 @@ The Arduino® Student Kit™ line is an introductory learning tool for students 
 
 The line is available in two variants:
 
-- **Arduino Student Kit (AKX00086)**: one set of components, made for self-directed learning and homeschooling.
+- **Arduino® Student Kit™ (AKX00086)**: one set of components, made for self-directed learning and homeschooling.
 - **Arduino Education Starter Kit™ (AKX00087)**: four sets of components with a storage box for each work group, made for classroom use.
 
 # Target Areas
