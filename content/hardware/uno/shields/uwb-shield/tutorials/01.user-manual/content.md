@@ -48,7 +48,7 @@ The following software is required to follow the examples in this user manual:
 - [`Arduino_RouterBridge` library](https://github.com/arduino-libraries/Arduino_RouterBridge) (version 0.4.4 or later)
 - [`ArduinoBLE` library](https://github.com/arduino-libraries/ArduinoBLE)
 - [`StellaUWB` library](https://github.com/Truesense-it/StellaUWB) (designed for the Arduino Stella)
-- `Arduino UNO Q Boards` package, version 1.1.0 or later
+- `Arduino Q Boards` package, version 1.1.0 or later
 - [Arduino Mbed OS Stella Boards core](https://github.com/arduino/ArduinoCore-mbed) (required for the Arduino Stella)
 
 ## UNO UWB Shield Overview
