@@ -299,9 +299,9 @@ The model of a Custom Brick isn't downloaded automatically, neither when the App
 
 ## Share a Custom Brick
 
-To share a Custom Brick so anyone can discover and install it as a **Community** Brick in Arduino App Lab, publish it in a public GitHub repository and submit it to the **Arduino Brick Registry**.
+To share a Custom Brick so anyone can discover and install it as a **Community** Brick in Arduino App Lab, publish it in a public GitHub repository and submit it to the [Arduino Brick Registry](https://github.com/arduino/arduino-brick-registry).
 
-Follow the repository layout, metadata, release workflow, and submission instructions in the Arduino Brick Registry repository. Compared to a local Custom Brick inside an App, a published Brick requires:
+Follow the repository layout, metadata, release workflow, and submission instructions in the [Arduino Brick Registry repository](https://github.com/arduino/arduino-brick-registry). Compared to a local Custom Brick inside an App, a published Brick requires:
 
 - **Repository layout:** Place the Brick module in `src/<brick_name>/` (with `__init__.py`, `brick_config.yaml`, and `README.md`), and place optional `docs/API.md` and `examples/` at the repository root next to `src/`.
 - **Registry metadata in `brick_config.yaml`:** Use a namespaced `id` (`<namespace>:<brick_name>`) and declare `version`, `description`, `author`, `author_handle`, `brick_repo`, and an OSI-approved SPDX `license`.

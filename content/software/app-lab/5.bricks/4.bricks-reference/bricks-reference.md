@@ -112,9 +112,9 @@ mount_devices_into_container: true # Allow Docker containers to access hardware
 
 - **`id`**: The unique identifier used by the system. Both `<namespace>` and `<name>` use lowercase letters, digits, and underscores starting with a letter (`a-z`, `0-9`, `_`), and `<name>` cannot match a Python keyword, a Python standard library module, or `arduino`.
   - **Official Bricks:** Use the `arduino:` prefix (for example, `arduino:web_ui`).
-  - **Community Bricks (Arduino Brick Registry):** Use a `<namespace>:<name>` identifier (for example, `acme:camera`, optionally pinned to `@<version>` in CLI commands). Install them from [Arduino App Lab](../use-bricks/#add-a-brick-from-the-catalog) or from the board's terminal with [`arduino-app-cli brick install`](../../cli/commands/#brick-install).
+  - **Community Bricks ([Arduino Brick Registry](https://github.com/arduino/arduino-brick-registry)):** Use a `<namespace>:<name>` identifier (for example, `acme:camera`, optionally pinned to `@<version>` in CLI commands). Install them from [Arduino App Lab](../use-bricks/#add-a-brick-from-the-catalog) or from the board's terminal with [`arduino-app-cli brick install`](../../cli/commands/#brick-install).
   - **Custom Bricks:** Match the folder name in `bricks/` and do **not** use a namespace prefix.
-- **Arduino Brick Registry metadata fields:** Bricks published to the Arduino Brick Registry also declare `version` (semantic version matching the release tag), `author`, `author_handle` (GitHub username), `brick_repo` (public GitHub repository URL), and `license` (a single OSI-approved SPDX identifier such as `MIT` or `MPL-2.0`), plus optional `min_app_cli`. See the Arduino Brick Registry repository for the complete submission specification.
+- **Arduino Brick Registry metadata fields:** Bricks published to the Arduino Brick Registry also declare `version` (semantic version matching the release tag), `author`, `author_handle` (GitHub username), `brick_repo` (public GitHub repository URL), and `license` (a single OSI-approved SPDX identifier such as `MIT` or `MPL-2.0`), plus optional `min_app_cli`. See the [Arduino Brick Registry repository](https://github.com/arduino/arduino-brick-registry) for the complete submission specification.
 - **`variables`**: Parameters injected as **Environment Variables** into the app's environment.
   - Accessed in Python via `os.getenv("VARIABLE_NAME")`.
   - **Required Variables:** If `default_value` is missing, the user must provide a value in the UI before running the app.
@@ -181,3 +181,4 @@ Bricks can execute within an isolated background Docker container. You can confi
 | [`arduino/app-bricks-examples`](https://github.com/arduino/app-bricks-examples) | Reference applications demonstrating brick integration. These are accessible in Arduino App Lab. |
 | [`arduino/arduino-app-lab`](https://github.com/arduino/arduino-app-lab) | The Arduino App Lab application. |
 | [`arduino/arduino-app-cli`](https://github.com/arduino/arduino-app-cli) | Command-line tool for managing and validating apps. |
+| [`arduino/arduino-brick-registry`](https://github.com/arduino/arduino-brick-registry) | The Arduino Brick Registry for community-contributed Bricks and submission instructions. |

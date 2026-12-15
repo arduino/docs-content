@@ -256,7 +256,7 @@ The output looks like this:
 
 ![List Bricks](assets/list-bricks.png)
 
-To search and install third-party Bricks from the **Arduino Brick Registry** (distributed as a signed `.tar.bz2` Bricks index containing `brick-index.json` and `brick-index.json.sig`), run the `brick` registry commands:
+To search and install third-party Bricks from the [Arduino Brick Registry](https://github.com/arduino/arduino-brick-registry) (distributed as a signed `.tar.bz2` Bricks index containing `brick-index.json` and `brick-index.json.sig`), run the `brick` registry commands:
 
 ```sh
 # Download the latest Bricks index
