@@ -187,7 +187,7 @@ The `UnoQUWBShield` library depends on the `Arduino_RouterBridge` and `ArduinoBL
 Install board packages from the Boards Manager in the Arduino IDE. To install them, follow these steps:
 
 - Navigate to `Tools > Board > Boards Manager...` or click the **Boards Manager** icon in the left sidebar of the Arduino IDE.
-- Search for `Arduino UNO Q Boards` and install version 1.1.0 or later.
+- Search for `Arduino Q Boards` and install version 1.1.0 or later.
 - Search for `Arduino Mbed OS Stella Boards` and install the latest version.
 
 #### Installing the Library in Arduino App Lab
