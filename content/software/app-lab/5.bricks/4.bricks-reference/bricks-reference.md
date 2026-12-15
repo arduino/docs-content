@@ -144,6 +144,12 @@ bricks:
   # Official brick (simple declaration)
   - arduino:web_ui: {}
 
+  # Third-party brick pinned to a specific version
+  - acme:weather:
+      version: "1.2.0"
+      variables:
+        CITY: "Turin"
+
   # Custom brick with configuration variables
   - my_custom_brick:
       variables:

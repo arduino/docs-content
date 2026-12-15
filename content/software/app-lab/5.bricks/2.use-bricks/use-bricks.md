@@ -30,11 +30,11 @@ Bricks that are not available for your board are not listed. See the **Boards** 
 
 ### Manage Community Brick Versions
 
-Third-party **Community** Bricks are published by independent authors and can have multiple versions installed side by side on the board. Select a Community Brick to open its **Versions** tab:
+Third-party **Community** Bricks are published by independent authors and can have multiple versions installed side by side on the board. Select a Community Brick (even before installing it, when the board is online) to open its **Versions** tab, which lists each release's **Size** and **Status**:
 
-- **Pin a version:** In the editor, choose a specific version to keep your App on that release, or select **Always use the latest version** so the App follows updates automatically.
-- **Install or uninstall versions:** Install additional versions, select **Uninstall a version** to remove a version you no longer need, or select **Uninstall Brick** to remove all installed versions from the board.
-- **Missing version:** If an App references a version that isn't installed on the board, App Lab flags it and lets you install that version or select **Use other versions** (**Review versions**).
+- **Pin a version:** In the editor, choose a specific version to keep your App on that release (**Install and pin** if that version isn't installed yet), or select **Always use the latest version** so the App uses the newest installed version on the board.
+- **Install or uninstall versions:** Select **Install** to add a release to the board (requires an internet connection on the board), select **Uninstall a version** to remove a version you no longer need, or select **Uninstall Brick** to remove all installed versions from the board.
+- **Missing or removed version:** If an App references a version that isn't installed on the board, App Lab flags it and lets you install that version or select **Use other versions** (**Review versions**). If the author removed an installed version from the Bricks index, App Lab warns that the App still runs while that version is installed, though it can't be installed on other boards.
 
 ### Configure Brick Variables
 
@@ -109,7 +109,7 @@ value = read_value()
 
 Each Brick includes its own specific API and usage examples.
 
-- To view the documentation for a Brick, click on the Brick's name in the **Bricks** section of the Editor sidebar. The Brick opens in a new tab, with these sections:
+- To view the documentation for a Brick, click on the Brick's name in the **Bricks** section of the Editor sidebar. The Brick opens in a new tab showing its author, version, license, and **Repository** link (when available), with these sections:
   - **Overview**: What the Brick does and how it works.
   - **Usage examples**: Code snippets you can copy into your App.
   - **API documentation**: The classes and functions of the Brick's Python API.

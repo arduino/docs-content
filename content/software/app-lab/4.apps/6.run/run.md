@@ -25,12 +25,12 @@ When you have finished writing or modifying your code in the App Lab, you can ex
 
 ## Reload a Running App
 
-If you edit an App while it's running, the pending changes are logged in the **App launch** tab, and a **Reload** button appears next to **Stop** in the top navigation bar.
+While an editable App is running, a **Reload** button appears next to **Stop** in the top navigation bar. Built-in examples are read-only and do not show **Reload**.
 
-Select **Reload** to apply your latest changes without manually stopping and starting the App:
+After editing your App, select **Reload** to apply your changes without manually stopping and starting it. App Lab shows **Reloading...** while the board applies the update, then **Done** once the reloaded App stays running (or **Failed** if it stops or crashes):
 
-- **In-place reload:** For minor changes such as Python edits, App Lab reloads the App inside its running container (**Reloading...** → **Done**).
-- **Full restart:** For changes that require a new sketch build or container—such as editing `sketch.ino` or adding a Brick—App Lab stops and starts the App again (**Stopping...** → **Launching...** → **Done**). If a newly added Brick requires configuration, an AI model, or Arduino Cloud provisioning, App Lab prompts you to complete it before reloading.
+- **In-place reload:** For minor changes such as Python edits, the board reloads the App inside its running container.
+- **Full restart:** For changes that require a new sketch build or container—such as editing `sketch.ino` or adding a Brick—the board stops and starts the App again. If a newly added Brick requires configuration, an AI model, or Arduino Cloud provisioning, App Lab prompts you to complete it before reloading.
 
 <Alert type="info">
 

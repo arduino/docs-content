@@ -239,7 +239,7 @@ The **Sketch libraries** panel is unavailable in these cases. Hover over the but
 - **The App has no sketch:** Libraries need a `sketch` folder with `sketch.ino` and `sketch.yaml`. Select **Create sketch folder** to create the missing folder and files.
 - **The board is offline:** Libraries are downloaded by the board. Select **CONNECT** to open the network settings and connect the board to the internet.
 
-Libraries listed under **Core libraries** (marked **Core**) are pre-installed on your board, such as the `Arduino_RouterBridge` library used by the Bridge. You can use them without installing them, and they cannot be removed. To remove a library you installed, select **Remove** on its row.
+Libraries listed under **Core libraries** (marked **Core**) are pre-installed on your board, such as the `Arduino_RouterBridge` library used by the Bridge. You can use them without installing them, and they cannot be removed. To remove a library you installed, select **Remove** on its row and confirm in the **Remove library** dialog.
 
 ### Serial Monitor
 

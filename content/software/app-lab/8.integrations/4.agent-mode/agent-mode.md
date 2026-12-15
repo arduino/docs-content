@@ -116,9 +116,12 @@ Actions that affect another App show an **Outside this app** badge naming the ta
 Use the **Mode** and **Model** pickers in the prompt area of the chat to adjust the current session:
 
 - **Mode** controls how much the agent asks before acting:
-  - In **Claude Code**:
+  - In **Claude Code**: New chats start in **Auto** when the selected model supports it. Available modes include:
     - **Default**: Asks for approval before changing anything.
+    - **Accept Edits**: Applies file edits without asking. Other actions still ask.
     - **Plan Mode**: Explores and proposes a plan without changing anything. When the plan is ready, review it and choose whether to proceed.
+    - **Don't Ask**: Never asks. Actions that you have not already allowed are rejected.
+    - **Bypass Permissions**: Skips all approval checks. Use with caution.
   - In **OpenCode**:
     - **Build**: The default mode. Runs tools and edits files based on your approval settings.
     - **Plan**: Read-only planning mode that disallows all edit tools.

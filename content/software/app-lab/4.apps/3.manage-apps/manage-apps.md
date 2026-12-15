@@ -135,7 +135,7 @@ App Lab builds the release on the board in the background and shows its progress
 
 <Alert type="info">
 
-**Note:** You can build one release of the same App at a time. **Create release** is disabled until the current build finishes. Apps that include a [Custom Brick](../../bricks/custom-bricks/) whose container is built from a `Dockerfile` (`build:` in `brick_compose.yaml`) cannot be packaged as a release; use a pre-built container image instead. Releases also don't support **Community** Bricks yet: remove them from the App before creating a release.
+**Note:** You can build one release of the same App at a time. **Create release** is disabled until the current build finishes. Apps that include a [Custom Brick](../../bricks/custom-bricks/) whose container is built from a `Dockerfile` (`build:` in `brick_compose.yaml`) cannot be packaged as a release. Use a pre-built container image instead.
 
 </Alert>
 
@@ -143,9 +143,10 @@ App Lab builds the release on the board in the background and shows its progress
 
 When App Lab builds a release, it freezes the App together with its dependencies for the target board: the Python environment is built, and the container configuration of each Brick is resolved. Installing the release on another board doesn't rebuild anything, so the App runs exactly as it did when you created the release.
 
-The release handles the container images and AI models the App uses as follows:
+The release handles the container images, Community Bricks, and AI models the App uses as follows:
 
 - **Container images and AI models from the [model catalog](../../integrations/models/#model-catalog) or Hugging Face**: The `.ard` file only lists them. They are downloaded when you install the release with **Install app dependencies** enabled, or the first time you run it.
+- **Community Bricks**: The `.ard` file does not bundle third-party Bricks. Building a release pins each unpinned Community Brick in the release's `app.yaml` to the latest installed version compatible with the target board (or the latest compatible version in the Bricks index). Missing pinned versions are installed from the Bricks index when you prepare or start the release on the target board. A pinned version must support the target board, or the build fails.
 - **AI models you trained in your own Edge Impulse project**: The `.ard` file includes them, and they are installed on the board with the release.
 - **AI models used by [Custom Bricks](../../bricks/custom-bricks/#ai-models-in-custom-bricks)**: The `.ard` file neither lists nor includes them. Install them on the target board yourself.
 
@@ -161,7 +162,7 @@ You can also build and install releases from the board's terminal with the [`app
 1. Review the release details. Keep **Install app dependencies** enabled to download the Bricks, containers, and AI models the release needs right away. Installing dependencies requires an internet connection.
 1. Select **Install**. If you install the dependencies, a card in the corner of the screen shows the download progress, and App Lab notifies you when the App is ready.
 
-If a release with the same name is already installed, App Lab shows **Release already exists**. For a corrupted or incomplete archive, App Lab shows **This release is invalid**.
+If a release with the same name is already installed, App Lab shows **Release already exists**. For a corrupted or incomplete archive, App Lab shows **This release is invalid**. If the board runs out of storage while installing dependencies, App Lab notifies you that the board storage is full.
 
 <Alert type="warning">
 

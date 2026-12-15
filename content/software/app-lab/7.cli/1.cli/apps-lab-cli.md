@@ -256,11 +256,9 @@ The output looks like this:
 
 ![List Bricks](assets/list-bricks.png)
 
-To search and install third-party Bricks from a Bricks index, first set `ARDUINO_APP_CLI__BRICKS_INDEX_URL` to the index URL. Then run the `brick` index commands:
+To search and install third-party Bricks from the official Arduino Bricks index (published as a signed `.tar.bz2` archive containing `brick-index.json` and `brick-index.json.sig`), run the `brick` index commands:
 
 ```sh
-export ARDUINO_APP_CLI__BRICKS_INDEX_URL="https://example.com/brick-index.json"
-
 # Download the latest Bricks index
 arduino-app-cli brick update-index
 
@@ -275,7 +273,7 @@ arduino-app-cli brick install acme:camera@1.0.0
 arduino-app-cli brick uninstall acme:camera
 ```
 
-`brick list` lists both built-in Bricks and Bricks installed from the index, showing `INSTALLED` and `LATEST` version columns.
+`brick list` lists built-in Bricks and Bricks installed from the index, with `ID`, `NAME`, `AUTHOR`, and `VERSIONS` columns (`builtin` for built-in Bricks, or the installed versions for index Bricks). `brick search` and `brick details` also show a Brick's `License` and `Repository` URL when provided. To point to a custom index archive during development, set `ARDUINO_APP_CLI__BRICKS_INDEX_URL` (and optionally `ARDUINO_APP_CLI__BRICKS_INDEX_SKIP_SIGNATURE_VERIFICATION=true` for an unsigned archive).
 
 To set the variables or the AI model of a Brick in an App, use `app brick config`:
 
