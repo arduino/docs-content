@@ -2589,7 +2589,7 @@ Explore our Help Center, which offers a collection of articles and guides for th
 
 Join our community forum to connect with other UNO Q and UNO UWB Shield users, share your experiences, and ask questions. The Forum is an excellent place to learn from others, discuss issues, and discover new ideas and projects related to the UNO UWB Shield.
 
-- [UNO UWB Shield in the Arduino Forum](https://forum.arduino.cc/)
+- [UNO UWB Shield in the Arduino Forum](https://forum.arduino.cc/c/official-hardware/uno-family/uno-uwb-shield/234)
 
 ### Contact Us
 
