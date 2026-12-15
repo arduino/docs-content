@@ -151,7 +151,7 @@ The [`UnoQUWBShield` library](https://github.com/arduino-libraries/UnoQUWBShield
 
 <Alert type="info">
 
-**Note**: The `UnoQUWBShield` library requires the `Arduino UNO Q Boards` package, version 1.1.0 or later.
+**Note**: The `UnoQUWBShield` library requires the `Arduino Q Boards` package, version 1.1.0 or later.
 
 </Alert>
 
