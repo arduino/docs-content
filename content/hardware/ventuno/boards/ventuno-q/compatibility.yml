@@ -1,31 +1,81 @@
 software:
-  - app-lab
+  - id: app-lab
+    tag: "Runs on: Computer, board"
+    tutorial: /software/app-lab/setup/overview
+  - cloud-editor
+operating-systems:
+  - id: arduino-debian
+    title: Arduino Debian
+    tag: "By: Arduino"
+  - id: arduino-ubuntu
+    title: Arduino Ubuntu
+    tag: "By: Arduino"
+  - id: arduino-yocto
+    title: Arduino Yocto (QLI)
+    tag: "By: Arduino, Qualcomm"
+  - id: torizon-os
+    title: Torizon OS
+    tag: "By: Toradex"
+  - id: clea-os
+    title: Clea OS
+    tag: "By: SECO"
+  - id: nerves
+    title: Nerves
+    tag: "By: Nerves Project"
+  - id: digi-particle-os
+    title: Digi / Particle OS
+    tag: "By: Digi, Particle"
 hardware:
   boards: ~
   carriers: ~
   shields: 
-    - 4-relays-shield
-    - motor-shield-rev3
-    - spe-shield
-    - 9-axis-motion-shield
+    - id: 4-relays-shield
+      tag: "Via: UNO Shield headers"
+    - id: motor-shield-rev3
+      tag: "Via: UNO Shield headers"
+      limited: true
+      note: Some limits apply on VENTUNO Q.
+      tutorial: /tutorials/motor-shield-rev3/msr3-controlling-dc-motor
+    - id: spe-shield
+      tag: "Via: UNO Shield headers"
+    - id: 9-axis-motion-shield
+      tag: "Via: UNO Shield headers"
   accessories:
     - bughopper
-    - usb-c-cable-24-pin
-    - usb-c-hub-8-in-1
-    - usb-c-power-supply-65w
+    - id: usb-c-cable-24-pin
+      tag: "Via: USB-C port"
+    - id: usb-c-hub-8-in-1
+      tag: "Via: USB-C port"
+    - id: usb-c-power-supply-65w
+      tag: "Via: USB-C port"
   modulino-nodes:
-    - modulino-buttons
-    - modulino-buzzer
-    - modulino-distance
-    - modulino-extender
-    - modulino-hub
-    - modulino-joystick
-    - modulino-knob
-    - modulino-latch
-    - modulino-light
-    - modulino-matrix
-    - modulino-motors
-    - modulino-movement
-    - modulino-pixels
-    - modulino-thermo
-    - modulino-vibro
+    - id: modulino-buttons
+      tag: "Via: Qwiic connector"
+    - id: modulino-buzzer
+      tag: "Via: Qwiic connector"
+    - id: modulino-distance
+      tag: "Via: Qwiic connector"
+    - id: modulino-extender
+      tag: "Via: Qwiic connector"
+    - id: modulino-hub
+      tag: "Via: Qwiic connector"
+    - id: modulino-joystick
+      tag: "Via: Qwiic connector"
+    - id: modulino-knob
+      tag: "Via: Qwiic connector"
+    - id: modulino-latch
+      tag: "Via: Qwiic connector"
+    - id: modulino-light
+      tag: "Via: Qwiic connector"
+    - id: modulino-matrix
+      tag: "Via: Qwiic connector"
+    - id: modulino-motors
+      tag: "Via: Qwiic connector"
+    - id: modulino-movement
+      tag: "Via: Qwiic connector"
+    - id: modulino-pixels
+      tag: "Via: Qwiic connector"
+    - id: modulino-thermo
+      tag: "Via: Qwiic connector"
+    - id: modulino-vibro
+      tag: "Via: Qwiic connector"
