@@ -30,11 +30,11 @@ Bricks that are not available for your board are not listed. See the **Boards** 
 
 ### Manage Community Brick Versions
 
-Third-party **Community** Bricks are published by independent authors and can have multiple versions installed side by side on the board. Select a Community Brick (even before installing it, when the board is online) to open its **Versions** tab, which lists each release's **Size** and **Status**:
+Third-party **Community** Bricks are published by independent authors in the **Arduino Brick Registry** and can have multiple versions installed side by side on the board. Select a Community Brick (even before installing it, when the board is online) to open its **Versions** tab, which lists each release's **Size** and **Status**:
 
 - **Pin a version:** In the editor, choose a specific version to keep your App on that release (**Install and pin** if that version isn't installed yet), or select **Always use the latest version** so the App uses the newest installed version on the board.
 - **Install or uninstall versions:** Select **Install** to add a release to the board (requires an internet connection on the board), select **Uninstall a version** to remove a version you no longer need, or select **Uninstall Brick** to remove all installed versions from the board.
-- **Missing or removed version:** If an App references a version that isn't installed on the board, App Lab flags it and lets you install that version or select **Use other versions** (**Review versions**). If the author removed an installed version from the Bricks index, App Lab warns that the App still runs while that version is installed, though it can't be installed on other boards.
+- **Missing or removed version:** If an App references a version that isn't installed on the board, App Lab flags it and lets you install that version or select **Use other versions** (**Review versions**). If the author removed an installed version from the Arduino Brick Registry, App Lab warns that the App still runs while that version is installed, though it can't be installed on other boards.
 
 ### Configure Brick Variables
 

@@ -69,8 +69,8 @@ A terminal window will open on the desktop where you can run `arduino-app-cli` a
 | Build a release | `arduino-app-cli app build user:my-app` |
 | Install a release | `arduino-app-cli app install my-app.ard` |
 | List Bricks | `arduino-app-cli brick list` |
-| Search the Bricks index | `arduino-app-cli brick search [keywords...]` |
-| Install a Brick from the index | `arduino-app-cli brick install <id>[@<version>]` |
+| Search the Arduino Brick Registry | `arduino-app-cli brick search [keywords...]` |
+| Install a Brick from the registry | `arduino-app-cli brick install <id>[@<version>]` |
 | List AI models | `arduino-app-cli model list` |
 | Update the system | `arduino-app-cli system update` |
 | Free disk space | `arduino-app-cli system cleanup` |
@@ -256,13 +256,13 @@ The output looks like this:
 
 ![List Bricks](assets/list-bricks.png)
 
-To search and install third-party Bricks from the official Arduino Bricks index (published as a signed `.tar.bz2` archive containing `brick-index.json` and `brick-index.json.sig`), run the `brick` index commands:
+To search and install third-party Bricks from the **Arduino Brick Registry** (distributed as a signed `.tar.bz2` Bricks index containing `brick-index.json` and `brick-index.json.sig`), run the `brick` registry commands:
 
 ```sh
 # Download the latest Bricks index
 arduino-app-cli brick update-index
 
-# Search Bricks in the index (or list all without keywords)
+# Search Bricks in the registry (or list all without keywords)
 arduino-app-cli brick search camera
 
 # Install the latest version (must support the board), or a specific version
@@ -273,7 +273,7 @@ arduino-app-cli brick install acme:camera@1.0.0
 arduino-app-cli brick uninstall acme:camera
 ```
 
-`brick list` lists built-in Bricks and Bricks installed from the index, with `ID`, `NAME`, `AUTHOR`, and `VERSIONS` columns (`builtin` for built-in Bricks, or the installed versions for index Bricks). `brick search` and `brick details` also show a Brick's `License` and `Repository` URL when provided. To point to a custom index archive during development, set `ARDUINO_APP_CLI__BRICKS_INDEX_URL` (and optionally `ARDUINO_APP_CLI__BRICKS_INDEX_SKIP_SIGNATURE_VERIFICATION=true` for an unsigned archive).
+`brick list` lists built-in Bricks and Bricks installed from the Arduino Brick Registry, with `ID`, `NAME`, `AUTHOR`, and `VERSIONS` columns (`builtin` for built-in Bricks, or the installed versions for registry Bricks). `brick search` and `brick details` also show a Brick's `License` and `Repository` URL when provided. To point to a custom index archive during development, set `ARDUINO_APP_CLI__BRICKS_INDEX_URL` (and optionally `ARDUINO_APP_CLI__BRICKS_INDEX_SKIP_SIGNATURE_VERIFICATION=true` for an unsigned archive).
 
 To set the variables or the AI model of a Brick in an App, use `app brick config`:
 

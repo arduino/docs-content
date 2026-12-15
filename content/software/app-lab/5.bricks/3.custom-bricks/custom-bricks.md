@@ -16,7 +16,7 @@ While Arduino Bricks provide ready-to-use features, Custom Bricks let you integr
 
 ## Anatomy of a Custom Brick
 
-A Custom Brick is a self-contained package stored locally within your App. Each Custom Brick is located inside the `bricks/` folder within your App's root directory, and the Brick's ID corresponds to the name of its folder. Custom Bricks don't use a namespace prefix (like `arduino:`).
+A Custom Brick is a self-contained package stored locally within your App. Each Custom Brick is located inside the `bricks/` folder within your App's root directory, and the Brick's ID corresponds to the name of its folder. Custom Bricks don't use a namespace prefix (like `arduino:`). Use lowercase letters, digits, and underscores starting with a letter (such as `soil_sensor`), and avoid Python keywords, Python standard library module names (such as `json` or `time`), and `arduino`.
 
 A typical Custom Brick structure looks like this:
 
@@ -39,7 +39,7 @@ Only `brick_config.yaml` is required, and it must contain an `id`. App Lab shows
 
 <Alert type="info">
 
-**Note:** Custom Bricks are local to the App they are created in. They are not shared across different Apps or shown in the official Bricks index.
+**Note:** Custom Bricks are local to the App they are created in. They are not shared across different Apps or listed in the **Arduino Brick Registry** until you publish them. See [Share a Custom Brick](#share-a-custom-brick).
 
 </Alert>
 
@@ -296,3 +296,13 @@ The model of a Custom Brick isn't downloaded automatically, neither when the App
 **Note:** When you export an App that contains a Custom Brick, the Brick's source code is included in the export. However, external dependencies like AI models or Docker images are not exported and must be re-downloaded when the App is imported elsewhere.
 
 </Alert>
+
+## Share a Custom Brick
+
+To share a Custom Brick so anyone can discover and install it as a **Community** Brick in Arduino App Lab, publish it in a public GitHub repository and submit it to the **Arduino Brick Registry**.
+
+Follow the repository layout, metadata, release workflow, and submission instructions in the Arduino Brick Registry repository. Compared to a local Custom Brick inside an App, a published Brick requires:
+
+- **Repository layout:** Place the Brick module in `src/<brick_name>/` (with `__init__.py`, `brick_config.yaml`, and `README.md`), and place optional `docs/API.md` and `examples/` at the repository root next to `src/`.
+- **Registry metadata in `brick_config.yaml`:** Use a namespaced `id` (`<namespace>:<brick_name>`) and declare `version`, `description`, `author`, `author_handle`, `brick_repo`, and an OSI-approved SPDX `license`.
+- **Digest-pinned container images:** If your Brick defines services in `brick_compose.yaml` (or a board-specific `brick_compose.<board>.yaml`), pin every `image` by SHA-256 digest (`<image>:<tag>@sha256:<digest>`). Registry submissions don't allow `build:` or variable interpolation in `image`.

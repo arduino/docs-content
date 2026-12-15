@@ -146,7 +146,7 @@ When App Lab builds a release, it freezes the App together with its dependencies
 The release handles the container images, Community Bricks, and AI models the App uses as follows:
 
 - **Container images and AI models from the [model catalog](../../integrations/models/#model-catalog) or Hugging Face**: The `.ard` file only lists them. They are downloaded when you install the release with **Install app dependencies** enabled, or the first time you run it.
-- **Community Bricks**: The `.ard` file does not bundle third-party Bricks. Building a release pins each unpinned Community Brick in the release's `app.yaml` to the latest installed version compatible with the target board (or the latest compatible version in the Bricks index). Missing pinned versions are installed from the Bricks index when you prepare or start the release on the target board. A pinned version must support the target board, or the build fails.
+- **Community Bricks**: The `.ard` file does not bundle third-party Bricks. Building a release pins each unpinned Community Brick in the release's `app.yaml` to the latest installed version compatible with the target board (or the latest compatible version in the Arduino Brick Registry). Missing pinned versions are installed from the Arduino Brick Registry when you prepare or start the release on the target board. A pinned version must support the target board, or the build fails.
 - **AI models you trained in your own Edge Impulse project**: The `.ard` file includes them, and they are installed on the board with the release.
 - **AI models used by [Custom Bricks](../../bricks/custom-bricks/#ai-models-in-custom-bricks)**: The `.ard` file neither lists nor includes them. Install them on the target board yourself.
 

@@ -12,7 +12,7 @@ This page contains release notes for Arduino App Lab. Download the latest versio
 
 ## Release 0.13.0 [2026.12.15]
 
-This release adds **Reload** for running Apps, **Codex** in Agent Mode, **Search in files**, a redesigned Editor sidebar with **Community** Bricks and version management, a revamped **AI models** table, automatic board disconnect handling, smart App reloads and signed third-party Bricks index support in Arduino App CLI 0.15, four new AI Bricks, and 19 new AI models.
+This release adds **Reload** for running Apps, **Codex** in Agent Mode, **Search in files**, a redesigned Editor sidebar with **Community** Bricks from the **Arduino Brick Registry** and version management, a revamped **AI models** table, automatic board disconnect handling, smart App reloads and signed Arduino Brick Registry support in Arduino App CLI 0.15, four new AI Bricks, and 19 new AI models.
 
 ### What's New
 
@@ -29,7 +29,7 @@ This release adds **Reload** for running Apps, **Codex** in Agent Mode, **Search
 
 ### Arduino App CLI 0.15
 
-* **Signed Third-Party Bricks Index & App Support:** Uses Arduino's official signed Bricks index (`brick-index.tar.bz2` with detached GPG signature) by default with `brick update-index`, `brick search`, `brick install`, and `brick uninstall`, plus daemon APIs for App Lab. `brick list` shows built-in and installed Bricks (`ID`, `NAME`, `AUTHOR`, `VERSIONS`), `brick search` and `brick details` show `License` and `Repository`, `app.yaml` pins versions with a structured `version:` field, and `app new --bricks` accepts comma-separated lists with optional `ID@VERSION` pinning. See [Manage Apps Using Arduino App CLI](../../cli/cli/#bricks).
+* **Arduino Brick Registry Support:** Uses the signed Arduino Brick Registry index (`brick-index.tar.bz2` with detached GPG signature) by default with `brick update-index`, `brick search`, `brick install`, and `brick uninstall`, plus daemon APIs for App Lab. `brick list` shows built-in and installed Bricks (`ID`, `NAME`, `AUTHOR`, `VERSIONS`), `brick search` and `brick details` show `License` and `Repository`, `app.yaml` pins versions with a structured `version:` field, and `app new --bricks` accepts comma-separated lists with optional `ID@VERSION` pinning. See [Manage Apps Using Arduino App CLI](../../cli/cli/#bricks).
 * **Smart App Restart:** `app restart` now reloads an App in place when changes are minor—running Python through a warm container launcher and skipping unchanged sketch compilation—and adds `--force` (`-f`) to always stop and start. App releases are always stopped and started.
 * **Hugging Face Models for Vision, Multimodal & Decision Bricks:** `model install` from Hugging Face now registers downloaded GGUF models for **Decision Model** (`arduino:decision_model`) and—when an `mmproj` file is present—**Large Language Model - Vision** (`arduino:vlm`) and **Large Language Model - Multimodal** (`arduino:multimodal_llm`).
 * **Import, Stop & Pull Reliability:** App imports drop the 100 MB per-file cap for disk-space checks, fix release file permissions, and stay hidden from `app list` while staging or installing. `app stop` runs `pre_stop` hooks and finishes stopping service containers even if the client disconnects, Docker pulls surface stream errors, `app start` skips redundant image checks, and remote directory listings preserve escaped filenames. A new AppArmor Docker profile is also included.
