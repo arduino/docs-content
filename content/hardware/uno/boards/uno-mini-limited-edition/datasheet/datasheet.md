@@ -14,6 +14,7 @@ variant: Limited Edition
 We are celebrating the anniversary of our flagship board, Arduino® UNO, by producing a just as effective and versatile miniature: The Arduino® UNO Mini Limited Edition. This board is, just as its big brother, equipped with the ATMega328P and the ATMega 16U2 Processor, but is updated with USB-C® connector. 
 
 # Target Areas:
+
 Hobby-making, future-shaping, engineering, designing, problem-solving
 
 **Product Intended Use**
@@ -82,8 +83,11 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 
 
 # CONTENTS
+
 ## The Board
+
 ### Application Examples
+
 The UNO Mini LE is a smaller version of the Arduino UNO - to celebrate a successful decade. The UNO Mini LE is a collector's item for Arduino lovers. 
 
 **A tribute board:** The UNO Mini LE is a special variant of the Arduino UNO. Despite the small size, it is equipped with both the ATmega328P and the ATMega16U2, as well as the 14 digital input/output pins, 6 analog inputs, USB connection, ICSP header and reset button. This board includes everything you will need for a great first experience with Arduino. 
@@ -93,6 +97,7 @@ The UNO Mini LE is a smaller version of the Arduino UNO - to celebrate a success
 **Education purposes:** This is a perfect board to use for various education purposes and scientific projects. The board's high standard and top quality performance makes it a great resource to capture real time from sensors and to trigger complex laboratory equipment to mention a few examples.  
 
 ### Related Products
+
 * Arduino Starter Kit
 * Tinkerkit Braccio Robot
 
@@ -145,21 +150,24 @@ The Main Processor is a ATmega328P running at up tp 20 MHz. Most of its pins are
 ## Board Operation
 
 ### Getting Started - IDE 
+
 If you want to program your UNO Mini LE while offline you need to install the Arduino Desktop IDE [1] To connect the UNO Mini LE to your computer, you’ll need a Micro-C USB cable. This also provides power to the board, as indicated by the LED.
 
 ### Getting Started - Arduino Cloud Editor 
+
 All Arduino boards, including this one, work out-of-the-box on the Arduino Cloud Editor [2], by just installing a simple plugin.
 
 The Arduino Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow **[3]** to start coding on the browser and upload your sketches onto your board.
 
 ### Getting Started - Arduino Cloud 
+
 All Arduino IoT enabled products are supported on Arduino Cloud which allows you to Log, graph and analyze sensor data, trigger events, and automate your home or business.
 
 ### Sample Sketches 
 Sample sketches for the Arduino UNO Mini can be found either in the “Examples” menu in the Arduino IDE or in Arduino Docs [4].
 
-
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on Arduino Project Hub **[5]**, the Arduino Library Reference **[6]** and the online store **[7]** where you will be able to complement your board with sensors, actuators and more
 
 <div class="breakPage"> </div>
@@ -174,42 +182,6 @@ Now that you have gone through the basics of what you can do with the board you 
 ![Board outline](assets/boardOutline_60.png)
 
 ## Certifications
-
-### Declaration of Conformity CE DoC (EU)
-
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA). 
-
-| Directives                                              |                                                   |
-| ------------------------------------------------------- | ------------------------------------------------- |
-| Conforms to:                                            | EN50581:2012                                      |
-| **Directive 2014/35/EU. (LVD)**                         |                                                   |
-| Conforms to:                                            | EN 60950-1:2006/A11:2009/A1:2010/A12:2011/AC:2011 |
-| **Directive 2004/40/EC & 2008/46/EC & 2013/35/EU, EMF** |                                                   |
-| Conforms to:                                            | EN 62311:2008                                     |
-
-<div class="breakPage"> </div>
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment. 
-
-| Substance                              |    Maximum limit (ppm)  |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-
-Exemptions : No exemptions are claimed. 
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration 
 
@@ -281,11 +253,11 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Library Reference                      | https://www.arduino.cc/reference/en/                         |
 | Online Store                           | https://store.arduino.cc/                                    |
 
-## Revision History
+## Change Log
 
 | Date       | Revision | Changes                          |
 | ---------- | -------- | -------------------------------- |
 | 24/11/2021 | 1        | Datasheet release                |
 | 25/04/2024 | 2        | Updated link to new Cloud Editor |
 | 20/10/2026 |       3      | Added note for Intended Use |
-
+| 10/12/2026 |       4      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

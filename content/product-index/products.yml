@@ -2328,3 +2328,14 @@ pro-gateway-for-lora-outdoor-version:
   End of Support: #missing end of support date
   Replacement:
   Bulletin:
+
+ventuno-q:
+  Name: Arduino VENTUNO Q
+  SKU: ABX00181
+  Status: Active
+  Release Date: 2026-08-25
+  End of Life:
+  End of Sales:
+  End of Support: 
+  Replacement:
+  Bulletin:

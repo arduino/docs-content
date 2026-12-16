@@ -12,8 +12,8 @@ type: maker
 
 The Arduino® MKR WiFi 1010 is a miniature sized module containing a SAMD21G18A Processor, the Nina W102 Module and a crypto chip (the ATECC508). 
 
-
 # Target Areas
+
 Prototyping, IoT application examples
 
 **Product Intended Use**
@@ -22,8 +22,8 @@ Arduino Hardware Products are primarily intended for development and prototyping
 
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
-
 # Features
+
 - **SAMD21G18A**
   - **Processor**
       - Arm® Cortex®-M0+ at up to 48 MHz
@@ -152,34 +152,39 @@ Nina W102 is based on ESP32 and is delivered with a pre-certified software stack
 ### Crypto Chips
 The crypto chip in Arduino IoT boards is what makes the difference with other less secure boards as it provides a secure way to store secrets such as certificates and it also allows accelerating secure protocols while never exposing secrets in plain text.
 
-
 ### Power Tree
 
 ![MKR WiFi 1010 Power Tree](assets/mkrwifi1010_powertree.png)
 
 ## Board Operation
+
 ### Getting Started - IDE
+
 If you want to program your MKR WiFi 1010 while offline you need to install the Arduino Desktop IDE [2] To connect the MKR WiFi 1010 to your computer, you’ll need a micro-B USB cable. This also provides power to the board, as indicated by the LED.
 
 ### Getting Started - Arduino Cloud Editor
+
 All Arduino boards, including this one, work out-of-the-box on the Arduino Cloud Editor [3], by just installing a simple plugin.
 
 The Arduino Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow [4] to start coding on the browser and upload your sketches onto your board.
 
 ### Getting Started - Arduino Cloud
+
 All Arduino IoT enabled products are supported on Arduino Cloud which allows you to Log, graph and analyze sensor data, trigger events, and automate your home or business.
 
 ### Arduino Forum
+
 Discussions and ideas for the MKR WiFi 1010 can be found in the Arduino Forum [5].
 
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on Arduino Project Hub [6], the Arduino Library Reference [7] and the online store [8] where you will be able to complement your board with sensors, actuators and more.
 
 ### Board Recovery
+
 All Arduino boards have a built-in bootloader which allows flashing the board via USB. In case a sketch locks up the processor and the board is not reachable anymore via USB it is possible to enter bootloader mode by double-tapping the reset button right after power up.
 
 ## Connector Pinouts
-
 
 ### USB
 
@@ -252,42 +257,13 @@ Board measures are mixed between metric and imperial. Metric measures are used t
 ![MKR WiFi 1010 Connector Positions](assets/mkrwifif1010_connectorPositions.png)
 
 ## Certifications
-### Declaration of Conformity CE DoC (EU)
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).
-
-**ROHS 2 Directive 2011/65/EU**
-Conforms to: EN50581:2012
-
-**Directive 2014/35/EU. (LVD)**
-Conforms to: EN 60950-1:2006/A11:2009/A1:2010/A12:2011/AC:2011
-
-**Directive 2004/40/EC & 2008/46/EC & 2013/35/EU, EMF**
-Conforms to: EN 62311:2008
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed.
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas.
 
 ### FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions:
@@ -356,7 +332,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Online Store                           | https://store.arduino.cc/                                                |
 
 
-## Revision History
+## Change Log
 
 | **Date**   | **Revision** | **Changes**                           |
 | ---------- | ------------ | ------------------------------------- |
@@ -366,4 +342,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 25/04/2024 | 4            | Updated link to new Cloud Editor      |
 | 25/04/2024 | 5            | Updated Wi-Fi module information      |
 | 20/10/2026 |       6      | Added note for Intended Use |
-
+| 10/12/2026 |       7      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

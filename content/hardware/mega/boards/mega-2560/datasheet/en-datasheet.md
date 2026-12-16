@@ -21,6 +21,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Features
+
 - **ATmega2560 Processor**
     - Up to 16 MIPS Throughput at 16MHz
     - 256k bytes (of which 8k is used for the bootloader)
@@ -59,7 +60,6 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 
 Mega 2560 Rev3 is a successor board of Arduino Mega, it is dedicated to applications and projects that require large number of input output pins and the use cases which need high processing power. The Mega 2560 Rev3 comes with a much larger set of IOs when we compare it with the traditional Arduino® UNO board considering the form factor of both the boards.
 
-
 ### Application Examples
 
 - **Robotics**: Featuring the high processing capacity, the Mega 2560 Rev3 can handle the extensive robotic applications. It is compatible with the motor controller shield that enables it to control multiple motors at an instance, thus making it perfect of robotic applications. The large number of I/O pins can accommodate many robotic sensors as well.
@@ -68,9 +68,7 @@ Mega 2560 Rev3 is a successor board of Arduino Mega, it is dedicated to applicat
 
 - **Wi-Fi**: Integrating wireless functionality enhances the utility of the applications. Mega 2560 Rev3 is compatible with Wi-Fi® shields hence allowing the wireless features for the applications in 3D printing and Robotics. 
 
-
 ### Accessories
-
 
 ### Related Products
 
@@ -78,9 +76,7 @@ Mega 2560 Rev3 is a successor board of Arduino Mega, it is dedicated to applicat
 - Arduino® Nano
 - Arduino® Due without headers
 
-
 ## Ratings
-
 
 ### Recommended Operating Conditions
 
@@ -94,9 +90,11 @@ Mega 2560 Rev3 is a successor board of Arduino Mega, it is dedicated to applicat
 ## Functional Overview
 
 ### Block Diagram
+
 ![Arduino Mega 2560 Rev3 Block Diagram](./assets/Block_Diagram_Mega2560.png)
 
 ### Board Topology
+
 **Front View**
 
 ![Arduino Mega 2560 Rev3 Top View](./assets/ArduinoMEGATopView.png)
@@ -112,26 +110,32 @@ Mega 2560 Rev3 is a successor board of Arduino Mega, it is dedicated to applicat
 | ICSP     | Connector Header                 | ON       | Green LED                        |
 | RN1      | Resistor Array                   | XIO      | Connector                        |
 
-
 ### Processor
+
 Primary processor of Mega 2560 Rev3 board is ATmega2560 chip which operates at a frequency of 16 MHz. It accommodates a large number of input and output lines which gives the provision of interfacing many external devices. At the same time the operations and processing is not slowed due to its significantly larger RAM than the other processors. The board also features a USB serial processor ATmega16U2 which acts an interface between the USB input signals and the main processor. This increases the flexibility of interfacing and connecting peripherals to the Mega 2560 Rev3 board.
 
 ### Power Tree
+
 ![Power Tree](./assets/Power_Tree_Mega_2560_Rev2.svg)
 
 ## Board Operation
+
 ### Getting Started - IDE
+
 If you want to program your Mega 2560 Rev3 while offline you need to install the Arduino Desktop IDE **[1]** To connect the Mega 2560 Rev3 to your computer, you’ll need a Type-B USB cable. This also provides power to the board, as indicated by the LED.
 
 ### Getting Started - Arduino Cloud Editor
+
 All Arduino boards, including this one, work out-of-the-box on the Arduino Cloud Editor **[2]**, by just installing a simple plugin. 
 
 The Arduino Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow **[3]** to start coding on the browser and upload your sketches onto your board.
 
 ### Sample Sketches
+
 Sample sketches for the Mega 2560 Rev3 can be found either in the “Examples” menu in the Arduino IDE or under the "Documentation" menu on the Arduino website [4].
 
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on Arduino Project Hub **[5]**, the Arduino Library Reference **[6]** and the online store **[7]** where you will be able to complement your board with sensors, actuators and more.
 
 ## Connector Pinouts
@@ -139,6 +143,7 @@ Now that you have gone through the basics of what you can do with the board you 
 ![Arduino Mega 2560 Rev3 Pinout](./assets/ArduinoMEGAPinOut.png)
 
 ### Analog
+
 | Pin | Function | Type   | Description                                     |
 | --- | -------- | ------ | ----------------------------------------------- |
 | 1   | NC       | NC     | Not Connected                                   |
@@ -165,7 +170,9 @@ Now that you have gone through the basics of what you can do with the board you 
 | 22  | A13      | Analog | Analog input 13 /GPIO                           |
 | 23  | A14      | Analog | Analog input 14 /GPIO                           |
 | 24  | A15      | Analog | Analog input 15 /GPIO                           |
+
 ### Digital
+
 | Pin | Function | Type              | Description                   |
 | --- | -------- | ----------------- | ----------------------------- |
 | 1   | D21/SCL  | Digital Input/I2C | Digital input 21/I2C Dataline |
@@ -198,6 +205,7 @@ Now that you have gone through the basics of what you can do with the board you 
 ![Arduino Mega 2560 Rev3 Pinout](./assets/ArduinoMEGAPinOut2.png)
 
 ### ATMEGA16U2 JP5
+
 | Pin | Function | Type     | Description       |
 | --- | -------- | -------- | ----------------- |
 | 1   | PB4      | Internal | Serial Wire Debug |
@@ -206,6 +214,7 @@ Now that you have gone through the basics of what you can do with the board you 
 | 4   | PB7      | Internal | Serial Wire Debug |
 
 ### ATMEGA16U2 ICSP1
+
 | Pin | Function | Type     | Description                  |
 | --- | -------- | -------- | ---------------------------- |
 | 1   | CIPO     | Internal | Controller In Peripheral Out |
@@ -216,6 +225,7 @@ Now that you have gone through the basics of what you can do with the board you 
 | 6   | GND      | Internal | Ground                       |
 
 ### Digital Pins D22 - D53 LHS
+
 | Pin | Function | Type    | Description           |
 | --- | -------- | ------- | --------------------- |
 | 1   | +5V      | Power   | Power Supply of 5V    |
@@ -238,6 +248,7 @@ Now that you have gone through the basics of what you can do with the board you 
 | 18  | GND      | Power   | Ground                |
 
 ### Digital Pins D22 - D53 RHS
+
 | Pin | Function | Type    | Description           |
 | --- | -------- | ------- | --------------------- |
 | 1   | +5V      | Power   | Power Supply of 5V    |
@@ -271,34 +282,12 @@ Now that you have gone through the basics of what you can do with the board you 
 
 # Certifications
 
-## Declaration of Conformity CE DoC (EU)
-
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA). 
-
-## Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment. 
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed. 
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
-
 ## Conflict Minerals Declaration 
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas. 
 
 ## FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions: 
@@ -359,7 +348,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Library Reference                      | https://www.arduino.cc/reference/en/libraries/                           |
 | Online Store                           | https://store.arduino.cc/                                                |
 
-## Revision History
+## Change Log
 
 | **Date**   | **Revision** | **Changes**                              |
 | ---------- | ------------ | ---------------------------------------- |
@@ -367,3 +356,5 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 09/10/2023 | 2            | Updated recommended operating conditions |
 | 25/04/2024 | 3            | Updated link to new Cloud Editor         |
 | 20/10/2026 |      4       | Added note for Intended Use, and divided language |
+| 10/12/2026 |      5       | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
+

@@ -334,6 +334,7 @@ The WisGate Edge Pro gateway is designed for flexible installation options inclu
 ![WisGate Edge Pro Components](assets/wisgate-components.png)
 
 **Installation Recommendations:**
+
 - Ensure the gateway is vertically oriented.
 - Install the device at a suitable height for optimal antenna coverage.
 - Keep sufficient clearance around the device to maintain optimal antenna performance and airflow for cooling.
@@ -377,32 +378,6 @@ The following table provides an overview of the connectors and interfaces availa
 |       REACH       |    Yes     |
 |       UKCA        |    Yes     |
 |        RCM        |    Yes     |
-
-### Declaration of Conformity CE DoC (EU)
-
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-|----------------------------------------|-------------------------|
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl) phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-
-Exemptions: No exemptions are claimed.
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration
 
@@ -471,10 +446,6 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 
 ## Company Information
 
-<!---
-Company information: Make sure is updated and always the same.
--->
-
 | **Company name** |              **Arduino S.r.l.**              |
 | :--------------: | :------------------------------------------: |
 | Company address  | Via Andrea Appiani, 25 - 20900 Monza (Italy) |
@@ -488,11 +459,11 @@ Company information: Make sure is updated and always the same.
 |     Online Store      | https://store.arduino.cc/                                                |
 | WisGate Edge Pro Docs | https://docs.arduino.cc/hardware/wisgate-edge-pro/                       |
 
-## Revision History
+## Change Log
 
 |  **Date**  | **Revision** |     **Changes**     |
 |:----------:|:------------:|:-------------------:|
 | 12/03/2025 |      1       |    First release    |
 | 14/03/2025 |      2       | Format improvements |
 | 20/10/2026 |       3      | Added note for Intended Use |
-
+| 10/12/2026 |       4      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
