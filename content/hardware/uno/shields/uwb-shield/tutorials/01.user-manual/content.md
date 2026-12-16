@@ -2140,7 +2140,7 @@ Once the UNO Q and both tags are running, the Serial Monitor of the UNO Q shows 
 
 To plot these values in real time, close the Serial Monitor of the UNO Q and open the Serial Plotter from `Tools > Serial Plotter`:
 
-![Distance of each tag in the Serial Plotter](assets/user-manual-19.gif)
+![Distance of each tag in the Serial Plotter](assets/multi-session-4.gif)
 
 The Serial Plotter shows one curve for each active tag. Move each tag closer to and further from the UNO UWB Shield and check how its curve changes independently from the other one.
 
