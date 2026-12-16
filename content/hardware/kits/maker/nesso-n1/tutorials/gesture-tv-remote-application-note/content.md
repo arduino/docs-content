@@ -20,15 +20,13 @@ software:
 
 ## Introduction
 
-Deep in the living room, wedged between two sofa cushions, lives one of the most elusive creatures of the modern home: the common TV remote. It spends most of its life in the dark, quietly feeding on its natural diet of crumbs and dust. Sightings are rare. Most of them happen in a rush accompanied by a countdown. 
+Deep in the living room, wedged between two sofa cushions, lives one of the most elusive creatures of the modern home: the common TV remote. It spends most of its life in the dark, quietly feeding on its natural diet of crumbs and dust. Sightings are rare, and most of them happen in a rush, with a countdown on screen.
 
 ![Tilt to Zap: a gesture TV remote with the Nesso N1](assets/hero-banner.png)
 
-But evolution never sleeps, and in this very habitat a new species is taking its first steps. The Arduino® Nesso N1. Compact and bright-eyed, it carries its own infrared (IR) transmitter, along with an IMU that can feel every move of the hand holding it. For now, those are just instincts. With a little guidance, it could learn to answer to gestures: a flick of the wrist or a gentle tilt. This creature is just starting its journey into adulthood.
+This application note gives it some competition. You'll turn the Arduino® Nesso N1 into a TV remote you drive with gestures: swing it to change page, tilt it to change the volume or channel. Its IR transmitter talks to the TV, and its IMU feels every move of your hand. A small web page lets you pick your TV brand and makes the remote ring when it goes missing.
 
-It's a social creature, too. Over Wi-Fi®, it can learn to build a small web page where you can tell it which TV it lives with. A sensible adaptation, because even the most evolved remote may one day wander back into the cushions, and from that same page you can make it call out until you find it.
-
-In this application note, you'll raise one of your own.
+Everything runs in a single Arduino sketch on the Nesso N1. First we'll look at how the remote behaves and why, then the full code follows in [The Gesture Remote Sketch](#the-gesture-remote-sketch).
 
 ## How the Remote Works
 
@@ -152,7 +150,7 @@ The NAV page uses a second set:
 | Toshiba     | none   | none   | none   | none   | none   |
 | RC5         | none   | none   | none   | none   | none   |
 
-We don't have navigation codes for Toshiba or RC5 sets yet. Those entries say `NO_CODE`, and the remote shows "No code" instead of guessing. If you own one, you can capture the codes yourself, as described below.
+We don't have navigation codes for Toshiba or RC5 sets yet. Those entries say `NO_CODE`, and the remote shows "No code" instead of guessing. If you own one, you can capture the codes yourself, as described in [Adding Your Own TV](#adding-your-own-tv).
 
 To switch brands, hold KEY2 for five seconds to open the brand menu, or use the web page. The remote remembers your choice.
 
@@ -160,25 +158,7 @@ Not sure which set your TV uses? Choose **Scan...** at the end of the brand menu
 
 ![Hold KEY2 for the brand menu, then pick a brand or run a scan](assets/display-menus.png)
 
-### Adding Your Own TV
-
-The Nesso N1 can send IR but can't receive it, so it can't learn codes from your old remote. There are two ways around that:
-
-- Borrow any Arduino board with an IR receiver, run the **ReceiveDump** example from IRremote and press the buttons on your old remote. It prints each button's code in exactly the format the sketch expects.
-- Look your model up in a public code database.
-
-Address formats vary between databases, so expect a little translating.
-
-Then add an entry to the `BRANDS` table in the same command order, with `NO_CODE` for any button you don't have:
-
-```arduino
-//  name    protocol    address  POWER VOL+  VOL-  MUTE  CH+   CH-   INPUT
-//                               UP    DOWN  LEFT  RIGHT OK
-{ "MyTV", PROTO_NEC, 0x20,   { 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16,
-                               0x17, 0x18, 0x19, 0x1A, 0x1B } },  // example values, replace with yours
-```
-
-Your brand shows up in the menu and on the web page automatically, and the scan tries it too. If your TV uses a protocol the sketch doesn't support yet, add it to the `IrProtocol` enum and to `sendWithBrand()`. IRremote has senders for many more, such as `sendSharp()` and `sendJVC()`.
+TV not listed? See [Adding Your Own TV](#adding-your-own-tv).
 
 ## The Gesture Remote Sketch
 
@@ -1184,6 +1164,26 @@ const RemotePage PAGES[] = {
 ```
 
 Want the power button on the volume page after all? Change one word. A fifth page is one more row, and the page dots and swing navigation adapt on their own.
+
+### Adding Your Own TV
+
+The Nesso N1 can send IR but can't receive it, so it can't learn codes from your old remote. There are two ways around that:
+
+- Borrow any Arduino board with an IR receiver, run the **ReceiveDump** example from IRremote and press the buttons on your old remote. It prints each button's code in exactly the format the sketch expects.
+- Look your model up in a public code database.
+
+Address formats vary between databases, so expect a little translating.
+
+Then add an entry to the `BRANDS` table in the same command order, with `NO_CODE` for any button you don't have:
+
+```arduino
+//  name    protocol    address  POWER VOL+  VOL-  MUTE  CH+   CH-   INPUT
+//                               UP    DOWN  LEFT  RIGHT OK
+{ "MyTV", PROTO_NEC, 0x20,   { 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16,
+                               0x17, 0x18, 0x19, 0x1A, 0x1B } },  // example values, replace with yours
+```
+
+Your brand shows up in the menu and on the web page automatically, and the scan tries it too. If your TV uses a protocol the sketch doesn't support yet, add it to the `IrProtocol` enum and to `sendWithBrand()`. IRremote has senders for many more, such as `sendSharp()` and `sendJVC()`.
 
 ### Getting the IR Timing Right
 
