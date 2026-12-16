@@ -112,7 +112,7 @@ mount_devices_into_container: true # Allow Docker containers to access hardware
 
 - **`id`**: The unique identifier used by the system.
   - **Official Bricks:** Use the `arduino:` prefix (for example, `arduino:web_ui`).
-  - **Bricks from the Bricks Index:** Use a `<namespace>:<name>` identifier (for example, `acme:camera`, optionally pinned to `@<version>`). Install them on the board with [`arduino-app-cli brick install`](../../cli/commands/#brick-install).
+  - **Bricks from the Bricks Index:** Use a `<namespace>:<name>` identifier (for example, `acme:camera`, optionally pinned to `@<version>`). Install them from [Arduino App Lab](../use-bricks/#add-a-brick-from-the-catalog) or from the board's terminal with [`arduino-app-cli brick install`](../../cli/commands/#brick-install).
   - **Custom Bricks:** Match the folder name in `bricks/` and do **not** use a namespace prefix.
 - **`variables`**: Parameters injected as **Environment Variables** into the app's environment.
   - Accessed in Python via `os.getenv("VARIABLE_NAME")`.

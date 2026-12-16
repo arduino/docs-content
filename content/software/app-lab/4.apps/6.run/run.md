@@ -25,7 +25,7 @@ When you have finished writing or modifying your code in the App Lab, you can ex
 
 ## Reload a Running App
 
-When you edit Python code, sketch files, files imported or replaced across the App, or Bricks while an App is running, App Lab records the pending changes, logs them in the **App launch** tab, and displays a **Reload** button next to **Stop** in the top navigation bar.
+If you edit an App while it's running, the pending changes are logged in the **App launch** tab, and a **Reload** button appears next to **Stop** in the top navigation bar.
 
 Select **Reload** to apply your latest changes without manually stopping and starting the App:
 

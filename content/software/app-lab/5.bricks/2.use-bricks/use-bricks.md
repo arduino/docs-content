@@ -38,7 +38,7 @@ Third-party **Community** Bricks are published by independent authors and can ha
 
 ### Configure Brick Variables
 
-Many Bricks (Arduino, Community, and Custom) accept configuration variables, such as API keys or threshold values.
+Many Bricks accept configuration variables, such as API keys or optional settings.
 
 1. Click on the Brick's name in the **Bricks** section of the Editor sidebar to open the Brick's detail page.
 2. Select **Brick configuration** and set the variables. For AI Bricks, select the model in the **AI models** tab (see [AI Models](../../integrations/models/)).
@@ -46,7 +46,7 @@ Many Bricks (Arduino, Community, and Custom) accept configuration variables, suc
 
 If a required variable is missing when you select **Run**, App Lab asks you to configure the Brick first, then starts the App. Secret variables, such as API keys, are masked in the interface.
 
-To remove a Brick from your App, open its menu in the **Bricks** section and select **Remove** (or select **Remove** in the **Bricks** panel).
+To remove a Brick from your App, right-click it in the **Bricks** section and select **Remove** from the context menu (or select **Remove** in the **Bricks** panel).
 
 <Alert type="note">
 
