@@ -13,7 +13,7 @@ tags:
   - Nesso N1
 author: 'Pedro Sousa Lima'
 hardware:
-  - hardware/09.kits/maker/nesso-n1
+  - hardware/kits/maker/nesso-n1
 software:
   - ide-v2
 ---
