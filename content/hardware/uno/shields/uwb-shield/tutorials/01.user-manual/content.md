@@ -44,12 +44,12 @@ The following software is required to follow the examples in this user manual:
 
 - [Arduino IDE 2.0+](https://www.arduino.cc/en/software)
 - [Arduino App Lab](https://docs.arduino.cc/software/applab/) (for the examples that combine a sketch with a Python® application)
-- [`UnoQUWBShield` library](https://github.com/arduino-libraries/UnoQUWBShield) (designed for the UNO UWB Shield)
+- [`UnoQUWBShield` library](https://github.com/Truesense-it/UnoQUWBShield) (designed for the UNO UWB Shield)
 - [`Arduino_RouterBridge` library](https://github.com/arduino-libraries/Arduino_RouterBridge) (version 0.4.4 or later)
 - [`ArduinoBLE` library](https://github.com/arduino-libraries/ArduinoBLE)
 - [`StellaUWB` library](https://github.com/Truesense-it/StellaUWB) (designed for the Arduino Stella)
-- `Arduino Q Boards` package, version 1.1.0 or later
-- [Arduino Mbed OS Stella Boards core](https://github.com/arduino/ArduinoCore-mbed) (required for the Arduino Stella)
+- `Arduino Q Boards` platform, version 1.1.0 or later
+- [Arduino Mbed OS Stella Boards platform](https://github.com/arduino/ArduinoCore-mbed) (required for the Arduino Stella)
 
 ## UNO UWB Shield Overview
 
@@ -138,11 +138,11 @@ The shield communicates with the UNO Q over SPI and three control signals. The t
 
 ### Board Libraries
 
-The UNO UWB Shield and the Arduino Stella use different libraries and board packages because they have different microcontrollers and UWB modules.
+The UNO UWB Shield and the Arduino Stella use different libraries and board platforms because they have different microcontrollers and UWB modules.
 
 #### UNO UWB Shield Library
 
-The [`UnoQUWBShield` library](https://github.com/arduino-libraries/UnoQUWBShield), developed by Truesense, provides an application programming interface (API) to start the UWB stack, configure and manage ranging sessions, and receive ranging data. The library supports the following operating modes:
+The [`UnoQUWBShield` library](https://github.com/Truesense-it/UnoQUWBShield), developed by Truesense, provides an application programming interface (API) to start the UWB stack, configure and manage ranging sessions, and receive ranging data. The library supports the following operating modes:
 
 - Two-way ranging (TWR) as a controller or a controlee, with one or multiple devices
 - Multiple simultaneous ranging sessions
@@ -151,21 +151,21 @@ The [`UnoQUWBShield` library](https://github.com/arduino-libraries/UnoQUWBShield
 
 <Alert type="info">
 
-**Note**: The `UnoQUWBShield` library requires the `Arduino Q Boards` package, version 1.1.0 or later.
+**Note**: The `UnoQUWBShield` library requires the `Arduino Q Boards` platform, version 1.1.0 or later.
 
 </Alert>
 
 #### Arduino Stella Library
 
-Examples that use the Arduino Stella as the second UWB device require the [`StellaUWB` library](https://github.com/Truesense-it/StellaUWB) and the `Arduino Mbed OS Stella Boards` core.
+Examples that use the Arduino Stella as the second UWB device require the [`StellaUWB` library](https://github.com/Truesense-it/StellaUWB) and the `Arduino Mbed OS Stella Boards` platform.
 
-#### Installing the Libraries and Board Packages
+#### Installing the Libraries and Board Platforms
 
 The `UnoQUWBShield` and `StellaUWB` libraries are installed manually from their GitHub repositories. To install each library, follow these steps:
 
 **Step 1: Download the library ZIP file**
 
-- Open the library repository on GitHub: [`UnoQUWBShield`](https://github.com/arduino-libraries/UnoQUWBShield) or [`StellaUWB`](https://github.com/Truesense-it/StellaUWB).
+- Open the library repository on GitHub: [`UnoQUWBShield`](https://github.com/Truesense-it/UnoQUWBShield) or [`StellaUWB`](https://github.com/Truesense-it/StellaUWB).
 - Click the **Code** button, select **Download ZIP**, and save the file to your computer.
 
 ![Library repository on GitHub](assets/library-repository.png)
@@ -184,15 +184,32 @@ The `UnoQUWBShield` library depends on the `Arduino_RouterBridge` and `ArduinoBL
 - Search for `Arduino_RouterBridge` and install version 0.4.4 or later.
 - Search for `ArduinoBLE` and install the latest version.
 
-Install board packages from the Boards Manager in the Arduino IDE. To install them, follow these steps:
+Install board platforms from the Boards Manager in the Arduino IDE. To install them, follow these steps:
 
 - Navigate to `Tools > Board > Boards Manager...` or click the **Boards Manager** icon in the left sidebar of the Arduino IDE.
 - Search for `Arduino Q Boards` and install version 1.1.0 or later.
 - Search for `Arduino Mbed OS Stella Boards` and install the latest version.
 
-#### Installing the Library in Arduino App Lab
+#### Arduino App Lab Applications
 
-The Arduino App Lab applications described in this user manual also require the `UnoQUWBShield` library. In Arduino App Lab, sketch libraries are added to each App individually, so the library must be added to every App that uses the shield. To add it, use the same ZIP file downloaded from the library repository and follow the instructions in the [Add Sketch Libraries](https://docs.arduino.cc/software/app-lab/apps/develop-apps/#add-sketch-libraries) section of the Arduino App Lab documentation.
+The `UnoQUWBShield` library also includes ready-to-use applications for Arduino App Lab. They are located in the `extras/app_lab/packages` folder of the [library repository](https://github.com/Truesense-it/UnoQUWBShield) as ZIP files, each of which can be imported into Arduino App Lab as a new App. 
+
+![Create new App button on Arduino App Lab](assets/app-lab-1.png)
+
+The table below lists the available applications:
+
+|             **ZIP File**              | **Application**                                                  |
+|:-------------------------------------:|------------------------------------------------------------------|
+|          `NearbyDemo_App.zip`         | Ranging with UWB-enabled smartphones                             |
+|       `UWB_UltdoaAnchor_App.zip`      | UL-TDoA anchor                                                   |
+|     `UWB_UltdoaSyncAnchor_App.zip`    | UL-TDoA synchronization anchor                                   |
+| `UWB_UltdoaPositioningServer_App.zip` | UL-TDoA positioning server with a web dashboard                  |
+
+<Alert type="info">
+
+**Note**: The applications that use the UNO UWB Shield already include a copy of the `UnoQUWBShield` library. The library does not need to be installed separately in Arduino App Lab.
+
+</Alert>
 
 ### Pinout
 
@@ -365,11 +382,13 @@ void rangingHandler(UWBRangingData &rangingData) {
 /**
   Runs the UWB code in a dedicated Zephyr thread.
   Starts the UWB stack and the ranging session.
-  @param p1 Unused thread argument.
-  @param p2 Unused thread argument.
-  @param p3 Unused thread argument.
+  @param p1 Thread argument required by Zephyr (unused).
+  @param p2 Thread argument required by Zephyr (unused).
+  @param p3 Thread argument required by Zephyr (unused).
 */
 static void uwb_loop(void *p1, void *p2, void *p3) {
+  // Zephyr thread functions must receive three arguments. This thread does
+  // not use them, so they are cast to void to avoid compiler warnings
   (void)p1;
   (void)p2;
   (void)p3;
@@ -714,11 +733,13 @@ void setStatusLed(bool red, bool green, bool blue) {
 /**
   Runs the UWB code in a dedicated Zephyr thread.
   Starts the UWB stack and the ranging session.
-  @param p1 Unused thread argument.
-  @param p2 Unused thread argument.
-  @param p3 Unused thread argument.
+  @param p1 Thread argument required by Zephyr (unused).
+  @param p2 Thread argument required by Zephyr (unused).
+  @param p3 Thread argument required by Zephyr (unused).
 */
 static void uwb_loop(void *p1, void *p2, void *p3) {
+  // Zephyr thread functions must receive three arguments. This thread does
+  // not use them, so they are cast to void to avoid compiler warnings
   (void)p1;
   (void)p2;
   (void)p3;
@@ -1235,11 +1256,13 @@ void setStatusLed(bool red, bool green, bool blue) {
 /**
   Runs the UWB code in a dedicated Zephyr thread.
   Starts the UWB stack and the multicast ranging session.
-  @param p1 Unused thread argument.
-  @param p2 Unused thread argument.
-  @param p3 Unused thread argument.
+  @param p1 Thread argument required by Zephyr (unused).
+  @param p2 Thread argument required by Zephyr (unused).
+  @param p3 Thread argument required by Zephyr (unused).
 */
 static void uwb_loop(void *p1, void *p2, void *p3) {
+  // Zephyr thread functions must receive three arguments. This thread does
+  // not use them, so they are cast to void to avoid compiler warnings
   (void)p1;
   (void)p2;
   (void)p3;
@@ -1776,11 +1799,13 @@ void setStatusLed(int index, bool red, bool green, bool blue) {
 /**
   Runs the UWB code in a dedicated Zephyr thread.
   Starts the UWB stack and the two ranging sessions.
-  @param p1 Unused thread argument.
-  @param p2 Unused thread argument.
-  @param p3 Unused thread argument.
+  @param p1 Thread argument required by Zephyr (unused).
+  @param p2 Thread argument required by Zephyr (unused).
+  @param p3 Thread argument required by Zephyr (unused).
 */
 static void uwb_loop(void *p1, void *p2, void *p3) {
+  // Zephyr thread functions must receive three arguments. This thread does
+  // not use them, so they are cast to void to avoid compiler warnings
   (void)p1;
   (void)p2;
   (void)p3;
@@ -2177,10 +2202,11 @@ The `NearbyDemo_App` application has three parts: a sketch that runs on the UNO 
 
 To run the application, follow these steps:
 
-1. Download the `NearbyDemo_App.zip` file from the `extras/app_lab/packages` folder of the [`UnoQUWBShield` library repository](https://github.com/arduino-libraries/UnoQUWBShield).
+1. Download the `NearbyDemo_App.zip` file from the `extras/app_lab/packages` folder of the [`UnoQUWBShield` library repository](https://github.com/Truesense-it/UnoQUWBShield).
 2. Open Arduino App Lab, connect to the UNO Q, and import the ZIP file as a new App.
-3. Add the `UnoQUWBShield` library to the App, as described in the [Installing the Library in Arduino App Lab](#installing-the-library-in-arduino-app-lab) section.
-4. Run the App.
+3. Run the App.
+
+![NearbyDemo App in App Lab](assets/app-lab-2.png)
 
 The sketch of the application is shown below:
 
@@ -2305,6 +2331,8 @@ void sessionStopped(String peerId)
   Serial.println("Session stopped");
 }
 static void uwb_loop(void *p1, void *p2, void *p3) {
+  // Zephyr thread functions must receive three arguments. This thread does
+  // not use them, so they are cast to void to avoid compiler warnings
   (void)p1;
   (void)p2;
   (void)p3;
@@ -2418,6 +2446,8 @@ To test the application, follow these steps:
 3. In the app's device list, find a device whose name starts with `TS_DCU150` and connect to it.
 4. Move the smartphone closer to and farther from the UNO UWB Shield.
 
+![Truesense Android Demo app](assets/android-1.png)
+
 The Arduino App Lab console shows the messages `Client connected` and `Session started`, followed by ranging notifications with the measured distance in centimeters. The smartphone app also shows the distance.
 
 ### Smartphone Ranging with the Arduino IDE
@@ -2482,11 +2512,10 @@ Unlike two-way ranging, a single UL-TDoA anchor does not measure distance. The a
 
 To set up the anchor, follow these steps:
 
-1. Download the `UWB_UltdoaAnchor_App.zip` file from the `extras/app_lab/packages` folder of the [`UnoQUWBShield` library repository](https://github.com/arduino-libraries/UnoQUWBShield).
+1. Download the `UWB_UltdoaAnchor_App.zip` file from the `extras/app_lab/packages` folder of the [`UnoQUWBShield` library repository](https://github.com/Truesense-it/UnoQUWBShield).
 2. Open Arduino App Lab, connect to the UNO Q, and import the ZIP file as a new App.
-3. Add the `UnoQUWBShield` library to the App, as described in the [Installing the Library in Arduino App Lab](#installing-the-library-in-arduino-app-lab) section.
-4. Open the sketch of the App and set the `DEBUG_TDOA_MEASURES` constant to `true`, as shown below.
-5. Run the App.
+3. Open the sketch of the App and set the `DEBUG_TDOA_MEASURES` constant to `true`, as shown below.
+4. Run the App.
 
 The `DEBUG_TDOA_MEASURES` constant is defined at the beginning of the sketch. Change its default value:
 
@@ -2555,7 +2584,7 @@ To test the example, follow these steps:
 
 1. Run the `UWB_UltdoaAnchor_App` application on the UNO Q.
 2. Upload the `UWB_Ultdoatag` sketch to the Arduino Stella and keep the board powered.
-3. 1. Check the Arduino App Lab console.
+3. Check the Arduino App Lab console.
 
 The console first shows the messages `Bridge MAC received`, `Starting UWB ...` and `Starting UL-TDoA anchor session ...`. Then, every time the anchor receives a blink, the red LED on the UNO Q blinks briefly, and the console shows the measurement data. The table below describes the main fields.
 
@@ -2573,7 +2602,7 @@ The console first shows the messages `Bridge MAC received`, `Starting UWB ...` a
 
 ### Building a Complete System
 
-The `UnoQUWBShield` library also includes the applications to build a complete real-time location system (RTLS): a synchronization anchor (`UWB_UltdoaSyncAnchor_App`) and a positioning server with a web dashboard (`UWB_UltdoaPositioningServer_App`). Because this system requires at least four anchors and an additional UNO Q for the positioning server, it is not covered in this user manual. The applications and their setup instructions are available in the [`UnoQUWBShield` library repository](https://github.com/arduino-libraries/UnoQUWBShield).
+The `UnoQUWBShield` library also includes the applications to build a complete real-time location system (RTLS): a synchronization anchor (`UWB_UltdoaSyncAnchor_App`) and a positioning server with a web dashboard (`UWB_UltdoaPositioningServer_App`). Because this system requires at least four anchors and an additional UNO Q for the positioning server, it is not covered in this user manual. The applications and their setup instructions are available in the [`UnoQUWBShield` library repository](https://github.com/Truesense-it/UnoQUWBShield).
 
 ## Support
 
