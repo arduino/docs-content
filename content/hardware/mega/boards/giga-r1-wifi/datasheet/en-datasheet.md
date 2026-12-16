@@ -449,6 +449,5 @@ Cet appareil numérique de la classe B est conforme à la norme NMB-003 du Canad
 | 17/09/2025 | 4            | Certification Updates                             |
 | 16/01/2026 | 5            | Add ISED antenna specifications                   |
 | 20/10/2026 | 6            | Added note for Intended Use, and divided language |
-| 03/12/2026 | 7            | Updated RED maximum RF output power               |
-| 10/12/2026 | 8            | Removed RoHS and REACH section                    |
+| 16/12/2026 | 7            | Updated RED maximum RF output power and removed RoHS and REACH section               |
 
