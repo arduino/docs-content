@@ -108,3 +108,240 @@ Once the available networks appear in the Serial Monitor, you are ready to conne
 
 ## Arduino Cloud Integration
 
+In this section, you will connect the **Nano XL Link Connector Carrier** directly to **Arduino Cloud** over Wi-Fi using the ESP-01 module and a **Modulino Thermo** temperature and humidity sensor.
+
+Because the ESP-01 is configured as a custom Wi-Fi interface rather than a natively supported `ArduinoIoTCloud` board, this example connects directly to the Arduino Cloud MQTT broker over TLS (`ZephyrSSLClient` + `ArduinoMqttClient`). By authenticating as a manually configured device and encoding readings in the SenML-CBOR format, your board will appear **Online** in Arduino Cloud and stream live temperature readings directly to a real-time Dashboard every 60 seconds.
+
+### Hardware Setup
+
+Connect the **Modulino Thermo** module to the **Qwiic (I2C)** connector on the Nano XL Link Connector Carrier using a standard Qwiic cable. Ensure the ESP-01 Wi-Fi module (flashed with AT firmware) is seated in the carrier's 2x4 Wi-Fi header.
+
+![Nano XL Link Connector Carrier with ESP-01 and Modulino Thermo Wiring Diagram](assets/nano-xl-link-modulino-thermo-wiring.png)
+
+### Prerequisites
+
+* An active **Arduino Cloud** account. If you do not have one yet, [create a free Arduino Cloud account here](https://cloud.arduino.cc/).
+* The following libraries installed via the Arduino IDE Library Manager: `ArduinoMqttClient` and `Arduino_Modulino`.
+
+### Step 1: Configure Arduino Cloud
+
+1. **Create a Thing**
+   * Log in to [Arduino Cloud](https://app.arduino.cc/) and navigate to **Things** in the left sidebar.
+   * Click **+ Thing** to create a new Thing (for example, `Nano XL Link Sensor`).
+
+2. **Add the `temperature` Variable**
+   * Inside your new Thing, click **+ Add** (or **+ Variable**) to create a cloud variable.
+   * Set the **Name** to `temperature`.
+   * Under **Select variable type**, choose **Smart Device > Temperature** (Temperature Sensor).
+   * Click **Add Variable** to save.
+
+   ![Arduino Cloud Thing Variable Configuration](assets/cloud-thing-variable-temperature.png)
+
+3. **Create a Manual Device ("Any Device")**
+   * In the left sidebar, go to **Devices** and click **+ Device**.
+   * Select **Any Device** (manually configured / third-party device).
+   * Give your device a name (for example, `Nano XL Link`) and click **Continue**.
+
+   ![Arduino Cloud Select Any Device](assets/cloud-create-any-device.png)
+
+4. **Save Your Device Credentials**
+   * Arduino Cloud will generate a **Client ID** and a **Client Secret**.
+   * **Important:** Save both keys immediately or download the generated **PDF** file. The Client Secret is only displayed once and cannot be retrieved later.
+
+   ![Arduino Cloud Manual Device Client ID and Client Secret](assets/cloud-device-secret-key.png)
+
+5. **Associate the Device with Your Thing**
+   * Return to **Things** and open your `Nano XL Link Sensor` Thing.
+   * Under the **Associated Device** section, click **Select Device** and attach the manual device you just created.
+
+6. **Copy Your Thing ID**
+   * While inside your Thing, click the **Info `(i)`** icon in the left panel (or check the Thing metadata panel) and copy the **Thing ID**. You will need this value for the sketch.
+
+   ![Arduino Cloud Thing ID Info Panel](assets/cloud-thing-id-info.png)
+
+### Step 2: Create a Live Dashboard
+
+1. Navigate to **Dashboards** in the left sidebar and click **+ Dashboard**.
+2. Name your dashboard (for example, `Nano XL Link Monitor`).
+3. Click **Add** and insert the following two widgets, linking both to the `temperature` variable from your Thing:
+   * **Value** widget (displays the latest temperature reading).
+   * **Chart** (Graph) widget (plots temperature trends over time).
+
+![Arduino Cloud Dashboard with Value and Chart Widgets](assets/cloud-dashboard-temperature.png)
+
+### Step 3: Configure and Upload the Sketch
+
+Copy the sketch below into the Arduino IDE and update the credential placeholders before uploading:
+
+* **`ssid`** and **`pass`**: Your local Wi-Fi network credentials.
+* **`deviceId`**: Paste the **Client ID** from your Manual Device PDF.
+* **`secretKey`**: Paste the **Client Secret** from your Manual Device PDF.
+* **`thingId`**: Paste the **Thing ID** copied from the Thing info `(i)` panel.
+* **`variableName`**: Confirm it is set to `"temperature"` to match the variable name in your Thing.
+
+```cpp
+#include <WiFi.h>
+#include <ZephyrSSLClient.h>
+#include <ArduinoMqttClient.h>
+#include <Arduino_Modulino.h>
+
+// Create Modulino Thermo object instance
+ModulinoThermo thermo;
+
+// --- Wi-Fi Credentials ---
+char ssid[] = "YOUR_WIFI_SSID";
+char pass[] = "YOUR_WIFI_PASSWORD";
+
+// --- Arduino Cloud Credentials (Manual Device + Thing) ---
+const char deviceId[]     = "YOUR_DEVICE_ID";    // Client ID from Manual Device
+const char secretKey[]    = "YOUR_SECRET_KEY";   // Client Secret from Manual Device
+const char thingId[]      = "YOUR_THING_ID";     // Thing ID from Arduino Cloud
+const char variableName[] = "temperature";       // Variable name defined in the Thing
+
+// --- Arduino Cloud MQTT Broker Configuration ---
+const char broker[] = "iot.arduino.cc";
+const int port = 8884;
+
+// Amazon Root CA 1 (valid until 2038)
+const char arduino_cloud_root_ca[] =
+  "-----BEGIN CERTIFICATE-----\n"
+  "MIIDQTCCAimgAwIBAgITBmyfz5m/jAo54vB4ikPmljZbyjANBgkqhkiG9w0BAQsF\n"
+  "ADA5MQswCQYDVQQGEwJVUzEPMA0GA1UEChMGQW1hem9uMRkwFwYDVQQDExBBbWF6\n"
+  "b24gUm9vdCBDQSAxMB4XDTE1MDUyNjAwMDAwMFoXDTM4MDExNzAwMDAwMFowOTEL\n"
+  "MAkGA1UEBhMCVVMxDzANBgNVBAoTBkFtYXpvbjEZMBcGA1UEAxMQQW1hem9uIFJv\n"
+  "b3QgQ0EgMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALJ4gHHKeNXj\n"
+  "ca9HgFB0fW7Y14h29Jlo91ghYPl0hAEvrAIthtOgQ3pOsqTQNroBvo3bSMgHFzZM\n"
+  "9O6II8c+6zf1tRn4SWiw3te5djgdYZ6k/oI2peVKVuRF4fn9tBb6dNqcmzU5L/qw\n"
+  "IFAGbHrQgLKm+a/sRxmPUDgH3KKHOVj4utWp+UhnMJbulHheb4mjUcAwhmahRWa6\n"
+  "VOujw5H5SNz/0egwLX0tdHA114gk957EWW67c4cX8jJGKLhD+rcdqsq08p8kDi1L\n"
+  "93FcXmn/6pUCyziKrlA4b9v7LWIbxcceVOF34GfID5yHI9Y/QCB/IIDEgEw+OyQm\n"
+  "jgSubJrIqg0CAwEAAaNCMEAwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMC\n"
+  "AYYwHQYDVR0OBBYEFIQYzIU07LwMlJQuCFmcx7IQTgoIMA0GCSqGSIb3DQEBCwUA\n"
+  "A4IBAQCY8jdaQZChGsV2USggNiMOruYou6r4lK5IpDB/G/wkjUu0yKGX9rbxenDI\n"
+  "U5PMCCjjmCXPI6T53iHTfIUJrU6adTrCC2qJeHZERxhlbI1Bjjt/msv0tadQ1wUs\n"
+  "N+gDS63pYaACbvXy8MWy7Vu33PqUXHeeE6V/Uq2V8viTO96LXFvKWlJbYK8U90vv\n"
+  "o/ufQJVtMVT8QtPHRh8jrdkPSHCa2XV4cdFyQzR1bldZwgJcJmApzyMZFo6IQ6XU\n"
+  "5MsI+yMRQ+hDKXJioaldXgjUkK642M4UwtBV8ob2xJNDd2ZhwLnoQdeXeGADbkpy\n"
+  "rqXRfboQnoZsG4q5WTP468SQvvG5\n"
+  "-----END CERTIFICATE-----\n";
+
+// Wrapper to automatically pass the Root CA certificate to ArduinoMqttClient
+class CloudSSLClient : public ZephyrSSLClient {
+public:
+  int connect(const char* host, uint16_t port) override {
+    return ZephyrSSLClient::connect(host, port, arduino_cloud_root_ca);
+  }
+};
+
+CloudSSLClient sslClient;
+MqttClient mqttClient(sslClient);
+
+String publishTopic;
+unsigned long lastPublish = 0;
+const unsigned long publishInterval = 60000;  // Publish every 60 seconds
+
+void setup() {
+  Serial.begin(115200);
+  while (!Serial)
+    ;
+
+  // Initialize Modulino I2C communication over the Carrier's Qwiic bus
+  Modulino.begin(Wire1);
+
+  // Detect and connect to the temperature/humidity sensor module
+  if (!thermo.begin()) {
+    Serial.println("Error: Modulino Thermo not found! Check the Qwiic connection.");
+    while (true) {
+      delay(1000);
+    }
+  }
+
+  // Check for the ESP-01 Wi-Fi module
+  if (WiFi.status() == WL_NO_SHIELD) {
+    Serial.println("ESP-01 module not detected!");
+    while (true) {
+      delay(1000);
+    }
+  }
+
+  // Connect to the Wi-Fi network
+  Serial.print("Connecting to Wi-Fi: ");
+  Serial.println(ssid);
+  while (WiFi.begin(ssid, pass) != WL_CONNECTED) {
+    Serial.print(".");
+    delay(3000);
+  }
+  Serial.println("\nConnected to Wi-Fi!");
+  Serial.print("IP Address: ");
+  Serial.println(WiFi.localIP());
+
+  // Official Arduino Cloud topic for outbound Thing data
+  publishTopic = "/a/t/" + String(thingId) + "/e/o";
+
+  // Configure MQTT device credentials
+  mqttClient.setId(deviceId);
+  mqttClient.setUsernamePassword(deviceId, secretKey);
+
+  connectMQTT();
+}
+
+void loop() {
+  // Keep the MQTT connection alive (required to remain Online)
+  if (!mqttClient.connected()) {
+    connectMQTT();
+  }
+  mqttClient.poll();
+
+  // Publish a new temperature reading every 60 seconds
+  if (millis() - lastPublish >= publishInterval) {
+    lastPublish = millis();
+
+    float temperature = thermo.getTemperature();
+    Serial.print("Publishing temperature: ");
+    Serial.println(temperature);
+
+    publishSenMLFloat(variableName, temperature);
+  }
+}
+
+void connectMQTT() {
+  Serial.print("Connecting to Arduino Cloud MQTT broker...");
+  while (!mqttClient.connect(broker, port)) {
+    Serial.print(" failed! Error code = ");
+    Serial.println(mqttClient.connectError());
+    delay(3000);
+    Serial.print("Retrying...");
+  }
+  Serial.println(" Connected!");
+}
+
+// Encodes [{ 0: name, 2: value }] into the SenML-CBOR binary format required by Arduino Cloud
+void publishSenMLFloat(const char* name, float value) {
+  uint8_t nameLen = strlen(name);
+  if (nameLen > 23) nameLen = 23;  // Limit for 1-byte CBOR text string header
+
+  uint8_t payload[64];
+  unsigned long idx = 0;
+
+  payload[idx++] = 0x81;            // Array of 1 element
+  payload[idx++] = 0xA2;            // Map of 2 key-value pairs
+  payload[idx++] = 0x00;            // Key 0 = "n" (variable name)
+  payload[idx++] = 0x60 | nameLen;  // Text string of length nameLen
+  memcpy(&payload[idx], name, nameLen);
+  idx += nameLen;
+
+  payload[idx++] = 0x02;  // Key 2 = "v" (numeric value)
+  payload[idx++] = 0xFA;  // IEEE 754 32-bit float (big-endian)
+
+  uint32_t bits;
+  memcpy(&bits, &value, sizeof(bits));
+  payload[idx++] = (bits >> 24) & 0xFF;
+  payload[idx++] = (bits >> 16) & 0xFF;
+  payload[idx++] = (bits >> 8) & 0xFF;
+  payload[idx++] = bits & 0xFF;
+
+  mqttClient.beginMessage(publishTopic, idx);
+  mqttClient.write(payload, idx);
+  mqttClient.endMessage();
+}
+```
