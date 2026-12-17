@@ -15,6 +15,7 @@ Arduino® UNO R4 WiFi是首款配备32位微控制器和ESP32-S3 Wi-Fi® 模块 
 RA4M1的工作电压固定为5V，而ESP32-S3模块为3.3V。这两个MCU之间的通信通过逻辑电平转换器(TXB0108DQSR)执行。
 
 # 目标领域：
+
 创客、初学者、教育
 
 **产品预期用途**
@@ -386,31 +387,6 @@ Arduino Cloud支持所有支持Arduino IoT的产品，让您可以记录、绘�
 
 # 认证
 
-## 符合性声明 CE DoC（欧盟）
-
-我们在此郑重声明，上述产品符合以下欧盟指令的基本要求，因此有资格在包括欧盟（EU）和欧洲经济区（EEA）在内的市场内自由流通。
-
-## 声明符合欧盟 RoHS 和 REACH 211 01/19/2021
-
-Arduino 电路板符合欧洲议会关于限制在电子电气设备中使用某些有害物质的 RoHS 2 指令 2011/65/EU 和欧盟理事会于 2015 年 6 月 4 日颁布的关于限制在电子电气设备中使用某些有害物质的 RoHS 3 指令 2015/863/EU。
-
-| **物质** | **最高限值（ppm）** |
-| -------------------------------------- | ----------------------- |
-| 铅 (Pb) | 1000 |
-| 镉 (Cd) | 100 |
-| 汞 (Hg) | 1000 |
-| 六价铬 (Cr6+) | 1000 |
-| 多溴联苯 (PBB) | 1000 |
-| 多溴二苯醚 (PBDE) | 1000 |
-| 邻苯二甲酸二(2-乙基己基)酯 (DEHP) | 1000 |
-| 邻苯二甲酸苄基丁酯 (BBP) | 1000 |
-| 邻苯二甲酸二丁酯 (DBP) | 1000 |
-| 邻苯二甲酸二异丁酯 (DIBP) | 1000 |
-
-豁免条款：未申请任何豁免。
-
-Arduino 电路板完全符合欧盟法规 (EC) 1907/2006 中关于化学品注册、评估、许可和限制 (REACH) 的相关要求。我们声明，所有产品（包括包装）中的 SVHC (https://echa.europa.eu/web/guest/candidate-list-table), （欧洲化学品管理局目前发布的《高度关注物质候选授权清单》）含量总浓度均未超过 0.1%。据我们所知，我们还声明，我们的产品不含 ECHA（欧洲化学品管理局）1907/2006/EC 公布的候选清单附件 XVII 中规定的“授权清单”（REACH 法规附件 XIV）和高度关注物质 (SVHC) 所列的任何物质。
-
 ## 冲突矿产声明
 
 作为电子和电气元件的全球供应商，Arduino 意识到我们有义务遵守有关冲突矿产的法律法规，特别是《多德-弗兰克华尔街改革与消费者保护法案》第 1502 条。Arduino 不直接采购或加工锡、钽、钨或金等冲突矿物。冲突矿物以焊料的形式或作为金属合金的组成部分存在于我们的产品中。作为我们合理尽职调查的一部分，Arduino 已联系供应链中的元件供应商，以核实他们是否始终遵守法规的相关规定。根据迄今收到的信息，我们声明我们的产品中含有来自非冲突地区的冲突矿物。
@@ -489,7 +465,7 @@ Arduino S.r.l. 特此声明，本产品符合《2014/53/EU 指令》的基本要
 | Library Reference         | [https://github.com/arduino-libraries/](https://github.com/arduino-libraries/)                                                        |
 | Online Store              | [https://store.arduino.cc/](https://store.arduino.cc/)                                                                    |
 
-## 变更日志
+## 变更日志 <!--Update to 'Change Log'-->
 
 | 日期        | **修订记录** | **变更**                             |
 |------------|--------------|--------------------------------------|
@@ -503,3 +479,4 @@ Arduino S.r.l. 特此声明，本产品符合《2014/53/EU 指令》的基本要
 | 10/29/2025 | 8            | Mechanical drawing update            |
 | 20/10/2026 |       9      | Added note for Intended Use, and divided language |
 | 06/11/2026 |      10      | Removed SRRC sentence, and translated certifications |
+| 10/12/2026 |      11      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

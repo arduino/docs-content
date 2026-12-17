@@ -26,6 +26,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Contents
+
 ## Application Examples
 
 - **DC Power Control**
@@ -40,18 +41,21 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 <div style="page-break-after: always;"></div>
 
 ## Features
+
 - **Electromechanical bistable latching relay** (HFE60/3-1HT-L2) that maintains state without power.
 - Integrated **STM32C011F4** microcontroller providing I2C interface by default.
 - **Dual coil design** with SET and RESET functionality controlled via I2C.
 - Designed for **3.3V** operation via the Qwiic connector (I2C).
 
 ### Contents
+
 | **SKU**    | **Name**                    | **Purpose**                                  | **Quantity** |
 | ---------- | --------------------------- | -------------------------------------------- | ------------ |
 | ABX00138   | Modulino® Latch Relay       | Bistable relay for high-power switching     | 1            |
 |            | I2C Qwiic cable             | Compatible with the Qwiic standard          | 1            |
 
 ## Related Products
+
 - *SKU: ASX00027* - [Arduino® Sensor Kit](https://store.arduino.cc/products/arduino-sensor-kit)
 - *SKU: K000007* - [Arduino® Starter Kit](https://store.arduino.cc/products/arduino-starter-kit-multi-language)
 - *SKU: AKX00026* - [Arduino® Oplà IoT Kit](https://store.arduino.cc/products/opla-iot-kit)
@@ -60,12 +64,15 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 ## Rating
 
 ### Recommended Operating Conditions
+
 - **Powered at 3.3 V** through the Qwiic interface (in accordance with the Qwiic standard)
 - **Operating temperature:** -40 °C to +85 °C
 
 **Typical current consumption:**
+
 - Microcontroller: ~3.4mA
 - Coil activation: ~100mA for 50ms (during switching only)
+
 
 ## Power Tree
 The power tree for the Modulino® node can be consulted below:
@@ -73,14 +80,17 @@ The power tree for the Modulino® node can be consulted below:
 ![Modulino® Latch Relay Power Tree](assets/Modulino_Latch_Power_Tree.png)
 
 ## Block Diagram
+
 This module includes an STM32C011F4 microcontroller handling relay control via dual MOSFETs. The bistable relay maintains its state without continuous power. It communicates via I2C by default, but can be reprogrammed via SWD for custom functionality.
 
 ![Modulino® Latch Relay Block Diagram](assets/Modulino_Latch_Block_Diagram.png)
 
 ## Functional Overview
+
 The Modulino® Latch Relay features a bistable latching relay that retains its last state (OPEN/CLOSED) even when power is removed. The on-board STM32C011F4 controls dual N-MOSFETs (2N7002PS,115) that drive the SET and RESET coils. LED indicators show the current state, and the relay can switch DC loads up to 30V DC.
 
 ### Technical Specifications (Module-Specific)
+
 | **Specification**           | **Details**                                     |
 | --------------------------- | ----------------------------------------------- |
 | **Microcontroller**         | STM32C011F4                                     |
@@ -91,7 +101,6 @@ The Modulino® Latch Relay features a bistable latching relay that retains its l
 | **Communication**           | I2C (Qwiic), SWD (reprogramming)               |
 
 ### Pinout
-
 
 **1×10 Header**  
 
@@ -109,15 +118,18 @@ The Modulino® Latch Relay features a bistable latching relay that retains its l
 | PA4     | Additional GPIO |
 
  **Note:**
+
  - Never set both PA0 and PA1 HIGH simultaneously as this creates an undefined state.
  - LED indicators: PA3 (SET yellow LED), PA2 (RESET red LED).
 
 ![Pinout Overview](assets/RelayPinouts.png)
 
 ### Power Specifications
+
 - **Nominal operating voltage:** 3.3 V via Qwiic
 
 ### Mechanical Information
+
 ![Modulino® Latch Relay Mechanical Information](assets/RelayMec.png)
 
 - Board dimensions: 41 mm × 25.36 mm
@@ -128,11 +140,13 @@ The Modulino® Latch Relay features a bistable latching relay that retains its l
 ![Modulino® Node Shape](assets/GenMech.png)
 
 ### I2C Address Reference
+
 | **Board Silk Name** | **Sensor/Actuator**     | **Modulino® I2C Address (HEX)** | **Editable Addresses (HEX)**                | **Hardware I2C Address (HEX)** |
 |---------------------|-------------------------|--------------------------------|---------------------------------------------|--------------------------------|
 | MODULINO LATCH RELAY| Bistable Latch Relay    | 0x2A                           | Any custom address (via software config.)   | 0x15                           |
 
  **Note:**
+
  - Default I2C address is **0x2A**.
  - A white rectangle on the bottom silk allows users to write a new address after reconfiguration.
   ![Blank silk for identification](assets/I2CTag.png)
@@ -146,9 +160,11 @@ These are positioned near the Qwiic connector on the power LED side.
 ![Generic pull-up resistor position](assets/ResistorsPullupGen.png)
 
 ## Device Operation
+
 By default, the board is an I2C target device. It manages relay switching through integrated firmware that drives the SET and RESET coils via dual MOSFETs. The bistable nature means the relay maintains its state without continuous power. **DANGER: Never activate both SET and RESET coils simultaneously.**
 
 ### Relay Control States
+
 | **PA0 (SET)** | **PA1 (RESET)** | **Relay State** |
 |---------------|-----------------|-----------------|
 | HIGH (≥50ms)  | LOW             | CLOSED (Latched) |
@@ -175,31 +191,6 @@ By default, the board is an I2C target device. It manages relay switching throug
 |        RoHS       |     Yes    |
 |       REACH       |     Yes    |
 |        WEEE       |     Yes    |
-
-## Declaration of Conformity CE DoC (EU)
-
-<p style="text-align: justify;">We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).</p>
-
-## Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-
-<p style="text-align: justify;">Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.</p>
-
-| Substance                              | **Maximum limit (ppm)** |
-|----------------------------------------|-------------------------|
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl) phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions: No exemptions are claimed.
-
-<p style="text-align: justify;">Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.</p>
 
 ## FCC WARNING
 
@@ -240,8 +231,10 @@ Operation is subject to the following two conditions:
 | Library Reference         | [https://github.com/arduino-libraries/](https://github.com/arduino-libraries/)                                                                                                            |
 | Online Store              | [https://store.arduino.cc/](https://store.arduino.cc/)                                                                                                                                    |
 
-# Revision History
+# Change Log
+
 | **Date**   | **Revision** | **Changes**                       |
 |------------|--------------|-----------------------------------|
 | 01/07/2025 | 1            | First release                     |
 | 20/10/2026 |       2      | Added note for Intended Use |
+| 10/12/2026 |       3      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

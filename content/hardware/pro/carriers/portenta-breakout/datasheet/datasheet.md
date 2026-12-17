@@ -13,9 +13,11 @@ type: pro
 The Arduino® Portenta Breakout board is designed to assist developers with their prototypes by exposing the high-density connectors of the Portenta family on both sides of the breakout carrier, providing total flexibility for measuring and controlling signals - developing your own hardware, testing the design and measuring the input and output signals out of the high-density connectors.
 
 # Target areas:
+
 Prototyping
 
 # Features
+
 * Power ON Button
 * Boot mode DIP switch
 * Connectors
@@ -43,8 +45,11 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Contents
+
 ## The Board
+
 ### Application Examples
+
 This product is designed to work alongside the Portenta family. Please check the Getting Started guide of your Portenta board.
 
 **Product Development:** The Portenta Breakout board reduces development time for industrial-grade solution automation based on the Portenta line.
@@ -54,12 +59,14 @@ This product is designed to work alongside the Portenta family. Please check the
 **Technical Education:** The Portenta Breakout board can act as a first point of entry for technician education in industrial-grade control and embedded systems.
 
 ### Accessories (Not Included)
+
 *   8-, 10-, 12- and 22-pin headers/connectors with 2.54 mm pitch
 *   20 pin JTAG programmer
 <!-- *   OpenMV Global Shutter Camera Module -->
 <!-- *   M2x3 screws for attaching the OpenMV Global Shutter Camera Module -->
 
 ### Related Products
+
 *   Arduino Portenta H7 (SKU: ABX00042)
 *   Arduino Portenta H7 Lite (SKU: ABX00045)
 *   Arduino Portenta H7 Lite Connected (SKU: ABX00046)
@@ -71,10 +78,13 @@ This product is designed to work alongside the Portenta family. Please check the
 <!-- [Example of a typical installation for a solution including Portenta H7 and Global Shutter Camera Module. A Portenta board must be connected for operation of the Portenta Breakout Board.](assets/breakoutCarrierAssembly.jpg) -->
 
 ![](assets/breakoutsolution.png)
+
 Example of a typical installation for a solution including Portenta H7. A Portenta board must be connected for operation of the Portenta Breakout Board.
 
 ## Ratings
+
 ### Absolute Maximum Ratings
+
 | Symbol |             Description             | Min  | Typ  | Max  | Unit |
 | :----: | :---------------------------------: | :--: | :--: | :--: | ---- |
 |  T<sub>Max</sub>  |        Maximum thermal limit        | -40  |  20  |  85  | °C   |
@@ -82,14 +92,18 @@ Example of a typical installation for a solution including Portenta H7. A Porten
 |  P<sub>Max</sub>  |      Maximum Power Consumption      |  -   |  -   | 5000 | mW   |
 
 ### Recommended Operating Conditions
+
 | Symbol |         Description         | Min  | Typ  | Max  | Unit |
 | :----: | :-------------------------: | :--: | :--: | :--: | :--: |
 |   T    | Conservative thermal limits | -15  |  20  |  60  |  °C  |
 |   5V   | Input voltage from 5V input | 4.8  |  5   | 5.2  |  V   |
 
 ## Functional Overview
+
 ### Board Topology
+
 Front view
+
 ![Top view - connectors](assets/breakoutCarrierConnectors.png)
 
 | **Ref.** |                 **Description**                  | **Ref.** |       **Description**       |
@@ -102,6 +116,7 @@ Front view
 |    U1    |               USBA power switch IC               |          |                             |
 
 Back view
+
 ![Bottom view - connectors](assets/breakoutCarrierConnectorsBottom.png)
 
 | **Ref.** |              **Description**               | **Ref.** |              **Description**               |
@@ -133,11 +148,14 @@ Some nets/pins are electrically shared in the board and precaution must be taken
 -->
 
 ### DIP Switch
+
 The DIP switch allows for boot mode configuration:
+
 *   **BOOT SEL**: When set to ON, keeps the Portenta in Boot mode.
 *   **BOOT**: When set to ON enables the embedded bootloader. Firmware can be uploaded via the USB port on the breakout board (DFU). USB-A to USB-A  (non-crossover) cable required. The Portenta H7 has to be powered through the USB-C® connector or VIN.
 
 ### RJ-45 Connector
+
 The RJ-45 Connector allows to plug in an ethernet cable and connect to your network.
 
 By default it is compatible with the **Arduino Portenta H7** as the jumper pads are joint with copper.
@@ -147,29 +165,37 @@ To **allow** compatibility with the **Arduino Portenta X8** it is needed to cut 
 ![Ethernet Jumper pads](assets/breakoutCarrierEthernetSolderJumpers.svg)
 
 ## Board Operation
+
 **Note:** This board is intended to operate together with Portenta H7 (see section 1.4 Solution Overview).
 
 ### Getting Started - IDE
+
 If you want to program your Portenta H7 with the Breakout Board while offline you need to install the Arduino Desktop IDE **[1]**. To connect your Portenta H7 with the Portenta Breakout Board to your computer, you will need a Type-C USB cable. This also provides power to both the Portenta H7 as well as the Portenta Breakout Board. Alternatively, in order to provide power to the USB connectors and the 5V pins, a 5V source must be applied to J8. This will also provide power to the Portenta H7.
 
 ### Getting Started - Arduino Cloud Editor
+
 All Arduino boards, including this one, work out-of-the-box on the Arduino Cloud Editor **[2]**, by just installing a simple plugin.
 
 The Arduino Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow **[3]** to start coding on the browser and upload your sketches onto your board.
 
 ### Getting Started - Arduino Cloud
+
 All Arduino IoT-enabled products are supported on Arduino Cloud which allows you to log, graph and analyze sensor data, trigger events, and automate your home or business.
 
 ### Sample Sketches
+
 Sample sketches can be found either in the “Examples” menu in the Arduino IDE or in the “Documentation” section of the Arduino Pro website **[4]**
 
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on ProjectHub **[5]**, the Arduino Library Reference **[6]** and the online store **[7]** where you will be able to complement your board with sensors, actuators and more
 
 ### Board Recovery
+
 In case a sketch locks up the processor and the board is not reachable anymore via USB it is possible to enter bootloader mode by double-tapping the reset button right after powering it up.
 
 ## Connector Pinouts
+
 The Portenta Breakout Board provides easy access to the pins on the high-density connector of the Portenta family. The Portenta Breakout Board is shipped in a headerless configuration to provide flexibility in using 2.54mm compatible connectors to meet their specific application.
 
 ![Pinouts](assets/breakoutCarrierPinOut.jpg)
@@ -177,6 +203,7 @@ The Portenta Breakout Board provides easy access to the pins on the high-density
 In cases where multiple channels are on a single header, the first channel is on the bottom part of the header and the section channel is on the top part of the header. The order of the channel is determined by the silkscreen markings.
 
 ### GPIO
+
 | Pin  | **Function** | **Type** | **Description**  |
 | :--: | :----------: | :------: | :--------------: |
 |  1   |     3V3      |  Power   | +3.3V power rail |
@@ -191,6 +218,7 @@ In cases where multiple channels are on a single header, the first channel is on
 |  10  |     GND      |  Power   |      Ground      |
 
 ### I2C
+
 | Pin  | **Function** | **Type** |   **Description**   |
 | :--: | :----------: | :------: | :-----------------: |
 |  1   |     3V3      |  Power   |  +3.3V power rail   |
@@ -207,9 +235,10 @@ In cases where multiple channels are on a single header, the first channel is on
 |  12  |     SCL2     | Digital  | Serial Clock Line 2 |
 
 ### CAN0/CAN1
+
 Pins closer to the edge of the board are CAN0. Pins close to the center are CAN1.
-**Please Note**
-When used with Arduino Portenta H7, only CAN1 is available.
+
+**Please Note** When used with Arduino Portenta H7, only CAN1 is available.
 
 | Pin  | **Function** |   **Type**   |      **Description**      |
 | :--: | :----------: | :----------: | :-----------------------: |
@@ -219,6 +248,7 @@ When used with Arduino Portenta H7, only CAN1 is available.
 |  4   |     GND      |    Power     |          Ground           |
 
 ### ANALOG/PWM
+
 | Pin  | **Function** | **Type** |      **Description**      |
 | :--: | :----------: | :------: | :-----------------------: |
 |  1   |      A0      |  Analog  |      Analog Input 0       |
@@ -245,6 +275,7 @@ When used with Arduino Portenta H7, only CAN1 is available.
 |  11  |     GND      | Digital  |          Ground           |
 
 ### Display
+
 | Pin  | **Function** |   **Type**   |            **Description**            |
 | :--: | :----------: | :----------: | :-----------------------------------: |
 |  1   |     D3P      | Differential | Differential DSI Data Line 3 Positive |
@@ -261,6 +292,7 @@ When used with Arduino Portenta H7, only CAN1 is available.
 |  12  |     GND      |    Power     |                Ground                 |
 
 ### UART1/UART0
+
 Pins closer to the edge of the board are UART1. Pins closer to the center are UART0.
 
 | Pin  | **Function** | **Type** |     **Description**      |
@@ -273,6 +305,7 @@ Pins closer to the edge of the board are UART1. Pins closer to the center are UA
 |  6   |     GND      |  Power   |          Ground          |
 
 ### SPI1/SPI0
+
 Pins closer to the edge of the board are SPI0. Pins closer to the center are SPI1.
 
 | Pin  | **Function** | **Type** |    **Description**    |
@@ -285,6 +318,7 @@ Pins closer to the edge of the board are SPI0. Pins closer to the center are SPI
 |  6   |     GND      |  Power   |        Ground         |
 
 ### PCIe
+
 | Pin  | **Function** |   **Type**   |               **Description**                |
 | :--: | :----------: | :----------: | :------------------------------------------: |
 |  1   |     TXN      | Differential | Differential PCIe Transmission Line Negative |
@@ -297,6 +331,7 @@ Pins closer to the edge of the board are SPI0. Pins closer to the center are SPI
 |  4   |     RST      |   Digital    |                 Reset Signal                 |
 
 ### UART3/UART2
+
 Pins closer to the edge of the board are UART2. Pins closer to the center are UART3.
 
 | Pin  | **Function** | **Type** |     **Description**      |
@@ -309,6 +344,7 @@ Pins closer to the edge of the board are UART2. Pins closer to the center are UA
 |  6   |     GND      |  Power   |          Ground          |
 
 ### I2S/SAI
+
 | Pin  | **Function** | **Type** |      **Description**      |
 | :--: | :----------: | :------: | :-----------------------: |
 |  1   |     3V3      |  Power   |     +3.3 V power rail     |
@@ -325,6 +361,7 @@ Pins closer to the edge of the board are UART2. Pins closer to the center are UA
 |  6   |     GND      |  Power   |          Ground           |
 
 ### CAMERA: DCMI/CSI
+
 | Pin  | **Function** | **Type** |   **Description**    |
 | :--: | :----------: | :------: | :------------------: |
 |  1   |     GND      |  Power   |        Ground        |
@@ -341,6 +378,7 @@ Pins closer to the edge of the board are UART2. Pins closer to the center are UA
 |  12  |     D0P      | Digital  |  DCMI D1 / CSI D0P   |
 
 ### PDM/SPDIF
+
 | Pin  | **Function** | **Type** |      **Description**      |
 | :--: | :----------: | :------: | :-----------------------: |
 |  1   |      CK      | Digital  |         PDM Clock         |
@@ -353,48 +391,32 @@ Pins closer to the edge of the board are UART2. Pins closer to the center are UA
 |  4   |     GND      |  Power   |          Ground           |
 
 ### J8 Power IN
+
 | Pin | **Function** | **Type** |                                                     **Description**                                                      |
 | :-: | :----------: | :------: | :----------------------------------------------------------------------------------------------------------------------: |
 |  1  |      5V      |  Power   | Supplies power to the CAN bus directly. VIN for the Portenta board and also provides the VUSB voltage through the NCP383 |
 |  2  |     GND      |  Power   |                                                          Ground                                                          |
 
 ## Mechanical Information
+
 ### Board Outline
+
 ![Board outline and screw holes](assets/breakoutCarrierOutline.png)
 
 ## Certifications
-### Declaration of Conformity CE DoC (EU)
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed.
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas.F
 
 ## Company Information
+
 | Company name    | Arduino S.r.l.                               |
 | --------------- | -------------------------------------------- |
 | Company Address | Via Andrea Appiani, 25 - 20900 MONZA (Italy) |
 
 ## Reference Documentation
+
 |          **Ref**          | **Link**                                                     |
 | :-----------------------: | ------------------------------------------------------------ |
 |   Arduino IDE (Desktop)   | https://www.arduino.cc/en/Main/Software                      |
@@ -406,6 +428,7 @@ As a global supplier of electronic and electrical components, Arduino is aware o
 |       Online Store        | https://store.arduino.cc/                                    |
 
 ## Change Log
+
 | **Date**   | **Revision** | **Changes**                                 |
 |------------|--------------|---------------------------------------------|
 | 05/05/2021 | 1            | First Release                               |
@@ -414,3 +437,4 @@ As a global supplier of electronic and electrical components, Arduino is aware o
 | 05/12/2023 | 4            | Accessories section updated and small fixes |
 | 03/09/2024 | 5            | Cloud Editor updated from Web Editor        |
 | 20/10/2026 |       6      | Added note for Intended Use |
+| 10/12/2026 |       7      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

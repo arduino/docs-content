@@ -14,6 +14,7 @@ author: Pedro Sousa Lima
 The Modulino® Knob features a **quadrature rotary encoder** (PEC11J-9215F-S0015) paired with an on-board **STM32C011F4 microcontroller**, enabling both precise rotational input and push-button interaction. The node communicates via I2C (Qwiic interface) by default, but can also be reprogrammed or accessed via other communication interfaces for advanced projects.
 
 # Target Areas
+
 Maker, beginner, education
 
 **Product Intended Use**
@@ -38,6 +39,7 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 <div style="page-break-after: always;"></div>
 
 ## Features
+
 - **Quadrature rotary encoder** with push-switch capability for rich user input.
 - **STM32C011F4** microcontroller handling I2C communications and optional reprogramming.
 - Operates at **3.3 V** via the Qwiic interface; supports 2.0 V–3.6 V supply range internally.
@@ -45,13 +47,14 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 - Ideal for **menu navigation**, fine-tuning controls, and interactive IoT or maker projects.
 
 ### Contents
+
 | **SKU**   | **Name**             | **Purpose**                                 | **Quantity** |
 | --------- | -------------------- | ------------------------------------------- | ------------ |
 | ABX00107  | Modulino® Knob       | Quadrature rotary encoder with push switch  | 1            |
 |           | I2C Qwiic cable      | Compatible with the Qwiic standard          | 1            |
 
-
 ## Related Products
+
 - **SKU: ASX00027** – [Arduino® Sensor Kit](https://store.arduino.cc/products/arduino-sensor-kit)  
 - **SKU: K000007** – [Arduino® Starter Kit](https://store.arduino.cc/products/arduino-starter-kit-multi-language)  
 - **SKU: AKX00026** – [Arduino® Oplà IoT Kit](https://store.arduino.cc/products/opla-iot-kit)
@@ -59,24 +62,29 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 ## Rating
 
 ### Recommended Operating Conditions
+
 - **Microcontroller supply range:** 2.0 V – 3.6 V (STM32C011F4)
 - **Powered at 3.3 V** through the Qwiic interface (in accordance with the Qwiic standard)
 - **Operating temperature:** –40 °C to +85 °C
 
 **Typical current consumption:**
+
 - ~3.4 mA (microcontroller + rotary encoder interface)
 
 ## Power Tree
+
 The power tree for the Modulino® node can be consulted below:
 
 ![Modulino® Knob Power Tree](assets/Modulino_Knob_Power_Tree.png)
 
 ## Block Diagram
+
 This module includes an STM32C011F4 microcontroller, reading the quadrature signals from the rotary encoder and a push switch. It communicates via I2C by default but can be customized via SWD for additional functionalities.
 
 ![Modulino® Knob block diagram](assets/BlockDiagramKnob.png)
 
 ## Functional Overview
+
 The Modulino® Knob node reads a **quadrature rotary encoder** (including push-switch action), translating positional and switch states into data accessible via I2C. The on-board MCU (STM32C011F4) can also support other protocols (UART, SPI, I2S) if reprogrammed. By default, I2C data allows host microcontrollers (e.g., Arduino® UNO R4 WiFi) to read knob rotation and button states easily.
 
 ### Technical Specifications
@@ -93,6 +101,7 @@ The Modulino® Knob node reads a **quadrature rotary encoder** (including push-s
 ### Pinout
 
 **Qwiic / I2C (1×4 Header)**  
+
 | **Pin** | **Function**              |
 |---------|---------------------------|
 | GND     | Ground                   |
@@ -103,6 +112,7 @@ The Modulino® Knob node reads a **quadrature rotary encoder** (including push-s
 These pads and the Qwiic connectors share the same I2C bus at 3.3 V.
 
 **Additional 1×10 Header (Knob & MCU Signals)**
+
 | **Pin** | **Function**      |
 |---------|-------------------|
 | PA2   | Button         |
@@ -120,12 +130,13 @@ These pads and the Qwiic connectors share the same I2C bus at 3.3 V.
 
 ![Pinout Overview](assets/KnobPinouts.png)
 
-
 ### Power Specifications
+
 - **Nominal operating voltage:** 3.3 V via Qwiic
 - **MCU voltage range:** 2.0 V–3.6 V
 
 ### Mechanical Information
+
 ![Modulino® Knob Mechanical Information](assets/KnobMec.png)
 
 - Board dimensions: 41 mm × 25.36 mm
@@ -134,6 +145,7 @@ These pads and the Qwiic connectors share the same I2C bus at 3.3 V.
   - Hole spacing: 16 mm vertically, 32 mm horizontally
 
 ### I2C Address Reference
+
 | **Board Silk Name** | **Sensor**               | **Modulino® I2C Address (HEX)** | **Editable Addresses (HEX)**          | **Hardware I2C Address (HEX)** |
 |---------------------|--------------------------|--------------------------------|---------------------------------------|--------------------------------|
 | MODULINO KNOB       | Quadrature Encoder + MCU | 0x76                           | Any custom address (via FW config)    | 0x3A                           |
@@ -149,9 +161,11 @@ These are positioned near the Qwiic connector on the power LED side.
 ![Generic pull-up resistor position](assets/ResistorsPullupGen.png)
 
 ## Device Operation
+
 The Modulino® Knob node acts as an I2C target device on the Qwiic bus. It detects rotation steps (increment/decrement), push-switch events, and reports them to the host controller. If the included firmware doesn’t meet your needs, you can reprogram the STM32C011F4 via SWD.
 
 ### Getting Started
+
 Use any Arduino or other 3.3 V microcontroller environment. An official Modulino® library may be available to streamline reading rotary values and push-switch states. Ensure your master device shares the same 3.3 V reference and I2C bus.
 
 
@@ -172,31 +186,6 @@ All Arduino® boards have a built-in bootloader which allows flashing the board 
 |        RoHS       |     Yes    |
 |       REACH       |     Yes    |
 |        WEEE       |     Yes    |
-
-## Declaration of Conformity CE DoC (EU)
-
-<p style="text-align: justify;">We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).</p>
-
-## Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-
-<p style="text-align: justify;">Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.</p>
-
-| Substance                              | **Maximum limit (ppm)** |
-|----------------------------------------|-------------------------|
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl) phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions: No exemptions are claimed.
-
-<p style="text-align: justify;">Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.</p>
 
 ## FCC WARNING
 
@@ -237,7 +226,8 @@ Operation is subject to the following two conditions:
 | Library Reference         | [https://github.com/arduino-libraries/](https://github.com/arduino-libraries/)                                                                                                                 |
 | Online Store              | [https://store.arduino.cc/](https://store.arduino.cc/)                                                                                                                      |
 
-# Revision History
+# Change Log
+
 | **Date**   | **Revision** | **Changes**                                                       |
 | ---------- | ------------ | ----------------------------------------------------------------- |
 | 14/05/2025 | 1            | First release                                                     |
@@ -245,5 +235,4 @@ Operation is subject to the following two conditions:
 | 17/06/2025 | 3            | Nomenclature updates                                              |
 | 01/07/2025 | 4            | Certification                                                     |
 | 20/10/2026 |       5      | Added note for Intended Use |
-
-
+| 10/12/2026 |       6      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
