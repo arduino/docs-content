@@ -2340,7 +2340,7 @@ ventuno-q:
   Replacement:
   Bulletin:
 
-student-kit:
+student-kit-r4:
   Name: Arduino Student Kit
   SKU: AKX00086
   Status: Active
@@ -2351,7 +2351,7 @@ student-kit:
   Replacement:
   Bulletin:
 
-education-starter-kit:
+education-starter-kit-r4:
   Name: Arduino Education Starter Kit
   SKU: AKX00087
   Status: Active
