@@ -1,5 +1,5 @@
 ---
-title: 'Bulletin #001'
+title: 'Bulletin | 261202'
 description: Informational article describing the products that will go end of life.
 author: Arduino Team
 ---
@@ -14,7 +14,7 @@ We strongly recommend transitioning to the suggested replacement products to ens
 | Product Name                                  | SKU      | Suggested Alternative | End of Sales      | End of Service Life (EoSL) |
 | :-------------------------------------------: | :------: | :-------------------: | :---------------: | :------------------------: |
 | Arduino Certification Bundle: Kit & Exam      | AKX00020 |                       | December 15, 2026 | December 15, 2028          |
-| Arduino Education Starter Kit                 | AKX00023 |                       | December 15, 2026 | December 15, 2028          |
+| Arduino Education Starter Kit                 | AKX00023 | Arduino Education Starter Kit (AKX00087) | December 15, 2026 | December 15, 2028          |
 | Arduino Explore IoT Kit Rev2                  | AKX00044 |                       | December 15, 2026 | December 15, 2028          |
 | Arduino MKR CAN Shield                        | ASX00005 |                       | December 15, 2026 | December 15, 2028          |
 | Arduino MKR Connector Carrier                 | ASX00007 |                       | December 15, 2026 | December 15, 2028          |
@@ -42,7 +42,7 @@ We strongly recommend transitioning to the suggested replacement products to ens
 | Arduino Portenta Max Carrier                  | ABX00043 |                       | February 1, 2027  | February 1, 2029           |
 | Arduino Portenta X8                           | ABX00049 |                       | December 15, 2026 | December 15, 2028          |
 | Arduino Starter Kit - Portuguese              | K060007  |                       | December 15, 2026 | December 15, 2028          |
-| Arduino Student Kit (English)                 | AKX00025 |                       | February 1, 2027  | February 1, 2029           |
+| Arduino Student Kit (English)                 | AKX00025 | Arduino Student Kit (AKX00086) | February 1, 2027  | February 1, 2029           |
 | Arduino Tiny Machine Learning Kit             | AKX00028 |                       | December 15, 2026 | December 15, 2028          |
 | Arduino UNO WiFi Rev2                         | ABX00021 | Arduino UNO R4 WiFi   | February 1, 2027  | February 1, 2029           |
 | Arduino Zero                                  | ABX00003 | Arduino UNO R4 WiFi   | December 15, 2026 | December 15, 2028          |
@@ -57,3 +57,7 @@ Limited quantities may still be available and are offered as a **last‑time buy
 Open‑source software and documentation related to the products listed above, currently published on the Arduino website, will remain accessible at **docs.arduino.cc**.
 
 Standard warranty and support terms and conditions will continue to apply. In the event of product issues, defects, or malfunctions covered under the warranty, Arduino reserves the right to either replace the defective product or refund the purchase price.
+
+**Change Log**
+
+- Adding Arduino Education Starter Kit (AKX00087) and Arduino Student Kit (AKX00086) as alternative products. *2026-12-17*
