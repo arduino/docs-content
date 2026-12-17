@@ -1,5 +1,5 @@
 ---
-title: '07. Deploy a Custom Container with Portenta X8 Manager'
+title: '07. Deploy a Custom Container on Portenta X8'
 difficulty: intermediate
 tags: [Linux, Python®, Containers, ADB]
 description: 'This tutorial will show you how to create and upload your custom container to your Portenta X8.'
@@ -22,9 +22,9 @@ In this tutorial, we will create a Docker container for the Arduino Portenta X8.
 ### Required Hardware and Software
 
 - [Portenta X8](https://store.arduino.cc/portenta-x8)
-- ADB: [Check how to connect to your Portenta X8](https://docs.arduino.cc/tutorials/portenta-x8/user-manual#out-of-the-box-experience)
+- ADB: [Check how to connect to your Portenta X8](https://docs.arduino.cc/tutorials/portenta-x8/user-manual#working-with-linux)
 - [USB-C® cable (USB-C® to USB-A cable)](https://store.arduino.cc/products/usb-cable2in1-type-c)
-- [Arduino Cloud Subscription](https://cloud.arduino.cc/)
+- Foundries.io™ account and FoundriesFactory® (for the Factory deployment method)
 - [Arduino IDE 1.8.10+](https://www.arduino.cc/en/software), [Arduino IDE 2](https://www.arduino.cc/en/software), or [Arduino Cloud Editor](https://create.arduino.cc/editor)
 
 ## Instructions
@@ -131,7 +131,7 @@ if __name__ == '__main__':
 
 ## Uploading the Container Folder
 
-Begin by resetting your board to its Factory settings as outlined in the Portenta X8 [Out-of-the-box experience from the User Manual](https://docs.arduino.cc/tutorials/portenta-x8/user-manual#out-of-the-box-experience).
+Begin by making sure your Portenta X8 is registered with your FoundriesFactory. If it is not, follow the Foundries.io [Registering Your Device](https://docs.foundries.io/latest/getting-started/register-device) guide.
 
 Next, upload the **x8-custom-test folder** to a repository within the Factory environment. This repository, typically named *containers.git*, can be found on your Factory page under *Source*. Use the repository's URL for the following operations.
 
@@ -233,5 +233,5 @@ To get a better understanding of how to manage containers with Docker, take a lo
 
 Here are some errors that might occur in the process of this tutorial:
 
-- Make sure you have followed our other tutorials that show how to set up the Portenta X8 with [Out-of-the-box experience from the User Manual](https://docs.arduino.cc/tutorials/portenta-x8/user-manual#out-of-the-box-experience)
+- Make sure you have followed our other tutorials that show how to set up the Portenta X8 with the [First Use Of Your Portenta X8](https://docs.arduino.cc/tutorials/portenta-x8/user-manual#first-use-of-your-portenta-x8) section of the User Manual
 - If you are having issues with the adb shell, don't forget to try and use `sudo` and `su`
