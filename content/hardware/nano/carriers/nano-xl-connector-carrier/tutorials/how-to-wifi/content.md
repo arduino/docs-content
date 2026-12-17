@@ -110,13 +110,13 @@ Once the available networks appear in the Serial Monitor, you are ready to conne
 
 In this section, you will connect the **Nano XL Link Connector Carrier** directly to **Arduino Cloud** over Wi-Fi using the ESP-01 module and a **Modulino Thermo** temperature and humidity sensor.
 
-Because the ESP-01 is configured as a custom Wi-Fi interface rather than a natively supported `ArduinoIoTCloud` board, this example connects directly to the Arduino Cloud MQTT broker over TLS (`ZephyrSSLClient` + `ArduinoMqttClient`). By authenticating as a manually configured device and encoding readings in the SenML-CBOR format, your board will appear **Online** in Arduino Cloud and stream live temperature readings directly to a real-time Dashboard every 60 seconds.
+Because the ESP-01 is configured as a custom Wi-Fi interface rather than a natively supported `ArduinoIoTCloud` board, this example connects directly to the Arduino Cloud MQTT broker over TLS (`ZephyrSSLClient` + `ArduinoMqttClient`). By authenticating as a manually configured device, your board will appear **Online** in Arduino Cloud and stream live temperature readings directly to a real-time Dashboard every 60 seconds.
 
 ### Hardware Setup
 
-Connect the **Modulino Thermo** module to the **Qwiic (I2C)** connector on the Nano XL Link Connector Carrier using a standard Qwiic cable. Ensure the ESP-01 Wi-Fi module (flashed with AT firmware) is seated in the carrier's 2x4 Wi-Fi header.
+Connect the **Modulino Thermo** to the **Qwiic (I2C)** connector on the Nano XL Link Connector Carrier using a standard Qwiic cable. Ensure the ESP-01 Wi-Fi module (flashed with AT firmware) is seated in the carrier's 2x4 Wi-Fi header.
 
-![Nano XL Link Connector Carrier with ESP-01 and Modulino Thermo Wiring Diagram](assets/nano-xl-link-modulino-thermo-wiring.png)
+![Nano XL Link Connector Carrier with ESP-01 and Modulino Thermo Wiring Diagram](assets/example-wiring.png)
 
 ### Prerequisites
 
@@ -127,22 +127,22 @@ Connect the **Modulino Thermo** module to the **Qwiic (I2C)** connector on the N
 
 1. **Create a Thing**
    * Log in to [Arduino Cloud](https://app.arduino.cc/) and navigate to **Things** in the left sidebar.
-   * Click **+ Thing** to create a new Thing (for example, `Nano XL Link Sensor`).
+   * Click **+ CREATE THING** to create a new Thing (call it for example, `Nano XL Link Sensor`).
+  
+   ![Thing Creation](assets/create-thing.png)
 
 2. **Add the `temperature` Variable**
-   * Inside your new Thing, click **+ Add** (or **+ Variable**) to create a cloud variable.
+   * Inside your new Thing, click **+ Variable > Smart Home > Temperature Sensor** to create a cloud variable.
    * Set the **Name** to `temperature`.
-   * Under **Select variable type**, choose **Smart Device > Temperature** (Temperature Sensor).
-   * Click **Add Variable** to save.
 
-   ![Arduino Cloud Thing Variable Configuration](assets/cloud-thing-variable-temperature.png)
+   ![Variable Configuration](assets/variable-create.gif)
 
 3. **Create a Manual Device ("Any Device")**
-   * In the left sidebar, go to **Devices** and click **+ Device**.
+   * In the left sidebar, go to **Devices** and click **New Device**.
    * Select **Any Device** (manually configured / third-party device).
    * Give your device a name (for example, `Nano XL Link`) and click **Continue**.
 
-   ![Arduino Cloud Select Any Device](assets/cloud-create-any-device.png)
+   ![Arduino Cloud Select Any Device](assets/device-create.gif)
 
 4. **Save Your Device Credentials**
    * Arduino Cloud will generate a **Client ID** and a **Client Secret**.
@@ -242,8 +242,6 @@ const unsigned long publishInterval = 60000;  // Publish every 60 seconds
 
 void setup() {
   Serial.begin(115200);
-  while (!Serial)
-    ;
 
   // Initialize Modulino I2C communication over the Carrier's Qwiic bus
   Modulino.begin(Wire1);
