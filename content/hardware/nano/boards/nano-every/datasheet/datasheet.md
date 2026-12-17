@@ -12,6 +12,7 @@ type: maker
 Arduino® Nano Every is a miniature sized module containing an ATMega4809 AVR processor and an ATSAMD11D14A Arm® Cortex®-M0+ processor to act as a bridge between USB and the main AVR processor. The module can either be mounted as a DIP component (when mounting pin headers), or as a SMT component, directly soldering it via the castellated pads.
 
 # Target Areas: 
+
 Maker, robotics
 
 **Product Intended Use**
@@ -21,6 +22,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Features
+
 - **ATMega4809** 
     - **Processor**
         - AVR CPU at up to 20 MHz
@@ -65,12 +67,15 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
     - Up to 550mA output current for user application (recommended max 200mA)
 
 # CONTENTS
+
 ## The Board
+
 As all Nano form factor boards, Nano Every does not have a battery charger but can be powered through USB or headers.
 
 **NOTE:** Arduino Nano Every is 5V compatible so it is a drop in replacement for the standard Nano board 
 
 ## Ratings
+
 ### Recommended Operating Conditions
 
 | Symbol | Description                                      | Min             | Max            |
@@ -86,7 +91,9 @@ As all Nano form factor boards, Nano Every does not have a battery charger but c
 | PMAX   | Maximum Power Consumption           |      | TBC  |      | mW   |
 
 ## Functional Overview
+
 ### Board Topology 
+
 Top: 
 
 ![Board topology top](assets/topologyTop.png)
@@ -99,6 +106,7 @@ Top:
 | J1       | Micro USB Connector      |          |                                 |
 
 Bottom: 
+
 ![Board topology bot](assets/topologyBot.png)
 
 | **Ref.** | **Description** | **Ref.** | **Description** |
@@ -106,6 +114,7 @@ Bottom:
 | J2       | Bridge?         |          |                 |
 
 ### Processor
+
 The Main Processor is an AVR running at up to 20MHz. Most of its pins are connected to the external headers, however some are reserved for internal communication with the USB Bridge coprocessor.
 
 Communication with SAMD11D14A happens through a serial port and a single wire programming through the following pins:
@@ -118,6 +127,7 @@ Communication with SAMD11D14A happens through a serial port and a single wire pr
 | 11                          | PA14                           | UPDI TX                |                        |                           |
 
 ### USB Bridge
+
 The SAMD11D14A processor is shipped with a firmware that implements USB to serial bridge and handles ATMega4809 firmware upgrade through the UPDI interface.
 
 Firmware also has a bootloader that allows reprogramming to implement other USB classes, expanding the possibilities of classic Nano boards that are limited to serial bridge.
@@ -125,6 +135,7 @@ Firmware also has a bootloader that allows reprogramming to implement other USB 
 **NOTE:** SAMD11D14A pins are 3.3V only and are connected to ATMega4809 through level shifters. Although it is possible to wire its pins to the external world care must be taken as they are NOT 5V tolerant
 
 ### Power Tree
+
 The board can be powered via USB connector, V<sub>IN</sub> or V<sub>USB</sub> pins on headers. 
 
 ![Power tree](assets/powerTree.svg)
@@ -132,24 +143,29 @@ The board can be powered via USB connector, V<sub>IN</sub> or V<sub>USB</sub> pi
 **NOTE:** Since V<sub>USB</sub> feeds V<sub>IN</sub> via a Schottky diode and a DC-DC regulator specified minimum input voltage is 4.5V the minimum supply voltage from USB has to be increased to a voltage in the range between 4.8V to 4.96V depending on the current being drawn.
 
 ## Board Operation
+
 ### Getting Started - IDE 
+
 If you want to program your Nano Every while offline you need to install the Arduino Desktop IDE [1] To connect the Nano Every to your computer, you’ll need a Micro-B USB cable. This also provides power to the board, as indicated by the LED.
 
-
-
 ### Getting Started - Arduino Cloud Editor
+
 All Arduino boards, including this one, work out-of-the-box on the Arduino Cloud Editor [2], by just installing a simple plugin.
 
 The Arduino Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow **[3]** to start coding on the browser and upload your sketches onto your board.
 
 ### Getting Started - Arduino Cloud
+
 All Arduino IoT enabled products are supported on Arduino Cloud which allows you to Log, graph and analyze sensor data, trigger events, and automate your home or business.
 
 ## Sample Sketches
+
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on Arduino Project Hub **[4]**, the Arduino Library Reference **[5]** and the on line store **[6]** where you will be able to complement your board with sensors, actuators and more.
 
 ## Connector Pinouts
+
 ![Pinout](assets/pinout.png)
     
 ### USB
@@ -163,6 +179,7 @@ Now that you have gone through the basics of what you can do with the board you 
 | 5    | GND          | Power        | Power Ground            |
 
 ### Headers
+
 The board exposes two 15 pin connectors which can either be assembled with pin headers or soldered through castellated vias. 
 
 | Pin  | **Function** | **Type**   | **Description**                                       |
@@ -199,6 +216,7 @@ The board exposes two 15 pin connectors which can either be assembled with pin h
 | 30   | D12/MISO     | Digital    | SPI MISO; can be used as GPIO                         |
 
 ### Debug
+
 On the bottom side of the board, under the communication module, debug signals are arranged as 3x2 test pads with 100 mil pitch with pin 4 removed. Pin 1 is depicted in Figure 3 – Connector Positions
 
 | Pin  | **Function** | **Type**   | **Description**                                              |
@@ -209,49 +227,29 @@ On the bottom side of the board, under the communication module, debug signals a
 | 5    | GND          | Power      | Power Ground                                                 |
 | 6    | RST          | Digital In | Active low reset input                                       |
 
-
-
 ## Mechanical Information
+
 ### Board Outline and Mounting Holes
+
 The board measures are imperial. Imperial measures are used to maintain 100 mil pitch grid between pin rows to allow them to fit a breadboard.
 
 ![Board layout](assets/outline.png)
 
 ## Certifications
-### Declaration of Conformity CE DoC (EU)
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA). 
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment. 
-
-| Substance                              | **Maximum limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed. 
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration 
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas. 
 
 ## FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions: 
 
 (1) This device may not cause harmful interference
 
- (2) this device must accept any interference received, including interference that may cause undesired operation.
+(2) this device must accept any interference received, including interference that may cause undesired operation.
 
 **FCC RF Radiation Exposure Statement:**
 
@@ -319,7 +317,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | LSM6DSL Library                        | https://github.com/stm32duino/LSM6DSL                        |
 
 
-## Revision History
+## Change Log
 
 | Date       | **Revision** | **Changes**                           |
 | ---------- | ------------ |-------------------------------------- |
@@ -327,5 +325,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 03/08/2022 | 2            | Reference documentation links updates |
 | 25/04/2024 | 3            | Updated link to new Cloud Editor      |
 | 20/10/2026 |       4      | Added note for Intended Use |
-
-
+| 10/12/2026 |       5      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

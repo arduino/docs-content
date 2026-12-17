@@ -24,6 +24,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # CONTENTS
+
 ## Application Examples
 
 <div style="text-align:justify;">
@@ -42,6 +43,7 @@ Thanks to its high-performance processor, the Portenta C33 supports many applica
 </div>
 
 ## Features
+
 ### General Specifications Overview
 
 <p style="text-align: justify;">
@@ -545,33 +547,6 @@ The Portenta C33 is designed to be usable as a surface-mount module as well as p
 |        RoHS       |     Yes    |
 |       REACH       |     Yes    |
 |        WEEE       |     Yes    |
- 
-### Declaration of Conformity CE DoC (EU)
-
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-|----------------------------------------|-------------------------|
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl) phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-<div style="page-break-after: always;"></div>
-
-Exemptions: No exemptions are claimed.
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration
 
@@ -656,7 +631,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Online Store                       | https://store.arduino.cc/                                                                   |
          
 
-## Document Revision History
+## Change Log
 
 |  **Date**  | **Revision** |                       **Changes**                      |
 |:----------:|:------------:|:------------------------------------------------------:|
@@ -670,3 +645,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 16/06/2024 |       8      |     Updated General Specifications Overview section    |
 | 03/09/2024 |       9      |          Cloud Editor updated from Web Editor          |
 | 20/10/2026 |       10     | Added note for Intended Use |
+| 10/12/2026 |       11     | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

@@ -237,7 +237,7 @@ The USB Camera is supplied in a box containing the following items:
 |    4    |   UNO Q Documentation   | https://docs.arduino.cc/hardware/uno-q/     |
 |    5    | VENTUNO Q Documentation | https://docs.arduino.cc/hardware/ventuno-q/ |
 
-## Document Revision History
+## Change Log
 
 | **Date**   | **Revision** |  **Changes**  |
 |:----------:|:------------:|:-------------:|

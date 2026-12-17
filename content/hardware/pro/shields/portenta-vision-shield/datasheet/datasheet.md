@@ -11,11 +11,12 @@ variant: 'Collective Datasheet'
 
 <p style="text-align: justify;">Enhance your industrial automation and surveillance projects with the Arduino Portenta Vision Shield. This add-on board integrates with the Portenta family, offering advanced machine vision capabilities and extended connectivity. The Portenta Vision Shield's compact design and High-Density connector ensure a quick and efficient setup. It transforms your Portenta family board into a powerful tool for real-time image processing and edge computing, suitable for demanding industrial environments.</p>
 
-
 # Target Areas
+
 Industrial automation, surveillance, machine vision and edge computing
 
 # CONTENTS
+
 ## Application Examples
 
 <p style="text-align: justify;">
@@ -194,31 +195,6 @@ The Portenta Vision Shield has four 2.25 mm drilled mounting holes for mechanica
 
 ## Certifications
 
-### Declaration of Conformity CE/RED DoC (EU)
-
-<p style="text-align: justify;">We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).</p>
-
-### Declaration of Conformity to EU RoHS & REACH 191 11/26/2018
-
-<p style="text-align: justify;">Arduino boards are in compliance with Directive 2011/65/EU of the European Parliament and Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.</p>
-
-| **Substance**                          | **Maximum Limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl) phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions: No exemptions are claimed.
-
-<p style="text-align: justify;">Arduino boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.</p>
-
 ### Conflict Minerals Declaration
 
 <p style="text-align: justify;">As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas.</p>
@@ -269,14 +245,15 @@ FCC RF Radiation Exposure Statement:
 |    7    |           Library Reference          | https://www.arduino.cc/reference/en/                    |
 |    8    |             Arduino Store            | https://store.arduino.cc/                               |
 
-## Document Revision History
+## Change Log
 
 |  **Date**  | **Revision** | **Changes**                            |
 |:----------:|:------------:|----------------------------------------|
-|  17/01/25  |       7      | Revamp fixes                           |
-| 30/12/2024 |       6      | Datasheet structure revamp             |
-| 03/09/2024 |       5      | Cloud Editor updated from Web Editor   |
-| 20/11/2023 |       4      | Structure Updates, FCC Caution updated |
-| 15/11/2023 |       3      | Updates as a collective datasheet      |
-| 13/01/2022 |       2      | Information update                     |
 | 03/03/2021 |       1      | First release                          |
+| 13/01/2022 |       2      | Information update                     |
+| 15/11/2023 |       3      | Updates as a collective datasheet      |
+| 20/11/2023 |       4      | Structure Updates, FCC Caution updated |
+| 03/09/2024 |       5      | Cloud Editor updated from Web Editor   |
+| 30/12/2024 |       6      | Datasheet structure revamp             |
+|  17/01/25  |       7      | Revamp fixes                           |
+| 10/12/2026 |       8      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

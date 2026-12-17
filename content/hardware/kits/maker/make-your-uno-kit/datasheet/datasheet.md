@@ -12,7 +12,8 @@ type: maker
 
 The **Arduino® Make Your UNO Kit** is the perfect kit to learn the basics of electronics and coding by assembling your own **Arduino® UNO**. Become familiar with soldering by mounting every single component, unleash your creativity with the **Audio Synth Shield**, and learn how to code using your new **UNO** board to create amazing projects!
 
-# Target areas:
+# Target Areas: 
+
 Maker, introduction, education
 
 **Product Intended Use**
@@ -22,6 +23,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Features
+
 <table>
     <thead>
         <tr>
@@ -135,8 +137,11 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 </table>
 
 # CONTENTS
+
 ## The Kit
+
 ### Application Examples
+
 The **Make Your UNO Kit** is like any **UNO** board but created by yourself. The **UNO** board is the flagship product of Arduino.
 
 Regardless if you are new to the world of electronics or will use the **UNO** as a tool for education purposes or industry-related tasks.
@@ -148,6 +153,7 @@ Regardless if you are new to the world of electronics or will use the **UNO** as
 **Audio synthesizer for educational and artistic performances**: The kit comes with an **Audio Synth Shield** that can be attached to the **Make Your UNO Kit** to learn about and experiment with audio synthesizers, being a perfect device to play and experiment in the classroom and at the same time a great instrument for artistic performances.
 
 ### Related Products (Not Included)
+
 * Arduino UNO R3 (A000066) and Arduino UNO R3 SMD (A000066)
 * Arduino Starter Kit (K000007)
 * Tinkerkit Braccio Robot (T050000)
@@ -157,6 +163,7 @@ Regardless if you are new to the world of electronics or will use the **UNO** as
 * Arduino Motor Shield Rev3 (A000079)
 
 ### Solution Overview
+
 The **Make Your UNO Kit** contains different boards. Besides the **UNO** board, the kit contains two additional small boards that helps the user to learn to solder its first components before starting to solder the main board. The small board with the heart shape is just for practising and it does not have any circuit or utility while the small board that contains the LED and the resistor can be powered with a 9V battery to turn on the LED.
 
 ![Make Your UNO overview](assets/unoOverview.png)
@@ -166,6 +173,7 @@ Once the kit is assembled, the user can solder and assemble the **Audio Synth Sh
 ![Make Your UNO and synth audio shield mounted](assets/lowAudioSynth.png)
 
 ## Ratings
+
 ### Recommended Operating Conditions
 
 | Description                                      | Min            | Max            |
@@ -185,7 +193,9 @@ Once the kit is assembled, the user can solder and assemble the **Audio Synth Sh
 <div style="page-break-after:always;"></div>
 
 ## Make Your UNO Board
+
 ### Functional Overview
+
 #### Board Topology And Bill Of Materials
 
 ![Make Your UNO components showcase](assets/unoComponentsView.png)
@@ -222,6 +232,7 @@ The **BOM** or **Bill Of Materials** of the **Make Your UNO Kit** is made up of 
 Some of the components listed above are available in a replacement pack on the <ins>[Arduino Store](https://store.arduino.cc/products/arduino-replacements-pack)</ins>.
 
 ### Processor
+
 The Main Processor is an ATmega328P running at up to 20 MHz. Most of its pins are connected to the external headers, however, some are reserved for internal communication with the USB Bridge coprocessor (**ATMega16U2**) inside the **USB-C® Serial PCB Board**.
 
 ### Power Tree
@@ -229,27 +240,35 @@ The Main Processor is an ATmega328P running at up to 20 MHz. Most of its pins ar
 ![Make Your UNO main board power tree](assets/powerTree.svg)
 
 ### Board Operation
+
 #### Official Instructions
+
 The official documentation provided by Arduino to solder the entire kit is hosted at <ins>[https://makeyouruno.arduino.cc](https://makeyouruno.arduino.cc/)</ins>
 
 #### Getting Started - IDE
+
 If you want to program your **UNO** while offline you need to install the Arduino Desktop IDE [1]. To connect the **UNO** to your computer, you’ll need a USB-C® cable. This also provides power to the board, as indicated by the LED.
 
 #### Getting Started - Arduino Cloud Editor
+
 All Arduino boards, including this one, work out-of-the-box on the Arduino Cloud Editor [2] by just installing a simple plugin.
 
 The Arduino Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow [3] to start coding on the browser and upload your sketches onto your board.
 
 #### Getting Started - Arduino Cloud
+
 All Arduino IoT-enabled products are supported on Arduino Cloud which allows you to log, graph and analyze sensor data, trigger events, and automate your home or business. In the case of the **UNO** and the **Make Your UNO** boards, you will need additional hardware to connect them to the Cloud.
 
 #### Sample Sketches
+
 Sample sketches for the **UNO** can be found either in the “Examples” menu in the Arduino IDE.
 
 #### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on Arduino Project Hub [4], the Arduino Library Reference [5] and the online store [6] where you will be able to complement your board with sensors, actuators and more.
 
 ### Connector Pinouts
+
 ![Make Your UNO main board pinout](assets/pinout.png)
 
 #### JANALOG
@@ -297,12 +316,15 @@ Now that you have gone through the basics of what you can do with the board you 
 <div style="page-break-after:always;"></div>
 
 ### Mechanical Information
+
 #### Board Outline & Mounting Holes
+
 The **Make Your UNO Kit** shares with the standard **UNO** boards the same shape and external mechanical board outline. The most important difference is the new USB-C® connector instead of the classical USB Type-B one. The external shape and dimensions, pin headers, mounting holes and jack barrel connector are located in the same place as a standard **UNO** board, being compatible with most of the shields and peripheral devices done for the **UNO** board.
 
 ![Make Your UNO boards outline](assets/boardOutline.svg)
 
 ## The Audio Synth Shield
+
 The kit comes with an **Audio Synth Shield** that can be attached to the **Make Your UNO** to learn about and experiment with audio synthesizers. The shield has six trimmers to control different audio signal parameters plus a mono amplifier that can be connected to the 8 ohm speaker that comes with the kit or to any other audio output.
 
 ![Audio Synth Shield assembled](assets/synthMounted.png)
@@ -310,6 +332,7 @@ The kit comes with an **Audio Synth Shield** that can be attached to the **Make 
 <div style="page-break-after:always;"></div>
 
 ### Functional Overview
+
 #### Board Topology and Bill of Materials
 
 ![Audio Synth Shield BOM](assets/audioComponentsView.png)
@@ -337,6 +360,7 @@ The **BOM** (Bill Of Materials) of the **Audio Synth Shield** is made up of comm
 |                        | 1            | PCB Synth Audio shield                      |
 
 ### Connector Pinouts
+
 #### JANALOG
 
 | Pin | **Function** | **Type**     | **Description**              |
@@ -358,7 +382,9 @@ The **BOM** (Bill Of Materials) of the **Audio Synth Shield** is made up of comm
 <div style="page-break-after:always;"></div>
 
 ### Mechanical Information
+
 #### Board Outline & Mounting Holes
+
 The **Make Your UNO Kit** shares with the standard **UNO** boards the same shape and external mechanical board outline. The most important difference is the new USB-C® connector instead of the classical USB Type-B one. The external shape and dimensions, pin headers, mounting holes and jack barrel connector are located in the same place as a standard **UNO** board, being compatible with most of the shields and peripheral devices done for the **UNO** board.
 
 ![Arduino Synth Shield board outline measures](assets/synthOutline.svg)
@@ -373,41 +399,12 @@ The **Make Your UNO Kit** shares with the standard **UNO** boards the same shape
 
 ## Certifications
 
-### Declaration of Conformity CE DoC (EU)
-
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).
-
-| Directive                                           | Conforms To                                       |
-| --------------------------------------------------- | ------------------------------------------------- |
-| ROHS 2 Directive 2011/65/EU                         | EN50581:2012                                      |
-| Directive 2014/35/EU. (LVD)                         | EN 60950-1:2006/A11:2009/A1:2010/A12:2011/AC:2011 |
-| Directive 2004/40/EC & 2008/46/EC & 2013/35/EU, EMF | EN 62311:2008                                     |
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment.
-
-| Substance                              | **Maximum limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions: No exemptions are claimed.
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
-
 ### Conflict Minerals Declaration
 
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas.
 
 ## FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions:
@@ -467,10 +464,12 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | Library Reference                      | https://www.arduino.cc/reference/en/                                     |
 | Arduino Store                          | https://store.arduino.cc/                                                |
 
-## Revision History
+## Change Log
 
 | Date       | **Revision** | **Changes**                      |
 | ---------- | ------------ | -------------------------------- |
 | 01/11/2022 |      1       | First release                    |
 | 25/04/2024 |      2       | Updated link to new Cloud Editor |
 | 20/10/2026 |      3       | Added note for Intended Use |
+| 10/12/2026 |       4      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
+
