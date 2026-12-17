@@ -59,4 +59,5 @@ Open‑source software and documentation related to the products listed above, c
 Standard warranty and support terms and conditions will continue to apply. In the event of product issues, defects, or malfunctions covered under the warranty, Arduino reserves the right to either replace the defective product or refund the purchase price.
 
 **Change Log**
+
 - Adding Arduino Education Starter Kit (AKX00087) and Arduino Student Kit (AKX00086) as alternative products. *2026-12-17*
