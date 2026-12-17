@@ -2340,6 +2340,28 @@ ventuno-q:
   Replacement:
   Bulletin:
 
+student-kit-r4:
+  Name: Arduino Student Kit
+  SKU: AKX00086
+  Status: Active
+  Release Date: 2026-12-16
+  End of Life:
+  End of Sales:
+  End of Support: 
+  Replacement:
+  Bulletin:
+
+education-starter-kit-r4:
+  Name: Arduino Education Starter Kit
+  SKU: AKX00087
+  Status: Active
+  Release Date: 2026-12-16
+  End of Life:
+  End of Sales:
+  End of Support: 
+  Replacement:
+  Bulletin:
+  
 uno-uwb-shield:
   Name: Arduino UNO UWB Shield
   SKU: ASX00087
