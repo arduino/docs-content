@@ -30,7 +30,11 @@ Bricks that are not available for your board are not listed. See the **Boards** 
 
 ### Manage Community Brick Versions
 
-Third-party **Community** Bricks are published by independent authors in the [Arduino Brick Registry](https://github.com/arduino/arduino-brick-registry) and can have multiple versions installed side by side on the board. Select a Community Brick (even before installing it, when the board is online) to open its **Versions** tab, which lists each release's **Size** and **Status**:
+<Alert type="info">
+
+**Note:** Third-party **Community** Bricks are developed and maintained by their authors, not by Arduino. Arduino performs limited checks before listing a Brick and does not endorse or support it. For questions or issues, use the **Repository** link of the Brick. See the [Arduino Brick Registry](https://github.com/arduino/arduino-brick-registry#disclaimer).
+
+</Alert>
 
 - **Pin a version:** In the editor, choose a specific version to keep your App on that release (**Install and pin** if that version isn't installed yet), or select **Always use the latest version** so the App uses the newest installed version on the board.
 - **Install or uninstall versions:** Select **Install** to add a release to the board (requires an internet connection on the board), select **Uninstall a version** to remove a version you no longer need, or select **Uninstall Brick** to remove all installed versions from the board.
