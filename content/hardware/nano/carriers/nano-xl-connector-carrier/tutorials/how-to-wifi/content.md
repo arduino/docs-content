@@ -145,19 +145,15 @@ Connect the **Modulino Thermo** to the **Qwiic (I2C)** connector on the Nano XL 
    ![Arduino Cloud Select Any Device](assets/device-create.gif)
 
 4. **Save Your Device Credentials**
-   * Arduino Cloud will generate a **Client ID** and a **Client Secret**.
+   * Arduino Cloud will generate a **Device ID** and a **Secret Key**.
    * **Important:** Save both keys immediately or download the generated **PDF** file. The Client Secret is only displayed once and cannot be retrieved later.
 
-   ![Arduino Cloud Manual Device Client ID and Client Secret](assets/cloud-device-secret-key.png)
+   ![Device Credentials](assets/credentials.png)
 
-5. **Associate the Device with Your Thing**
-   * Return to **Things** and open your `Nano XL Link Sensor` Thing.
-   * Under the **Associated Device** section, click **Select Device** and attach the manual device you just created.
+5. **Copy Your Thing ID**
+   * While inside your Thing, click the **Info `(i)`** icon in the left panel and copy the **Thing ID**. You will need this value for the sketch.
 
-6. **Copy Your Thing ID**
-   * While inside your Thing, click the **Info `(i)`** icon in the left panel (or check the Thing metadata panel) and copy the **Thing ID**. You will need this value for the sketch.
-
-   ![Arduino Cloud Thing ID Info Panel](assets/cloud-thing-id-info.png)
+   ![Thing ID Info Panel](assets/thing-id.png)
 
 ### Step 2: Create a Live Dashboard
 
