@@ -303,6 +303,6 @@ To share a Custom Brick so anyone can discover and install it as a **Community**
 
 Follow the repository layout, metadata, release workflow, and submission instructions in the [Arduino Brick Registry repository](https://github.com/arduino/arduino-brick-registry). Compared to a local Custom Brick inside an App, a published Brick requires:
 
-- **Repository layout:** Place the Brick module in `src/<brick_name>/` (with `__init__.py`, `brick_config.yaml`, and `README.md`), and place optional `docs/API.md` and `examples/` at the repository root next to `src/`.
+- **Repository layout:** Place the Brick module in `src/<namespace>/<brick_name>/` (with `__init__.py`, `brick_config.yaml`, and `README.md`), where the two folders match the two parts of the Brick `id`. `src/<namespace>/` contains only the Brick folder. Place optional `docs/API.md`, `examples/` at the repository root next to `src/`.
 - **Registry metadata in `brick_config.yaml`:** Use a namespaced `id` (`<namespace>:<brick_name>`) and declare `version`, `description`, `author`, `author_handle`, `brick_repo`, and an OSI-approved SPDX `license`.
 - **Digest-pinned container images:** If your Brick defines services in `brick_compose.yaml` (or a board-specific `brick_compose.<board>.yaml`), pin every `image` by SHA-256 digest (`<image>:<tag>@sha256:<digest>`). Registry submissions don't allow `build:` or variable interpolation in `image`.
