@@ -338,6 +338,22 @@ All Arduino boards have a built-in bootloader which allows flashing the board vi
 
 # Certifications
 
+## Declaration of Conformity CE DoC (EU)
+
+We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA).
+
+Hereby, Arduino S.r.l. declares that this product is in compliance with essential requirements and other relevant provisions of Directive 2014/53/EU. This product is allowed to be used in all EU member states.
+
+### Radio Equipment Information (RED Compliance)
+
+This radio equipment operates in the following frequency bands and with the maximum radio-frequency power indicated below:
+
+| **Radio Technology** | **Frequency Band** | **Maximum Transmit Power** |
+|----------------------|--------------------|----------------------------|
+| Bluetooth® Classic   | 2400 - 2483.5 MHz  | 5.28 dBm                   |
+| Bluetooth® LE        | 2400 - 2483.5 MHz  | 6.04 dBm                   |
+| Wi-Fi® 2.4 GHz       | 2400 - 2483.5 MHz  | 17.54 dBm                  |
+
 ## Conflict Minerals Declaration
 
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas.
@@ -425,12 +441,13 @@ Cet appareil numérique de la classe B est conforme à la norme NMB-003 du Canad
 
 ## Change Log
 
-| **Date**   | **Revision** | **Changes**                      |
-|------------|--------------|----------------------------------|
-| 03/02/2023 |       1      | Release                          |
-| 12/07/2023 |       2      | Pinout Update                    |
-| 25/04/2024 |       3      | Updated link to new Cloud Editor |
-| 17/09/2025 |       4      | Certification Updates            |
-| 16/01/2026 |       5      | Add ISED antenna specifications  |
-| 20/10/2026 |       6      | Added note for Intended Use, and divided language |
-| 10/12/2026 |       7      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
+| **Date**   | **Revision** | **Changes**                                       |
+|------------|--------------|---------------------------------------------------|
+| 03/02/2023 | 1            | Release                                           |
+| 12/07/2023 | 2            | Pinout Update                                     |
+| 25/04/2024 | 3            | Updated link to new Cloud Editor                  |
+| 17/09/2025 | 4            | Certification Updates                             |
+| 16/01/2026 | 5            | Add ISED antenna specifications                   |
+| 20/10/2026 | 6            | Added note for Intended Use, and divided language |
+| 16/12/2026 | 7            | Updated RED maximum RF output power and removed RoHS and REACH section               |
+
