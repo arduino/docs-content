@@ -68,7 +68,7 @@ After adding a Brick, you must import its Python package into your App's `main.p
 
 The vast majority of Bricks utilize the App framework's lifecycle management system. You import the class, instantiate it to register it with the system, and the App framework automatically manages its execution:
 
-1. Import the Brick's Python package from the `arduino.app_bricks` namespace (or directly by its folder name if it's a Custom Brick).
+1. Import the Brick's Python package from the `arduino.app_bricks` namespace, by namespace and name if it's a Community Brick (`from acme.weather import Weather` for `acme:weather`), or directly by its folder name if it's a Custom Brick.
 2. Instantiate the Brick class.
 3. Call `App.run()` at the very bottom of your script to start all registered Bricks.
 
