@@ -4,13 +4,7 @@ The Portenta X8 is a high-performance board, with many exceptional features. Wit
 
 Thanks to the use of containers, the Portenta X8 offers an easy and secure way to deploy applications running in a controlled environment. The user has full control of the containers that the board is executing, having the option of creating and running custom containers on its own without the requirement of any additional subscription services and totally free of charge.
 
-In case the user needs a more advanced and scalable professional solution, Arduino has created, in collaboration with Foundries, a subscription service with many enterprise-grade features:
-
-- Secure maintenance of Portenta X8 Linux distribution and applications over time
-- Portenta X8 fleets monitoring from anywhere
-- Secure Over-The-Air updates to target Portenta X8 devices/fleets
-
-Learn more about the so-called Portenta X8 Manager [here](https://cloud.arduino.cc/plans#business).
+For advanced fleet management and secure Over-The-Air (OTA) updates, the Portenta X8 can optionally be used with Foundries.io FoundriesFactory®. Learn more in the [Portenta X8 Fundamentals](https://docs.arduino.cc/tutorials/portenta-x8/x8-fundamentals) guide.
 
 </FeatureDescription>
 
