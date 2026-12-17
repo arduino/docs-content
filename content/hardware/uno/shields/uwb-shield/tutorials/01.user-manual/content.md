@@ -44,7 +44,7 @@ The following software is required to follow the examples in this user manual:
 
 - [Arduino IDE 2.0+](https://www.arduino.cc/en/software)
 - [Arduino App Lab](https://docs.arduino.cc/software/applab/) (for the examples that combine a sketch with a Python® application)
-- [`UnoQUWBShield` library](https://github.com/Truesense-it/UnoQUWBShield) (designed for the UNO UWB Shield)
+- [`UnoQUWBShield` library](https://github.com/TruesenseUWB/UnoQUWBShield) (designed for the UNO UWB Shield)
 - [`Arduino_RouterBridge` library](https://github.com/arduino-libraries/Arduino_RouterBridge) (version 0.4.4 or later)
 - [`ArduinoBLE` library](https://github.com/arduino-libraries/ArduinoBLE)
 - [`StellaUWB` library](https://github.com/Truesense-it/StellaUWB) (designed for the Arduino Stella)
@@ -142,7 +142,7 @@ The UNO UWB Shield and the Arduino Stella use different libraries and board plat
 
 #### UNO UWB Shield Library
 
-The [`UnoQUWBShield` library](https://github.com/Truesense-it/UnoQUWBShield), developed by Truesense, provides an application programming interface (API) to start the UWB stack, configure and manage ranging sessions, and receive ranging data. The library supports the following operating modes:
+The [`UnoQUWBShield` library](https://github.com/TruesenseUWB/UnoQUWBShield), developed by Truesense, provides an application programming interface (API) to start the UWB stack, configure and manage ranging sessions, and receive ranging data. The library supports the following operating modes:
 
 - Two-way ranging (TWR) as a controller or a controlee, with one or multiple devices
 - Multiple simultaneous ranging sessions
@@ -165,7 +165,7 @@ The `UnoQUWBShield` and `StellaUWB` libraries are installed manually from their 
 
 **Step 1: Download the library ZIP file**
 
-- Open the library repository on GitHub: [`UnoQUWBShield`](https://github.com/Truesense-it/UnoQUWBShield) or [`StellaUWB`](https://github.com/Truesense-it/StellaUWB).
+- Open the library repository on GitHub: [`UnoQUWBShield`](https://github.com/TruesenseUWB/UnoQUWBShield) or [`StellaUWB`](https://github.com/Truesense-it/StellaUWB).
 - Click the **Code** button, select **Download ZIP**, and save the file to your computer.
 
 ![Library repository on GitHub](assets/library-repository.png)
@@ -192,7 +192,7 @@ Install board platforms from the Boards Manager in the Arduino IDE. To install t
 
 #### Arduino App Lab Applications
 
-The `UnoQUWBShield` library also includes ready-to-use applications for Arduino App Lab. They are located in the `extras/app_lab/packages` folder of the [library repository](https://github.com/Truesense-it/UnoQUWBShield) as ZIP files, each of which can be imported into Arduino App Lab as a new App. 
+The `UnoQUWBShield` library also includes ready-to-use applications for Arduino App Lab. They are located in the `extras/app_lab/packages` folder of the [library repository](https://github.com/TruesenseUWB/UnoQUWBShield) as ZIP files, each of which can be imported into Arduino App Lab as a new App. 
 
 ![Create new App button on Arduino App Lab](assets/app-lab-1.png)
 
@@ -2202,7 +2202,7 @@ The `NearbyDemo_App` application has three parts: a sketch that runs on the UNO 
 
 To run the application, follow these steps:
 
-1. Download the `NearbyDemo_App.zip` file from the `extras/app_lab/packages` folder of the [`UnoQUWBShield` library repository](https://github.com/Truesense-it/UnoQUWBShield).
+1. Download the `NearbyDemo_App.zip` file from the `extras/app_lab/packages` folder of the [`UnoQUWBShield` library repository](https://github.com/TruesenseUWB/UnoQUWBShield).
 2. Open Arduino App Lab, connect to the UNO Q, and import the ZIP file as a new App.
 3. Run the App.
 
@@ -2512,7 +2512,7 @@ Unlike two-way ranging, a single UL-TDoA anchor does not measure distance. The a
 
 To set up the anchor, follow these steps:
 
-1. Download the `UWB_UltdoaAnchor_App.zip` file from the `extras/app_lab/packages` folder of the [`UnoQUWBShield` library repository](https://github.com/Truesense-it/UnoQUWBShield).
+1. Download the `UWB_UltdoaAnchor_App.zip` file from the `extras/app_lab/packages` folder of the [`UnoQUWBShield` library repository](https://github.com/TruesenseUWB/UnoQUWBShield).
 2. Open Arduino App Lab, connect to the UNO Q, and import the ZIP file as a new App.
 3. Open the sketch of the App and set the `DEBUG_TDOA_MEASURES` constant to `true`, as shown below.
 4. Run the App.
@@ -2602,7 +2602,7 @@ The console first shows the messages `Bridge MAC received`, `Starting UWB ...` a
 
 ### Building a Complete System
 
-The `UnoQUWBShield` library also includes the applications to build a complete real-time location system (RTLS): a synchronization anchor (`UWB_UltdoaSyncAnchor_App`) and a positioning server with a web dashboard (`UWB_UltdoaPositioningServer_App`). Because this system requires at least four anchors and an additional UNO Q for the positioning server, it is not covered in this user manual. The applications and their setup instructions are available in the [`UnoQUWBShield` library repository](https://github.com/Truesense-it/UnoQUWBShield).
+The `UnoQUWBShield` library also includes the applications to build a complete real-time location system (RTLS): a synchronization anchor (`UWB_UltdoaSyncAnchor_App`) and a positioning server with a web dashboard (`UWB_UltdoaPositioningServer_App`). Because this system requires at least four anchors and an additional UNO Q for the positioning server, it is not covered in this user manual. The applications and their setup instructions are available in the [`UnoQUWBShield` library repository](https://github.com/TruesenseUWB/UnoQUWBShield).
 
 ## Support
 

@@ -19,7 +19,7 @@ Real-time location systems (RTLS), asset tracking, smart logistics, proximity se
 
 Arduino Hardware Products are mainly intended for development and prototyping but may also support production solutions. Developers must design and verify security controls early, based on the intended deployment environment. Security is a shared responsibility between Arduino and the solution builder, who must assess the hardware's available security features and add any necessary protections.
 
-Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete _Arduino Hardware Products: Intended Use and Security Model_.
+Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended Use and Security Model.
 
 <div style="page-break-after: always;"></div>
 
@@ -79,8 +79,8 @@ The TS UWB Module based on NXP® Trimension™ SR150  contains the UWB transceiv
 
 ### Related Products
 
-- Arduino® UNO Q 2GB (SKU: ABX00162)
-- Arduino® UNO Q 4GB (SKU: ABX00173)
+- Arduino® UNO™ Q 2GB (SKU: ABX00162)
+- Arduino® UNO™ Q 4GB (SKU: ABX00173)
 - Arduino® Stella (SKU: ABX00131)
 
 <div style="page-break-after: always;"></div>
@@ -289,7 +289,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 |:-------:|:---------------------------------:|----------------------------------------------------|
 |    1    |       Arduino IDE (Desktop)       | https://www.arduino.cc/en/software                 |
 |    2    |          Arduino App Lab          | https://docs.arduino.cc/software/applab/           |
-|    3    |      `UnoQUWBShield` Library      | https://github.com/arduino-libraries/UnoQUWBShield |
+|    3    |      `UnoQUWBShield` Library      | https://github.com/TruesenseUWB/UnoQUWBShield |
 |    4    |   UNO UWB Shield Documentation    | https://docs.arduino.cc/hardware/uwb-shield  |
 |    5    |            Project Hub            | https://projecthub.arduino.cc/                     |
 |    6    |         Library Reference         | https://www.arduino.cc/reference/en/               |
