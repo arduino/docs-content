@@ -9,7 +9,7 @@ forumCategorySlug: '/official-hardware/uno-family/uno-uwb-shield/234'
 productCode: ['253']
 sku: [ASX00087]
 useCases: [prototyping, industrial-automation, robotics, iot-wireless, accessories]
-releaseDate: 2026-12-09
+releaseDate: 2026-12-17
 isNew: true
 ---
 
