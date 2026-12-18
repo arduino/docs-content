@@ -35,7 +35,7 @@ After connecting, App Lab performs an automated check to ensure your board is co
 
 </Alert>
 
-On subsequent connections, Arduino App Lab automatically selects the last used board and app if detected at startup. To manually switch between detected boards, use the board selection control located in the bottom-left corner.
+On subsequent connections, Arduino App Lab automatically selects the last used board and app if detected at startup. If you unplug the connected board or it loses its network connection, App Lab returns to the board selection screen automatically. To manually switch between detected boards, use the board selection control located in the bottom-left corner.
 
 ![Screenshot of the status bar in Arduino App Lab, highlighting the board selection control.](../../assets/playwright/statusbar-board-hl.png)
 

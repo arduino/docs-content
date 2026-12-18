@@ -65,10 +65,10 @@ async function ensureBoardSelected(page, options = {}) {
     }
 
     // If a network board was selected and asks for Linux credentials, fill BOARD_PASSWORD when provided
-    const passwordInput = page.locator('div[role="dialog"] input[type="password"]').first();
+    const passwordInput = page.locator('[role="dialog"] input[type="password"]').first();
     if (process.env.BOARD_PASSWORD && await passwordInput.isVisible({ timeout: 5000 }).catch(() => false)) {
         await passwordInput.fill(process.env.BOARD_PASSWORD);
-        await page.locator('div[role="dialog"]').getByRole('button', { name: /Confirm/i }).click({ force: true });
+        await page.locator('[role="dialog"]').getByRole('button', { name: /Confirm/i }).click({ force: true });
     }
 
     // Wait until workspace navigation is ready
@@ -104,7 +104,7 @@ async function dismissAnyOpenModals(page) {
     if (await okGotIt.isVisible({ timeout: 500 }).catch(() => false)) {
         await okGotIt.click({ force: true }).catch(() => {});
     }
-    const cancelBtn = page.locator('div[role="dialog"] button').filter({ hasText: /Cancel/i }).first();
+    const cancelBtn = page.locator('[role="dialog"] button').filter({ hasText: /Cancel/i }).first();
     if (await cancelBtn.isVisible({ timeout: 500 }).catch(() => false)) {
         await cancelBtn.click({ force: true }).catch(() => {});
     }
@@ -140,13 +140,13 @@ async function openAppActionsMenu(page) {
 }
 
 async function closeDialog(page) {
-    const closeButton = page.locator('div[role="dialog"] button[class*="dialog-header-close"]').last();
+    const closeButton = page.locator('[role="dialog"] button[class*="dialog-header-close"]').last();
     if (await closeButton.isVisible({ timeout: 1000 }).catch(() => false)) {
         await closeButton.click({ force: true }).catch(() => {});
     } else {
         await page.keyboard.press('Escape').catch(() => {});
     }
-    await page.locator('div[role="dialog"]').last().waitFor({ state: 'hidden', timeout: 5000 }).catch(() => {});
+    await page.locator('[role="dialog"]').last().waitFor({ state: 'hidden', timeout: 5000 }).catch(() => {});
 }
 
 // Opens an existing App from the Apps page by its exact name; returns false if it isn't listed.

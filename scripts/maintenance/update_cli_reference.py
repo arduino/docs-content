@@ -299,10 +299,18 @@ def build_markdown_reference():
     docgen_dir = os.path.join(repo_dir, "cmd", "_docgen")
     docgen_file = os.path.join(docgen_dir, "main.go")
 
+    bricks_go = os.path.join(repo_dir, "cmd", "arduino-app-cli", "brick", "bricks.go")
+    brick_call = "brick.NewBrickCmd(configuration)"
+    if os.path.exists(bricks_go):
+        with open(bricks_go, "r", encoding="utf-8") as bf:
+            if "version string" in bf.read():
+                brick_call = "brick.NewBrickCmd(configuration, clientVersion)"
+    go_code = GO_GEN_CODE.replace("brick.NewBrickCmd(configuration)", brick_call)
+
     try:
         os.makedirs(docgen_dir, exist_ok=True)
         with open(docgen_file, "w", encoding="utf-8") as f:
-            f.write(GO_GEN_CODE)
+            f.write(go_code)
 
         res = subprocess.run(
             ["go", "run", "./cmd/_docgen"],

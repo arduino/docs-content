@@ -28,7 +28,8 @@ You can add any other files and folders your App needs, such as web assets, imag
 ### Explore and Open Files
 
 1. [Open an App](../manage-apps/#open-an-app).
-1. Find the **Files** section in the Editor sidebar.
+1. Use the activity bar on the left edge of the **Editor sidebar** to switch between **Files**, **Bricks**, **Sketch libraries**, and **Search in files**, or to collapse and expand the sidebar.
+1. Find the **Files** section in the **Files** view.
    ![Screenshot of the App Editor in Arduino App Lab, highlighting in the Files browser.](../../assets/playwright/editor/editor-folders-expanded-files-hl.png)
 1. Click on a folder to expand it. Folder contents load when you expand them.
 1. **Single-click** a file to open it in **Preview Mode**. The tab title will appear italicized, and opening another file will replace this tab.
@@ -38,7 +39,7 @@ You can add any other files and folders your App needs, such as web assets, imag
 
 1. **Right-click** an empty area in the **Files** section, or a specific folder where you want to add the new file or folder.
 1. Select one of the following:
-   - **Create new file**
+   - **Create file**
    - **Create new folder**
    - **Import file**: Upload files from your computer. Any file type is supported.
    - **Import folder**: Upload a folder from your computer.
@@ -86,11 +87,22 @@ These actions are available in Python (`.py`, `.pyi`), C/C++ (`.ino`, `.c`, `.cp
 
 The first time you open an App, App Lab shows **Installing advanced language support** while it prepares the language servers. This may take a few minutes. While the language server starts, the status bar shows **Loading language support** with the progress. If language support is unavailable, hover over the status bar indicator to see the reason.
 
+### Search in Files
+
+Search and replace across all files in your App, including Custom Bricks:
+
+1. Select **Search in files** in the Editor sidebar, press `⇧⌘F` (macOS) or `Ctrl+Shift+F` (Windows and Linux), or right-click in the editor and select **Search in files**.
+2. Type your search query. Use the toggle buttons to enable **Match case**, **Match whole word**, or **Use regular expression**.
+3. Select **More options** to filter by **Files to include** or **Files to exclude** (for example `*.ino, sketch` or `README.md, bricks`).
+4. Select any result to open the file at that match, or select **Dismiss** to hide a result from the list without changing the file.
+5. To replace text across your App, select **Toggle Replace**, enter the replacement text, and select **Replace all** (with an **Undo** option in the confirmation toast).
+
 ### Keyboard Shortcuts
 
 | Action | macOS | Windows and Linux |
 | :--- | :--- | :--- |
 | Find | `⌘F` | `Ctrl+F` |
+| Search in files | `⇧⌘F` | `Ctrl+Shift+F` |
 | Comment / Uncomment | `⌘/` | `Ctrl+/` |
 | Go to Definition | `F12` | `F12` |
 | Go to Type Definition | `⌥F12` | `Alt+F12` |
@@ -166,11 +178,11 @@ Bricks are pre-packaged code modules that run as separate processes alongside yo
 
 **To use a Brick:**
 
-1. Click the **Add Brick** button at the top of the Editor sidebar to open the Bricks catalog.
+1. Click the **Add Brick** button in the **Bricks** section (or select the **Bricks** icon in the Editor sidebar) to open the Bricks panel.
    ![Screenshot of the App Editor in Arduino App Lab, highlighting the Bricks section in the Editor sidebar.](../../assets/playwright/editor/add-brick-button.png)
-2. Select a Brick from the list, select **Add**, and follow the prompts to configure any required settings.
+2. Browse **Available** Bricks (use search or **Filter** by **Source** and **Status**), select **Add** on a Brick, and follow any prompts to install or configure it.
 3. Arduino App Lab automatically adds the Brick configuration to your `app.yaml` file. Note that you should not manually edit the `bricks` entry in this file.
-4. Review the Brick's documentation. Select **Check usage examples** in the confirmation dialog, or click the Brick in the sidebar later. The **Overview** and **Usage examples** contain the specific code needed for implementation.
+4. Click the Brick in the sidebar to review its **Overview**, **Usage examples**, and **API documentation** tabs.
 5. Import and initialize the Brick in your `main.py` file.
 
 See [Use Bricks in Your App](../../bricks/use-bricks/) for details on configuring Brick variables and AI models.
@@ -216,18 +228,18 @@ In Arduino App Lab, you install libraries on a per-App basis to prevent version 
 
 **To add a library:**
 
-1. Click the **Add sketch library** button (the open book icon with a **+** sign) at the top of the Editor sidebar.
+1. Click the **Add sketch library** button in the **Sketch libraries** section (or select the **Sketch libraries** icon in the Editor sidebar) to open the libraries panel.
    ![Screenshot of the App Editor in Arduino App Lab. The "Sketch Libraries" section in the Editor sidebar is highlighted.](../../assets/playwright/editor/add-library-button.png)
 2. Search for the library you need (e.g., `Servo` or `OneWire`).
-3. Select the desired version and click **Install**.
+3. Choose the version and select **Install** (or **Switch** to change the version of an installed library).
 4. Arduino App Lab updates the `sketch.yaml` file automatically and downloads the library when you launch the App.
 
-The **Add sketch library** button is disabled in these cases. Hover over it to see why:
+The **Sketch libraries** panel is unavailable in these cases. Hover over the button to see why:
 
-- **The App has no sketch:** Libraries need a `sketch` folder with `sketch.ino` and `sketch.yaml`. Select **Add sketch folder** to create the missing folder and files.
+- **The App has no sketch:** Libraries need a `sketch` folder with `sketch.ino` and `sketch.yaml`. Select **Create sketch folder** to create the missing folder and files.
 - **The board is offline:** Libraries are downloaded by the board. Select **CONNECT** to open the network settings and connect the board to the internet.
 
-Libraries marked as **core library** are pre-installed on your board, such as the `Arduino_RouterBridge` library used by the Bridge. You can use them without installing them, and they cannot be removed. To remove a library you installed, select **Remove** on its card.
+Libraries listed under **Core libraries** (marked **Core**) are pre-installed on your board, such as the `Arduino_RouterBridge` library used by the Bridge. You can use them without installing them, and they cannot be removed. To remove a library you installed, select **Remove** on its row and confirm in the **Remove library** dialog.
 
 ### Serial Monitor
 

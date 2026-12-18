@@ -111,8 +111,14 @@ mount_devices_into_container: true # Allow Docker containers to access hardware
 ### Key Fields Detail
 
 - **`id`**: The unique identifier used by the system.
-  - **Official Bricks:** Use the `arduino:` prefix (e.g., `arduino:web_ui`).
+  - **Official Bricks:** Use the `arduino:` prefix (for example, `arduino:web_ui`).
+  - **Community Bricks ([Arduino Brick Registry](https://github.com/arduino/arduino-brick-registry)):** Use a `<namespace>:<name>` identifier (for example, `acme:camera`, optionally pinned to `@<version>` in CLI commands). The registry accepts an `id` only if:
+    - `<namespace>` and `<name>` use lowercase letters, digits, and underscores, and start with a letter (`acme_labs`, not `acme-labs`);
+    - neither `<namespace>` nor `<name>` is a Python keyword (such as `class` or `import`);
+    - `<namespace>` is not the name of a Python standard library module (such as `json` or `time`) and is not `arduino`.
+Install them from [Arduino App Lab](../use-bricks/#add-a-brick-from-the-catalog) or from the board's terminal with [`arduino-app-cli brick install`](../../cli/commands/#brick-install).
   - **Custom Bricks:** Match the folder name in `bricks/` and do **not** use a namespace prefix.
+- **Arduino Brick Registry metadata fields:** Bricks published to the Arduino Brick Registry also declare `version` (semantic version matching the release tag), `description`, `author`, `author_handle` (GitHub username), `brick_repo` (public GitHub repository URL), and `license` (a single OSI-approved SPDX identifier such as `MIT` or `MPL-2.0`), plus optional `min_app_cli`. See the [Arduino Brick Registry repository](https://github.com/arduino/arduino-brick-registry) for the complete submission specification.
 - **`variables`**: Parameters injected as **Environment Variables** into the app's environment.
   - Accessed in Python via `os.getenv("VARIABLE_NAME")`.
   - **Required Variables:** If `default_value` is missing, the user must provide a value in the UI before running the app.
@@ -143,6 +149,12 @@ bricks:
   # Official brick (simple declaration)
   - arduino:web_ui: {}
 
+  # Third-party brick pinned to a specific version
+  - acme:weather:
+      version: "1.2.0"
+      variables:
+        CITY: "Turin"
+
   # Custom brick with configuration variables
   - my_custom_brick:
       variables:
@@ -162,8 +174,8 @@ Bricks can execute within an isolated background Docker container. You can confi
 
 - **Service Dependencies:** If your brick relies on core containerized system services (such as local AI inference engines), list their system IDs (e.g., `arduino:genie`) in the `requires_services` key of `brick_config.yaml`. The orchestrator ensures these system services are active before launching your brick.
 - **Hardware Access:** Setting the `mount_devices_into_container` key of `brick_config.yaml` to `true` instructs the orchestrator to automatically mount any physical hardware devices matching the classes in `required_devices` (e.g., `/dev/video0`) into the brick's Docker container.
-- **Virtual Compose Network:** When defining custom services inside a standard [Docker Compose file](https://docs.docker.com/reference/compose-file/) named `brick_compose.yaml`, the orchestrator runs those containers inside an isolated virtual network. The custom brick's Python code running inside the main application container communicates with these services via network APIs (HTTP, WebSockets, or TCP/IP) using the compose service name as the hostname.
-- **Custom Images (`build`):** A service in a Custom Brick's `brick_compose.yaml` can either reference a pre-built `image` or build its container from a `Dockerfile` using `build:` (with paths resolved relative to the Brick folder). Built images are compiled on the board at every App start using Docker's classic builder, so BuildKit-only `Dockerfile` syntax (such as `RUN --mount` or heredocs) is not supported. Apps with a Brick that builds its own container cannot be packaged as an [App release](../../apps/manage-apps/#create-an-app-release), and `app start --no-prepare` requires the image to have been built at least once before.
+- **Virtual Compose Network:** When defining custom services inside a standard [Docker Compose file](https://docs.docker.com/reference/compose-file/) named `brick_compose.yaml`, the orchestrator runs those containers inside an isolated virtual network. The custom brick's Python code running inside the main application container communicates with these services via network APIs (HTTP, WebSockets, or TCP/IP) using the compose service name as the hostname. Built-in and Arduino Brick Registry Bricks can also provide board-specific variants named `brick_compose.<board>.yaml` (for example, `brick_compose.unoq.yaml`).
+- **Custom Images (`build`) vs. Registry Images:** A service in a local Custom Brick's `brick_compose.yaml` can either reference a pre-built `image` or build its container from a `Dockerfile` using `build:` (with paths resolved relative to the Brick folder). Built images are compiled on the board at every App start using Docker's classic builder, so BuildKit-only `Dockerfile` syntax (such as `RUN --mount` or heredocs) is not supported. Apps with a Brick that builds its own container cannot be packaged as an [App release](../../apps/manage-apps/#create-an-app-release), and `app start --no-prepare` requires the image to have been built at least once before. Bricks published to the Arduino Brick Registry cannot use `build:` and must pin every `image` by SHA-256 digest (`@sha256:...`).
 
 ## Official Repositories
 
@@ -173,3 +185,4 @@ Bricks can execute within an isolated background Docker container. You can confi
 | [`arduino/app-bricks-examples`](https://github.com/arduino/app-bricks-examples) | Reference applications demonstrating brick integration. These are accessible in Arduino App Lab. |
 | [`arduino/arduino-app-lab`](https://github.com/arduino/arduino-app-lab) | The Arduino App Lab application. |
 | [`arduino/arduino-app-cli`](https://github.com/arduino/arduino-app-cli) | Command-line tool for managing and validating apps. |
+| [`arduino/arduino-brick-registry`](https://github.com/arduino/arduino-brick-registry) | The Arduino Brick Registry for community-contributed Bricks and submission instructions. |

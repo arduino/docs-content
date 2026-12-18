@@ -16,7 +16,7 @@ While Arduino Bricks provide ready-to-use features, Custom Bricks let you integr
 
 ## Anatomy of a Custom Brick
 
-A Custom Brick is a self-contained package stored locally within your App. Each Custom Brick is located inside the `bricks/` folder within your App's root directory, and the Brick's ID corresponds to the name of its folder. Custom Bricks don't use a namespace prefix (like `arduino:`).
+A Custom Brick is a self-contained package stored locally within your App. Each Custom Brick is located inside the `bricks/` folder within your App's root directory, and the Brick's ID corresponds to the name of its folder. Custom Bricks don't use a namespace prefix (like `arduino:`). Use lowercase letters, digits, and underscores starting with a letter (such as `soil_sensor`), and avoid Python keywords, Python standard library module names (such as `json` or `time`), and `arduino`.
 
 A typical Custom Brick structure looks like this:
 
@@ -39,7 +39,7 @@ Only `brick_config.yaml` is required, and it must contain an `id`. App Lab shows
 
 <Alert type="info">
 
-**Note:** Custom Bricks are local to the App they are created in. They are not shared across different Apps or shown in the official Bricks index.
+**Note:** Custom Bricks are local to the App they are created in. They are not shared across different Apps or listed in the **Arduino Brick Registry** until you publish them. See [Share a Custom Brick](#share-a-custom-brick).
 
 </Alert>
 
@@ -48,11 +48,13 @@ Only `brick_config.yaml` is required, and it must contain an `id`. App Lab shows
 You can generate the foundational structure for a Custom Brick directly from the App Lab interface.
 
 1. [Open an App](../../apps/manage-apps/#open-an-app).
-2. Click the **Add Brick** button at the top of the **Editor sidebar**.
+2. Select **Add Brick** in the **Bricks** section (or open the **Bricks** panel in the **Editor sidebar**).
    ![Screenshot of the App Editor in Arduino App Lab, highlighting the Add Brick button at the top of the Editor sidebar.](../../assets/playwright/editor/add-brick-button.png)
-3. At the bottom of the Bricks catalog, select **Create custom Brick**.
-4. Enter a name for your Brick and select **Create Brick**.
+3. At the bottom of the **Bricks** panel (**Build a custom Brick**), select **Create** to open the **Create a custom Brick** dialog.
+4. Enter a name for your Brick and select **Create**.
 5. App Lab generates a folder for your Custom Brick inside the `bricks/` directory, with a `brick_config.yaml`, a `README.md`, an empty `brick_compose.yaml`, and an `__init__.py` file containing a sample managed Brick class (`Greeter`) that you can replace with your own code.
+
+To rename a Custom Brick later, open its menu in the **Bricks** section to open **Rename custom Brick** (update your `main.py` imports to match the new ID). Selecting **Delete** opens **Delete custom Brick**: the folder stays inside `bricks/`, while the Brick is removed from the App.
 
 ### Configuration (`brick_config.yaml`)
 
@@ -264,11 +266,11 @@ App.run()
 
 ## AI Models in Custom Bricks
 
-In the App Lab ecosystem, there is a strict separation between **AI Bricks** (the Python interface and the container that runs inference) and **AI Models** (the model files and weights). Models are stored on the board and managed by the system, not by the Brick: they come from the board's model catalog, or from custom models you train on Edge Impulse through App Lab. See [AI Models](../../integrations/models/).
+In the App Lab ecosystem, there is a strict separation between **AI Bricks** (the Python interface and the container that runs inference) and AI models (the model files and weights). Models are stored on the board and managed by the system, not by the Brick: they come from the board's model catalog, or from custom models you train on Edge Impulse through App Lab. See [AI Models](../../integrations/models/).
 
 A Custom Brick can use a model from the board by referring to its model ID:
 
-- **Model per App**: Set `model` on the Brick entry in `app.yaml`. This is the model the App's containers receive when the App starts. App Lab doesn't show an **AI Models** tab for Custom Bricks, so edit `app.yaml` directly.
+- **Model per App**: Set `model` on the Brick entry in `app.yaml`. This is the model the App's containers receive when the App starts. App Lab doesn't show an **AI models** tab for Custom Bricks, so edit `app.yaml` directly.
 - **Default model**: Set `model_name` in `brick_config.yaml` to the ID of the model the Brick is designed for. In Custom Bricks, this default isn't passed to the containers, so also set `model` in `app.yaml`.
 
 ```yaml
@@ -294,3 +296,14 @@ The model of a Custom Brick isn't downloaded automatically, neither when the App
 **Note:** When you export an App that contains a Custom Brick, the Brick's source code is included in the export. However, external dependencies like AI models or Docker images are not exported and must be re-downloaded when the App is imported elsewhere.
 
 </Alert>
+
+## Share a Custom Brick
+
+To share a Custom Brick so anyone can discover and install it as a **Community** Brick in Arduino App Lab, publish it in a public GitHub repository and submit it to the [Arduino Brick Registry](https://github.com/arduino/arduino-brick-registry).
+
+Follow the repository layout, metadata, release workflow, and submission instructions in the [Arduino Brick Registry repository](https://github.com/arduino/arduino-brick-registry). Compared to a local Custom Brick inside an App, a published Brick requires:
+
+- **Repository layout:** Place the Brick module in `src/<namespace>/<brick_name>/` (with `__init__.py`, `brick_config.yaml`, and `README.md`), where the two folders match the two parts of the Brick `id`. `src/<namespace>/` contains only the Brick folder. Place optional `docs/API.md`, `examples/` at the repository root next to `src/`.
+- **Registry metadata in `brick_config.yaml`:** Use a namespaced `id` (`<namespace>:<brick_name>`) and declare `version`, `description`, `author`, `author_handle`, `brick_repo`, and an OSI-approved SPDX `license`.
+- **Digest-pinned container images:** If your Brick defines services in `brick_compose.yaml` (or a board-specific `brick_compose.<board>.yaml`), pin every `image` by SHA-256 digest (`<image>:<tag>@sha256:<digest>`). Registry submissions don't allow `build:` or variable interpolation in `image`.
+- **Imports:** Apps import a published Brick as `<namespace>.<brick_name>` (for example, `from acme.soil_sensor import SoilSensor`), not by its folder name. Inside the Brick, import your own modules with relative imports (`from .driver import Driver`).

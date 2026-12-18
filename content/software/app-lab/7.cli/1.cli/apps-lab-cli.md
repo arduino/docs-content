@@ -69,6 +69,8 @@ A terminal window will open on the desktop where you can run `arduino-app-cli` a
 | Build a release | `arduino-app-cli app build user:my-app` |
 | Install a release | `arduino-app-cli app install my-app.ard` |
 | List Bricks | `arduino-app-cli brick list` |
+| Search the Arduino Brick Registry | `arduino-app-cli brick search [keywords...]` |
+| Install a Brick from the registry | `arduino-app-cli brick install <id>[@<version>]` |
 | List AI models | `arduino-app-cli model list` |
 | Update the system | `arduino-app-cli system update` |
 | Free disk space | `arduino-app-cli system cleanup` |
@@ -107,7 +109,7 @@ arduino-app-cli app new "test"
 
 This creates an App at `/home/arduino/ArduinoApps/test`, with the `app.yaml` file and the `python` and `sketch` folders. Useful options:
 
-- `--bricks arduino:web_ui`: Add Bricks to the new App.
+- `--bricks arduino:web_ui,arduino:dbstorage_sqlstore`: Add one or more Bricks to the new App (comma-separated or repeated; use `ID@VERSION` to pin a third-party Brick version).
 - `--no-sketch`: Create a Python-only App without a sketch.
 - `--from-app examples:inspirational/blink`: Start from a copy of an existing App, example, or release.
 
@@ -153,7 +155,7 @@ To stop the App, use:
 arduino-app-cli app stop user:test
 ```
 
-To stop and start an App again in one step, use `app restart`.
+To restart an App in one step, use `app restart`. When changes since the last start are minor, `app restart` reloads the App in place (skipping unchanged sketch compilation); add `--force` (`-f`) to always stop and start it. App releases are always stopped and started.
 
 ### Read App Logs
 
@@ -235,7 +237,7 @@ To install a release on the board, use the `app install` command. The command as
 arduino-app-cli app install /path/to/release.ard
 ```
 
-Add `--no-prepare` to install the release without downloading its dependencies. This only postpones the download: they are downloaded the first time you start the release. `app start --no-prepare` starts an App only if its containers and models are already on the board, and fails otherwise.
+Add `--no-prepare` to install the release without downloading its dependencies. This only postpones the download: they are downloaded the first time you start the release. `app start --no-prepare` starts an App only if its containers, models, and third-party Bricks are already on the board, and fails otherwise.
 
 See the [Commands reference](../commands/) for all options, and [Create an App Release](../../apps/manage-apps/#create-an-app-release) to create releases from App Lab.
 
@@ -253,6 +255,25 @@ arduino-app-cli brick details arduino:<brick>
 The output looks like this:
 
 ![List Bricks](assets/list-bricks.png)
+
+To search and install third-party Bricks from the [Arduino Brick Registry](https://github.com/arduino/arduino-brick-registry) (distributed as a signed `.tar.bz2` Bricks index containing `brick-index.json` and `brick-index.json.sig`), run the `brick` registry commands:
+
+```sh
+# Download the latest Bricks index
+arduino-app-cli brick update-index
+
+# Search Bricks in the registry (or list all without keywords)
+arduino-app-cli brick search camera
+
+# Install the latest version (must support the board), or a specific version
+arduino-app-cli brick install acme:camera
+arduino-app-cli brick install acme:camera@1.0.0
+
+# Uninstall an installed Brick (all versions, or one version)
+arduino-app-cli brick uninstall acme:camera
+```
+
+`brick list` lists built-in Bricks and Bricks installed from the Arduino Brick Registry, with `ID`, `NAME`, `AUTHOR`, and `VERSIONS` columns (`builtin` for built-in Bricks, or the installed versions for registry Bricks). `brick search` and `brick details` also show a Brick's `License` and `Repository` URL when provided. To point to a custom index archive during development, set `ARDUINO_APP_CLI__BRICKS_INDEX_URL` (and optionally `ARDUINO_APP_CLI__BRICKS_INDEX_SKIP_SIGNATURE_VERIFICATION=true` for an unsigned archive).
 
 To set the variables or the AI model of a Brick in an App, use `app brick config`:
 

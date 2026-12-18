@@ -23,6 +23,21 @@ When you have finished writing or modifying your code in the App Lab, you can ex
 4. When the App has started, the **Python** and **Serial Monitor** tabs become available, and the **Python** tab is selected automatically.
    ![Screenshot of the Console in Arduino App Lab after the App has started, with the App launch, Python, and Serial Monitor tabs.](../../assets/playwright/editor/console/console-header-hl.png)
 
+## Reload a Running App
+
+While an editable App is running, a **Reload** button appears next to **Stop** in the top navigation bar. Built-in examples are read-only and do not show **Reload**.
+
+After editing your App, select **Reload** to apply your changes without manually stopping and starting it. App Lab shows **Reloading...** while the board applies the update, then **Done** once the reloaded App stays running (or **Failed** if it stops or crashes):
+
+- **In-place reload:** For minor changes such as Python edits, the board reloads the App inside its running container.
+- **Full restart:** For changes that require a new sketch build or container—such as editing `sketch.ino` or adding a Brick—the board stops and starts the App again. If a newly added Brick requires configuration, an AI model, or Arduino Cloud provisioning, App Lab prompts you to complete it before reloading.
+
+<Alert type="info">
+
+**Note:** Reloading a running App requires Arduino App CLI 0.15 or later on the board. On an older board stack, App Lab notifies you to [update the board](../../configure/config/#manage-software-updates).
+
+</Alert>
+
 ## Run at Startup
 
 If you want your application to launch automatically whenever your board receives power, you must configure it as a **startup app**.
@@ -59,7 +74,7 @@ When an App is running, you can monitor its execution through the **Console** pa
 - **Serial Monitor:** Displays logs from your microcontroller's sketch. Standard `Serial.print()` commands are automatically routed here.
 - **Brick logs:** Each Brick container gets a separate tab, labeled with the Brick ID and the container name, such as `arduino:object_detection [ei-obj-detection-runner]`. A Brick that runs several containers gets one tab for each. Bricks that run inside your Python script, and containers that don't belong to a Brick, log to the **Python** tab instead. Check these tabs to troubleshoot a Brick.
 
-Use the buttons in the console toolbar to turn autoscroll on or off, show or hide timestamps, clear the log, and maximize or minimize the panel.
+Use the console toolbar to toggle autoscroll (**Enable autoscroll** or **Disable autoscroll**), toggle timestamps (**Show timestamp** or **Hide timestamp**), or select **Clear log**. You can also **Maximize**, **Minimize**, or **Close** the panel at any time (even while the App starts or stops) and select **Open console** to reopen it.
 
 ### Send Input to the Sketch
 
