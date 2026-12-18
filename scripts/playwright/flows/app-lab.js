@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { expect } = require('@playwright/test');
-const { capture, suppressToasts, dismissToasts } = require('../core/capture');
+const { CONFIG, capture, suppressToasts, dismissToasts } = require('../core/capture');
 const {
     ensureBoardSelected, goToApps, dismissAnyOpenModals, stopRunningAppIfAny,
     closeConsole, openAppActionsMenu, closeDialog,
@@ -18,7 +18,7 @@ async function cleanupExistingAwesomeApp(page) {
         const existingApp = page.locator('div[class*="app-link"]').filter({ hasText: /AwesomeApp/i }).first();
         if (await existingApp.isVisible().catch(() => false)) {
             console.log('Removing previous AwesomeApp instance...');
-            await existingApp.click({ force: true }).catch(() => {});
+            await existingApp.click().catch(() => {});
             const settingsTrigger = page.locator('div[class*="app-actions"] button').first();
             await settingsTrigger.waitFor({ state: 'visible', timeout: 15000 });
             await settingsTrigger.click({ force: true });
@@ -27,7 +27,7 @@ async function cleanupExistingAwesomeApp(page) {
             await deleteMenuItem.waitFor({ state: 'visible', timeout: 5000 });
             await deleteMenuItem.click({ force: true });
             await page.waitForTimeout(500);
-            const confirmDelete = page.locator('div[role="dialog"] button[type="submit"]').filter({ hasText: /Delete/i }).first();
+            const confirmDelete = page.locator('[role="dialog"] button[type="submit"]').filter({ hasText: /Delete/i }).first();
             await confirmDelete.waitFor({ state: 'visible', timeout: 5000 });
             await confirmDelete.click({ force: true });
             await dismissToasts(page);
@@ -53,52 +53,51 @@ async function createAwesomeApp(page) {
     }
 
     // Fill dialog
-    const nameInput = page.locator('div[role="dialog"] input[type="text"]').or(page.getByRole('textbox')).first();
+    const nameInput = page.locator('[role="dialog"] input[type="text"]').or(page.getByRole('textbox')).first();
     await nameInput.waitFor({ state: 'visible', timeout: 10000 });
     await nameInput.fill('AwesomeApp');
 
-    // Emoji picker - select rocket emoji
-    const emojiButton = page.locator('div[role="dialog"] button[class*="emoji-picker-button"]').or(page.locator('button[class*="emoji-picker-button"]')).first();
+    // Emoji picker - select rocket emoji (react-aria Button requires real click without force:true)
+    const emojiButton = page.locator('[role="dialog"] button[class*="emoji-picker-button"]').or(page.locator('button[class*="emoji-picker-button"]')).first();
     if (await emojiButton.isVisible({ timeout: 1000 }).catch(() => false)) {
         console.log('Selecting rocket emoji for AwesomeApp...');
-        await emojiButton.click({ force: true }).catch(() => {});
+        await emojiButton.click().catch(() => {});
         await page.waitForTimeout(500);
 
         // Attempt to use search input
         const searchInput = page.locator('input.epr-search, input[placeholder*="Search"]').first();
-        if (await searchInput.isVisible({ timeout: 1000 }).catch(() => false)) {
+        if (await searchInput.isVisible({ timeout: 500 }).catch(() => false)) {
             await searchInput.fill('rocket');
             await page.waitForTimeout(1000);
             const rocketEmoji = page.locator('button[aria-label*="rocket"]').or(page.getByRole('button', { name: /rocket/i })).or(page.locator('button[data-unified*="1f680"]')).first();
             if (await rocketEmoji.isVisible({ timeout: 1000 }).catch(() => false)) {
-                await rocketEmoji.click({ force: true }).catch(() => {});
+                await rocketEmoji.click().catch(() => {});
                 await page.waitForTimeout(500);
             }
         } else {
-            const travelPlacesTab = page.getByRole('tab', { name: /Travel & Places/i }).first();
-            if (await travelPlacesTab.isVisible({ timeout: 1000 }).catch(() => false)) {
-                await travelPlacesTab.click({ force: true }).catch(() => {});
-                await page.waitForTimeout(300);
+            const eprBody = page.locator('.epr-body, [class*="emoji-scroll"]').first();
+            await eprBody.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
+            const rocketEmoji = page.locator('.epr-main button[data-unified*="1f680"], .epr-main button[aria-label*="rocket" i]').first();
+            if (!(await rocketEmoji.isVisible({ timeout: 300 }).catch(() => false))) {
+                const travelPlacesTab = page.locator('.epr-category-nav button[data-name="travel_places"], button[aria-label*="Travel" i]').first();
+                if (await travelPlacesTab.isVisible({ timeout: 1000 }).catch(() => false)) {
+                    await travelPlacesTab.click().catch(() => {});
+                    await page.waitForTimeout(600);
+                }
             }
-            const scrollable = page.locator('.epr-body, [class*="emoji-scroll"]').first();
-            const rocketEmoji = page.locator('button[aria-label*="rocket"]').or(page.getByRole('button', { name: /rocket/i })).or(page.locator('button[data-unified*="1f680"]')).first();
-
-            if (await scrollable.isVisible().catch(() => false)) {
-                let found = false;
-                for(let i=0; i<30; i++) {
-                    const c = await rocketEmoji.count();
-                    if (c > 0 && await rocketEmoji.isVisible()) {
-                        await rocketEmoji.click({ force: true }).catch(() => {});
-                        await page.waitForTimeout(500);
-                        found = true;
+            if (await rocketEmoji.isVisible({ timeout: 500 }).catch(() => false)) {
+                await rocketEmoji.click().catch(() => {});
+                await page.waitForTimeout(400);
+            } else if (await eprBody.isVisible().catch(() => false)) {
+                for (let i = 0; i < 35; i++) {
+                    if (await rocketEmoji.count() > 0 && await rocketEmoji.isVisible().catch(() => false)) {
+                        await rocketEmoji.click().catch(() => {});
+                        await page.waitForTimeout(400);
                         break;
                     }
-                    await scrollable.evaluate(el => el.scrollBy(0, 150)).catch(() => {});
-                    await page.waitForTimeout(100);
+                    await eprBody.evaluate(el => el.scrollBy(0, 140)).catch(() => {});
+                    await page.waitForTimeout(150);
                 }
-            } else if (await rocketEmoji.count() > 0) {
-                await rocketEmoji.click({ force: true }).catch(() => {});
-                await page.waitForTimeout(500);
             }
         }
         await page.evaluate(() => {
@@ -108,8 +107,13 @@ async function createAwesomeApp(page) {
         }).catch(() => {});
     }
 
-    const confirmCreateBtn = page.locator('div[role="dialog"] button').filter({ hasText: /Create new app|Create new|Create|Confirm/i }).last();
-    await confirmCreateBtn.click({ force: true });
+    if (await page.locator('.epr-main').isVisible({ timeout: 200 }).catch(() => false)) {
+        await page.locator('[role="dialog"] input[type="text"]').first().click({ force: true }).catch(() => {});
+        await page.waitForTimeout(200);
+    }
+    const createDialog = page.locator('[role="dialog"]').filter({ has: page.getByRole('button', { name: /^Create new( app)?$/i }) }).first();
+    const confirmCreateBtn = createDialog.getByRole('button', { name: /^Create new( app)?$/i }).last();
+    await confirmCreateBtn.click();
     await dismissToasts(page);
     await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
     await page.locator('div[class*="app-actions"]').first().waitFor({ state: 'visible', timeout: 15000 });
@@ -159,7 +163,8 @@ async function ensureEditorTabs(page, populateSketch = false) {
                     await editorInput.focus().catch(() => {});
                     await page.keyboard.press('ControlOrMeta+A').catch(() => {});
                     await page.keyboard.insertText(sketchCode).catch(() => {});
-                    await page.waitForTimeout(500);
+                    await expect(sketchTab.locator('[class*="tab-unsaved"]')).toBeHidden({ timeout: 5000 }).catch(() => {});
+                    await page.waitForTimeout(300);
                 }
             }
         }
@@ -189,7 +194,11 @@ async function ensureEditorTabs(page, populateSketch = false) {
         await page.waitForTimeout(400);
     }
 
-    // 4. Focus main.py tab
+    // 4. Focus main.py in both the file tree and the tab bar
+    if (await mainPyFile.isVisible({ timeout: 1000 }).catch(() => false)) {
+        await mainPyFile.click({ force: true }).catch(() => {});
+        await page.waitForTimeout(200);
+    }
     if (await mainPyTab.isVisible({ timeout: 1000 }).catch(() => false)) {
         await mainPyTab.click({ force: true }).catch(() => {});
         await page.waitForTimeout(300);
@@ -201,6 +210,45 @@ async function resetAwesomeApp(page) {
     await cleanupExistingAwesomeApp(page);
     await createAwesomeApp(page);
     await ensureEditorTabs(page, true);
+}
+
+// Adds a Brick from the inline Editor sidebar Bricks panel (0.13+) and returns to the Files view with the Brick open in the editor.
+async function addBrickToAwesomeApp(page, brickNamePattern, addButtonNamePattern) {
+    const brickRowInFiles = page.locator('#side').getByText(brickNamePattern).first();
+    if (await brickRowInFiles.isVisible({ timeout: 1000 }).catch(() => false)) {
+        await brickRowInFiles.click({ force: true });
+        await page.waitForTimeout(500);
+        return;
+    }
+
+    await page.locator('button[aria-label="Add Brick" i]').first().click({ force: true });
+    await page.waitForTimeout(600);
+
+    // 0.13+ inline Bricks panel in #side: search and click the Brick's Add button
+    const addBtn = page.locator('#side').getByRole('button', { name: addButtonNamePattern }).first();
+    if (!(await addBtn.isVisible({ timeout: 2000 }).catch(() => false))) {
+        const searchInput = page.locator('#side input[type="search"], #side input[placeholder*="Search" i]').first();
+        if (await searchInput.isVisible({ timeout: 2000 }).catch(() => false)) {
+            const query = brickNamePattern.source.replace(/[\^$\\().*+?[\]|]/g, ' ').trim().split(/\s+/).slice(0, 3).join(' ');
+            await searchInput.fill(query);
+            await page.waitForTimeout(500);
+        }
+    }
+    await addBtn.waitFor({ state: 'visible', timeout: 10000 });
+    await addBtn.click({ force: true });
+    await page.waitForTimeout(1500);
+
+    // Switch Editor sidebar back to Files view so the added Brick appears in the Bricks list
+    const filesNavButton = page.locator('nav[aria-label="Editor sidebar" i] button[aria-label="Files" i]').first();
+    if (await filesNavButton.isVisible({ timeout: 2000 }).catch(() => false)) {
+        await filesNavButton.click({ force: true });
+        await page.waitForTimeout(500);
+    }
+
+    const addedBrickRow = page.locator('#side').getByText(brickNamePattern).first();
+    await addedBrickRow.waitFor({ state: 'visible', timeout: 10000 });
+    await addedBrickRow.click({ force: true });
+    await page.waitForTimeout(800);
 }
 
 // Opens AwesomeApp in the editor, recreating it if missing or if a previous step added a Brick, and ensures main.py and sketch.ino tabs are open.
@@ -492,8 +540,8 @@ module.exports = async function runAppLabFlow(page, outDir, options = {}) {
         await ensureEditorTabs(page, true);
 
         await capture(page, 'editor/add-brick-button.png', outDir, { highlight: addBrickButton, percentage: 'top 25%' });
-        await capture(page, 'editor/add-library-button.png', outDir, { highlight: addLibraryButton, percentage: 'top 25%' });
-        await capture(page, 'editor/add-file-button.png', outDir, { highlight: addFileButton, percentage: 'top 25%' });
+        await capture(page, 'editor/add-library-button.png', outDir, { highlight: addLibraryButton, percentage: 'top 30%' });
+        await capture(page, 'editor/add-file-button.png', outDir, { highlight: addFileButton, percentage: 'top 40%' });
 
         await capture(page, 'editor/topbar-hl.png', outDir, { highlight: [breadcrumbs, runButton] });
         await capture(page, 'editor/top-half.png', outDir, { percentage: 'top 50%' });
@@ -568,7 +616,7 @@ module.exports = async function runAppLabFlow(page, outDir, options = {}) {
         await page.waitForTimeout(300);
         await capture(page, 'apps/create-app-menu-import-hl.png', outDir, { highlight: importMenuItem, percentage: 'top 40%' });
         await importMenuItem.click({ force: true });
-        await page.locator('div[role="dialog"]').last().waitFor({ state: 'visible', timeout: 5000 });
+        await page.locator('[role="dialog"]').last().waitFor({ state: 'visible', timeout: 5000 });
         await page.waitForTimeout(800);
         await capture(page, 'apps/import-app-dialog.png', outDir, {});
         await closeDialog(page);
@@ -646,41 +694,81 @@ module.exports = async function runAppLabFlow(page, outDir, options = {}) {
         console.log('\n--- Step: AI Models ---');
         await openAwesomeApp(page);
 
-        // Focus sketch.ino before adding the Brick so the Brick tab opens at the end (README.md, main.py, sketch.ino, Large Language Model (LLM))
+        // Focus sketch.ino before adding the Brick so the Brick tab opens at the end (README.md, main.py, sketch.ino, Large Language Model - Text)
         const sketchTab = page.locator('ul[class*="tabs-list"] [data-file-id*="sketch.ino"]').first();
         if (await sketchTab.isVisible({ timeout: 1000 }).catch(() => false)) {
             await sketchTab.click({ force: true }).catch(() => {});
             await page.waitForTimeout(300);
         }
 
-        // Add the Language model Brick unless a previous run already did
-        const llmBrickRow = page.locator('#side').getByText(/Large Language Model/i).first();
-        if (!(await llmBrickRow.isVisible({ timeout: 1000 }).catch(() => false))) {
-            await page.locator('button[aria-label="Add Brick" i]').first().click({ force: true });
-            const addBrickDialog = page.locator('div[role="dialog"]').last();
-            await addBrickDialog.getByText('Large Language Model (LLM)', { exact: true }).click({ timeout: 10000 });
-            await page.waitForTimeout(500);
-            await addBrickDialog.getByRole('button', { name: 'Add', exact: true }).click({ force: true });
-            await page.getByRole('button', { name: /Check usage examples/i }).waitFor({ state: 'visible', timeout: 30000 }).catch(() => {});
-            await closeDialog(page);
-        } else {
-            await llmBrickRow.click({ force: true });
-        }
+        await addBrickToAwesomeApp(page, /Large Language Model/i, /^Add Large Language Model/i);
 
-        const aiModelsTab = page.getByText('AI Models', { exact: true }).first();
+        const aiModelsTab = page.getByRole('tab', { name: /^AI models$/i }).or(page.getByText(/^AI models$/i)).first();
         await aiModelsTab.waitFor({ state: 'visible', timeout: 10000 });
         await aiModelsTab.click({ force: true });
-        const addHuggingFaceButton = page.getByRole('button', { name: /Add model from Hugging Face/i }).first();
-        await addHuggingFaceButton.waitFor({ state: 'visible', timeout: 15000 });
-        await addHuggingFaceButton.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(1000);
-        await capture(page, 'bricks/llm-ai-models-hugging-face-hl.png', outDir, { highlight: addHuggingFaceButton });
+        await page.waitForTimeout(800);
 
-        await addHuggingFaceButton.click({ force: true });
+        // 0.13+ AI models table: "Add model" dropdown menu holds "Add model from Hugging Face"
+        const addModelButton = page.getByRole('button', { name: /^Add model$/i }).first();
+        await addModelButton.waitFor({ state: 'visible', timeout: 15000 });
+        await addModelButton.click();
+        const addHuggingFaceItem = page.locator('[role="menuitem"]').filter({ hasText: /Add model from Hugging Face/i }).first();
+        await addHuggingFaceItem.waitFor({ state: 'visible', timeout: 5000 });
+        await page.waitForTimeout(500);
+        await capture(page, 'bricks/llm-ai-models-hugging-face-hl.png', outDir, { highlight: addHuggingFaceItem });
+
+        await addHuggingFaceItem.click({ force: true });
         await page.getByRole('button', { name: /Download model/i }).waitFor({ state: 'visible', timeout: 5000 });
         await page.waitForTimeout(800);
         await capture(page, 'bricks/hugging-face-add-model-dialog.png', outDir, {});
         await closeDialog(page);
+        await resetAwesomeApp(page);
+    }
+
+    // ==========================================
+    // STEP: EDGE IMPULSE (Video Object Detection)
+    // ==========================================
+    if (step === 'all' || step === 'edge-impulse') {
+        console.log('\n--- Step: Edge Impulse ---');
+        if (!(await page.locator('div[class*="app-actions"]').first().isVisible({ timeout: 500 }).catch(() => false))) {
+            await openAwesomeApp(page);
+        }
+
+        // Focus sketch.ino before adding the Video Object Detection Brick so the Brick tab opens at the end
+        const sketchTab = page.locator('ul[class*="tabs-list"] [data-file-id*="sketch.ino"]').first();
+        if (await sketchTab.isVisible({ timeout: 1000 }).catch(() => false)) {
+            await sketchTab.click({ force: true }).catch(() => {});
+            await page.waitForTimeout(300);
+        }
+
+        await addBrickToAwesomeApp(page, /Video Object Detection/i, /^Add Video Object Detection$/i);
+
+        const vodBrickRow = page.locator('#side').getByText(/Video Object Detection/i).first();
+        const vodAiModelsTab = page.getByRole('tab', { name: /^AI models$/i }).or(page.getByText(/^AI models$/i)).last();
+        await vodAiModelsTab.waitFor({ state: 'visible', timeout: 10000 });
+        await vodAiModelsTab.click({ force: true });
+        await page.waitForTimeout(800);
+
+        // Open the "Add model" dropdown so "Train new AI model" is visible and can be highlighted
+        const addModelButton = page.getByRole('button', { name: /^Add model$/i }).last();
+        await addModelButton.waitFor({ state: 'visible', timeout: 15000 });
+        await addModelButton.click();
+        const trainNewModelItem = page.locator('[role="menuitem"]').filter({ hasText: /Train new AI model/i }).first();
+        await trainNewModelItem.waitFor({ state: 'visible', timeout: 5000 });
+        await page.waitForTimeout(500);
+
+        const vodBrickItem = page.locator('#side [class*="brick-item"], #side button, #side li').filter({ hasText: /^Video Object Detection$/i }).first();
+        const brickTarget = (await vodBrickItem.isVisible({ timeout: 1000 }).catch(() => false)) ? vodBrickItem : vodBrickRow;
+        const vodBrickTab = page.locator('ul[class*="tabs-list"] > *').filter({ hasText: /Video Object Detection/i }).first();
+        await capture(page, 'bricks/video-object-detection-train-model-hl.png', outDir, {
+            highlight: [
+                { locators: brickTarget, label: '1. SELECT BRICK', labelSide: 'bottom', connectorSide: 'bottom', gap: 15, fontSize: 11, badgePadding: '2px 8px' },
+                { locators: vodBrickTab, label: '2. BRICK TAB', labelSide: 'right', connectorSide: 'right', alignVertical: true, fontSize: 11, badgePadding: '2px 8px' },
+                { locators: vodAiModelsTab, label: '3. AI MODELS', labelSide: 'right', connectorSide: 'right', alignVertical: true, fontSize: 11, badgePadding: '2px 8px' },
+                { locators: trainNewModelItem, label: '4. TRAIN NEW AI MODEL', labelSide: 'left', connectorSide: 'left', alignVertical: true, fontSize: 11, badgePadding: '2px 8px' }
+            ]
+        });
+        await page.keyboard.press('Escape').catch(() => {});
         await resetAwesomeApp(page);
     }
 
@@ -710,7 +798,7 @@ module.exports = async function runAppLabFlow(page, outDir, options = {}) {
                 const camera0Label = boardExtensionsCard.getByText('camera 0', { exact: true }).first().locator('..');
                 const camera1Label = boardExtensionsCard.getByText('camera 1', { exact: true }).first().locator('..');
                 const displayLabel = boardExtensionsCard.getByText('display', { exact: true }).first().locator('..');
-                const dropdownButtons = boardExtensionsCard.locator('button[class*="dropdown-menu-button"]');
+                const dropdownButtons = boardExtensionsCard.locator('button[class*="dropdown-menu-button"], button[aria-haspopup="listbox"]');
 
                 if (await camera0Label.isVisible({ timeout: 2000 }).catch(() => false)) {
                     await capture(page, 'settings/board-extensions-select-camera.png', outDir, {
@@ -737,11 +825,12 @@ module.exports = async function runAppLabFlow(page, outDir, options = {}) {
         await page.waitForTimeout(500);
         await capture(page, 'settings/settings-flash-board-hl.png', outDir, { highlight: flashBoardButton });
 
-        // The flasher opens on its configuration step; capture it and exit without flashing
+        // The flasher opens on its configuration step; wait for image list load so Start flashing is enabled, capture, and exit
         await flashBoardButton.click({ force: true });
         const startFlashingButton = page.getByRole('button', { name: /Start flashing/i });
         await startFlashingButton.waitFor({ state: 'visible', timeout: 20000 });
-        await page.waitForTimeout(1000);
+        await expect(startFlashingButton).toBeEnabled({ timeout: 20000 });
+        await page.waitForTimeout(500);
         await capture(page, 'settings/flasher-configure.png', outDir, {});
         await page.getByRole('button', { name: /^Exit/ }).first().click({ force: true });
         await page.waitForTimeout(1000);

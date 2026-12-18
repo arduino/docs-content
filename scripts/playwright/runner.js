@@ -9,6 +9,7 @@ let flowName = 'app-lab';
 let outDir = path.resolve(__dirname, '../../content/software/app-lab/assets/playwright');
 let stepName = 'all';
 let debug = false;
+let recordValuesMode = null;
 
 for (let i = 0; i < args.length; i++) {
     if (args[i] === '--flow' && args[i + 1]) {
@@ -20,10 +21,22 @@ for (let i = 0; i < args.length; i++) {
     } else if (args[i] === '--step' && args[i + 1]) {
         stepName = args[i + 1];
         i++;
+    } else if (args[i] === '--record-values') {
+        if (args[i + 1] && !args[i + 1].startsWith('--')) {
+            recordValuesMode = args[i + 1] === 'per-image' ? 'per-image' : 'defaults';
+            i++;
+        } else {
+            recordValuesMode = 'defaults';
+        }
+    } else if (args[i].startsWith('--record-values=')) {
+        const mode = args[i].split('=', 2)[1];
+        recordValuesMode = mode === 'per-image' ? 'per-image' : 'defaults';
     } else if (args[i] === '--debug' || args[i] === '--verbose') {
         debug = true;
     }
 }
+
+CONFIG.recordValuesMode = recordValuesMode;
 
 if (!fs.existsSync(outDir)) {
     fs.mkdirSync(outDir, { recursive: true });
@@ -68,11 +81,20 @@ async function run() {
                 div[class*="sonner"],
                 #message-dialog-container,
                 dialog.message-dialog,
-                div[role="status"] { 
+                div[role="status"],
+                .cm-cursor,
+                .cm-dropCursor { 
                     display: none !important; 
                     opacity: 0 !important;
                     visibility: hidden !important;
                     pointer-events: none !important; 
+                }
+                div[class*="progress-bar"] div[class*="fast"] {
+                    left: 30% !important;
+                    animation: none !important;
+                }
+                div[class*="progress-bar"] div[class*="slow"] {
+                    display: none !important;
                 }
             `;
             if (document.head) {

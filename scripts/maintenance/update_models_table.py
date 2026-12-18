@@ -17,14 +17,18 @@ BRICK_MAPPING = {
     'arduino:video_image_classification': {'task': 'Image classification', 'family': 'vision'},
     'arduino:object_detection': {'task': 'Object detection', 'family': 'vision'},
     'arduino:video_object_detection': {'task': 'Object detection', 'family': 'vision'},
+    'arduino:video_object_tracking': {'task': 'Object tracking', 'family': 'vision'},
     'arduino:visual_anomaly_detection': {'task': 'Visual anomaly detection', 'family': 'vision'},
     'arduino:pose_estimation': {'task': 'Pose estimation', 'family': 'vision'},
+    'arduino:ocr': {'task': 'Optical character recognition', 'family': 'vision'},
     'arduino:audio_classification': {'task': 'Audio classification', 'family': 'audio'},
     'arduino:keyword_spotting': {'task': 'Keyword spotting', 'family': 'audio'},
     'arduino:asr': {'task': 'Speech to text', 'family': 'audio'},
     'arduino:tts': {'task': 'Text to speech', 'family': 'audio'},
     'arduino:llm': {'task': 'Language model', 'family': 'language'},
     'arduino:vlm': {'task': 'Vision-language model', 'family': 'language'},
+    'arduino:multimodal_llm': {'task': 'Multimodal language model', 'family': 'language'},
+    'arduino:decision_model': {'task': 'Decision model', 'family': 'language'},
     'arduino:motion_detection': {'task': 'Motion detection', 'family': 'sensor'},
     'arduino:vibration_anomaly_detection': {'task': 'Vibration anomaly detection', 'family': 'sensor'}
 }

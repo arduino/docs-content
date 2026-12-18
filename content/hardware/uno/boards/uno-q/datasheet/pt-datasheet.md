@@ -1082,7 +1082,7 @@ Este equipamento não tem direito à proteção contra interferência prejudicia
 |  4  | Library Reference           | [https://docs.arduino.cc/libraries/](https://docs.arduino.cc/libraries/)           |
 |  5  | Arduino Store               | [https://store.arduino.cc/](https://store.arduino.cc/)                             |
 
-# Document Revision History
+# Change Log
 
 |  **Date**  | **Revision** | **Changes**                                                  |
 | :--------: | :----------: | ------------------------------------------------------------ |

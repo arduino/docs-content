@@ -4,7 +4,7 @@ description: 'Learn how to use EEPROM, short for electrically erasable programma
 tags: [EEPROM, Memory]
 ---
 
-The microcontroller on the Arduino boards have 512 bytes of [EEPROM:](http://en.wikipedia.org/wiki/EEPROM) memory whose values are kept when the board is turned off (like a tiny hard drive).
+Some Arduino boards have microcontrollers with 512 bytes of [EEPROM:](http://en.wikipedia.org/wiki/EEPROM) memory (for example, the ATmega168). EEPROM retains its stored data even when the board is turned off (like a tiny hard drive).
 
 Functions in the **EEPROM** class are automatically included with the platform for your board, meaning you do not need to install any external libraries.
 

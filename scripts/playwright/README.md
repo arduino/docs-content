@@ -35,6 +35,7 @@ You can run specific steps of a flow using the `--step` flag:
 - `node runner.js --flow app-lab --step manage` (Import, Publish on Project Hub, and App release dialogs)
 - `node runner.js --flow app-lab --step agent` (Agent panel in the editor and Agent mode toggle)
 - `node runner.js --flow app-lab --step models` (Hugging Face models in the Large Language Model Brick)
+- `node runner.js --flow app-lab --step edge-impulse` (Edge Impulse custom models in the Video Object Detection Brick)
 - `node runner.js --flow app-lab --step settings` (Board extensions, Flash board button, and the flasher configuration step)
 
 The `manage`, `agent`, and `models` steps reuse the `AwesomeApp` created by the `editor` step, and create it when it is missing. The `models` step adds the Large Language Model Brick to `AwesomeApp`; the next `editor` run deletes and recreates the App. No step uploads, builds, installs, or flashes anything: dialogs are captured and closed.
@@ -45,8 +46,8 @@ When a step fails, the runner writes a DOM dump, a screenshot, and the error det
 
 ## Modifying Locators and Adding Flows
 
-- `core/capture.js`: Contains reusable visual capture logic, orthogonal connector drawing, label distribution, toast suppression, and updates `capture-ledger.json` with the capture date (`YYYY-MM-DD`) of every screenshot taken.
-- `capture-ledger.json`: Records the last capture date (`YYYY-MM-DD`) for each screenshot path relative to the repository root.
+- `core/capture.js`: Contains reusable visual capture logic, orthogonal connector drawing, label distribution, toast/cursor/animation suppression, configurable DOM normalization (`disk`, `ram`, `cpu`, `wifiSsid`, `ipAddress`, `settingsDiskUsage`, `consoleTimestamp`, `releaseTimestamp`), and updates `capture-ledger.json` with the capture date (`YYYY-MM-DD`) of every screenshot taken.
+- `capture-ledger.json`: Records the last capture date (`YYYY-MM-DD`, or `{ "date": "YYYY-MM-DD", "values": { ... } }` when overriding DOM normalization values per image) and optional global `"_defaults"` overrides. Pass `--record-values` (or `--record-values=per-image`) to `runner.js` to record the live values from the current run into `capture-ledger.json`.
 - `core/app-lab.js`: Shared App Lab navigation (board selection, Apps page, opening an App, App menu, dialogs, console). Flows and other Playwright scripts use it, so a locator changed for a new App Lab version is fixed in one place.
 - `flows/app-lab.js`: Contains the sequence of interactions and locators for App Lab.
 - `flows/renders.js`: Generates cropped board hardware callout diagrams (such as the `JCTL` boot pins for UNO Q and VENTUNO Q) directly from the board renders in `content/software/app-lab/assets/renders/` (`node runner.js --flow renders`).

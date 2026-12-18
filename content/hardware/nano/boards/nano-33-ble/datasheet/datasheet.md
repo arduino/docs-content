@@ -13,6 +13,7 @@ type: maker
 Arduino® Nano 33 BLE is a miniature sized module containing a NINA B306 module, based on Nordic nRF52480 and containing an Arm® Cortex®-M4F and a 9-axis IMU. The module can either be mounted as a DIP component (when mounting pin headers), or as a SMT component, directly soldering it via the castellated pads.
 
 # Target areas:
+
 Maker, enhancements, basic IoT application scenarios
 
 **Product Intended Use**
@@ -22,6 +23,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # Features
+
 - **NINA B306 Module** 
     - **Processor**
         - 64 MHz Arm® Cortex®-M4F (with FPU)
@@ -52,7 +54,6 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
     - 12-bit 200 ksps ADC
     - 128 bit AES/ECB/CCM/AAR co-processor
 
-
 - **LSM9DS1** (9-axis IMU)
     - 3 acceleration channels, 3 angular rate channels, 3 magnetic field channels
     - ±2/±4/±8/±16 g linear acceleration full scale
@@ -65,12 +66,15 @@ Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](http
 
 
 # Contents
+
 ## The Board
+
 As all Nano form factor boards, Nano 33 BLE does not have a battery charger but can be powered through USB or headers.
 
 **NOTE:** Nano 33 BLE only supports 3.3V I/Os and is **NOT** 5V tolerant so please make sure you are not directly connecting 5V signals to this board or it will be damaged. Also, as opposed to Arduino Nano boards that support 5V operation, the 5V pin does NOT supply voltage but is rather connected, through a jumper, to the USB power input.
 
 ### Application Examples
+
 **Sound spectrum:** Create a sound spectrum to visualize sound frequencies. Connect an Nano 33 BLE and a microphone or amplifier.
 
 **Social distancing sensor:** Keeping the social distance has become more important than ever to ensure your own, as well as others health. By connecting an Arduino Nano 33 BLE with a sensor and a LED display, you can create a wearable band that alerts you when you get too close to other people.
@@ -78,12 +82,15 @@ As all Nano form factor boards, Nano 33 BLE does not have a battery charger but 
 **Healthy plant scanner:** Watering your plants isn’t always enough to keep them happy. Diseases, lack of sunlight etc. could also be vital factors for unhealthy plants. Keep your plants happy by creating a detector and train it to detect any diseases, all with an Nano 33 BLE. 
 
 ### Ratings
+
 #### Recommended Operating Conditions
+
 | Symbol | Description                                      | Min             | Max            |
 | ------ | ------------------------------------------------ | --------------- | -------------- |
 |        | Conservative thermal limits for the whole board: | -40 °C ( 40 °F) | 85°C ( 185 °F) |
 
 ### Power Consumption
+
 | Symbol | Description                         | Min  | Typ  | Max  | Unit |
 | ------ | ----------------------------------- | ---- | ---- | ---- | ---- |
 | PBL    | Power consumption with busy loop    |      | TBC  |      | mW   |
@@ -91,8 +98,11 @@ As all Nano form factor boards, Nano 33 BLE does not have a battery charger but 
 | PMAX   | Maximum Power Consumption           |      | TBC  |      | mW   |
 
 ## Functional Overview
+
 ### Board Topology 
+
 #### Top
+
 ![Board topology Top](assets/topologyTop.png)
 
 | **Ref.** | **Description**                 | **Ref.** | **Description**                  |
@@ -102,6 +112,7 @@ As all Nano form factor boards, Nano 33 BLE does not have a battery charger but 
 | DL1      | Led L                           | DL2      | Led Power                        |
 
 #### Bottom
+
 ![Board topology bottom](assets/topologyBot.png)
 
 | **Ref.** | **Description** | **Ref.** | **Description** |
@@ -110,11 +121,13 @@ As all Nano form factor boards, Nano 33 BLE does not have a battery charger but 
 | SJ3      | D8 Jumper       | SJ4      | 3v3 Jumper     |
 
 ### Processor 
+
 The Main Processor is a Arm® Cortex®-M4F running at up to 64MHz. Most of its pins are connected to the external headers, however some are reserved for internal communication with the wireless module and the on-board internal I<sup>2</sup>C peripherals (IMU and Crypto).
 
 **NOTE**: As opposed to other Arduino Nano boards, pins A4 and A5 have an internal pull up and default to be used as an I<sup>2</sup>C Bus so usage as analog inputs is not recommended.
 
 ### Power Tree
+
 The board can be powered via USB connector, V<sub>IN</sub> or V<sub>USB</sub> pins on headers. 
 
 ![Power tree](assets/powerTree.svg)
@@ -122,30 +135,39 @@ The board can be powered via USB connector, V<sub>IN</sub> or V<sub>USB</sub> pi
 **NOTE:** Since V<sub>USB</sub> feeds V<sub>IN</sub> via a Schottky diode and a DC-DC regulator specified minimum input voltage is 4.5V the minimum supply voltage from USB has to be increased to a voltage in the range between 4.8V to 4.96V depending on the current being drawn.
 
 ## Board Operation 
+
 ### Getting Started - IDE
+
 If you want to program your Nano 33 BLE while offline you need to install the Arduino Desktop IDE [1] To connect the Nano 33 BLE to your computer, you’ll need a Micro-B USB cable. This also provides power to the board, as indicated by the LED.
 
 ### Getting Started - Arduino Cloud Editor
+
 All Arduino boards, including this one, work out-of-the-box on the Arduino Cloud Editor [2], by just installing a simple plugin.
 
 The Arduino Cloud Editor is hosted online, therefore it will always be up-to-date with the latest features and support for all boards. Follow **[3]** to start coding on the browser and upload your sketches onto your board.
 
 ### Getting Started - Arduino Cloud
+
 All Arduino IoT enabled products are supported on Arduino Cloud which allows you to Log, graph and analyze sensor data, trigger events, and automate your home or business.
 
 ### Sample Sketches
+
 Sample sketches for the Nano 33 BLE can be found either in the “Examples” menu in the Arduino IDE or in Arduino Docs [4].
 
 ### Online Resources
+
 Now that you have gone through the basics of what you can do with the board you can explore the endless possibilities it provides by checking exciting projects on Arduino Project Hub **[5]**, the Arduino Library Reference **[6]** and the online store **[7]** where you will be able to complement your board with sensors, actuators and more
 
 ### Board Recover 
+
 All Arduino boards have a built-in bootloader which allows flashing the board via USB. In case a sketch locks up the processor and the board is not reachable anymore via USB it is possible to enter bootloader mode by double-tapping the reset button right after power up.
 
 ## Connector Pinouts
+
 ![Pinout](assets/pinout.png)
 
 ### USB
+
 | Pin  | **Function** | **Type**     | **Description**                                              |
 | ---- | ------------ | ------------ | ------------------------------------------------------------ |
 | 1    | VUSB         | Power        | Power Supply Input. If board is powered via VUSB from header this is an Output **(1)** |
@@ -155,6 +177,7 @@ All Arduino boards have a built-in bootloader which allows flashing the board vi
 | 5    | GND          | Power        | Power Ground                                                 |
 
 ### Headers
+
 The board exposes two 15 pin connectors which can either be assembled with pin headers or soldered through castellated vias. 
 
 | Pin  | **Function** | **Type**     | **Description**                                              |
@@ -191,6 +214,7 @@ The board exposes two 15 pin connectors which can either be assembled with pin h
 | 30   | D12/MISO     | Digital      | SPI MISO; can be used as GPIO                                |
 
 ### Debug
+
 On the bottom side of the board, under the communication module, debug signals are arranged as 3x2 test pads with 100 mil pitch with pin 4 removed. Pin 1 is depicted in Figure 3 – Connector Positions
 
 | Pin  | **Function** | **Type**   | **Description**                                              |
@@ -203,39 +227,21 @@ On the bottom side of the board, under the communication module, debug signals a
 | 1    | +3V3         | Power Out  | Internally generated power output to be used as voltage reference |
 
 ## Mechanical Information
+
 ### Board Outline and Mounting Holes
+
 The board measures are mixed between metric and imperial. Imperial measures are used to maintain 100 mil pitch grid between pin rows to allow them to fit a breadboard whereas board length is Metric
 
 ![Board layout](assets/mechanical.png)
 
 ## Certifications
-### Declaration of Conformity CE DoC (EU)
-We declare under our sole responsibility that the products above are in conformity with the essential requirements of the following EU Directives and therefore qualify for free movement within markets comprising the European Union (EU) and European Economic Area (EEA). 
-
-### Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
-Arduino boards are in compliance with RoHS 2 Directive 2011/65/EU of the European Parliament and RoHS 3 Directive 2015/863/EU of the Council of 4 June 2015 on the restriction of the use of certain hazardous substances in electrical and electronic equipment. 
-
-| Substance                              | **Maximum limit (ppm)** |
-| -------------------------------------- | ----------------------- |
-| Lead (Pb)                              | 1000                    |
-| Cadmium (Cd)                           | 100                     |
-| Mercury (Hg)                           | 1000                    |
-| Hexavalent Chromium (Cr6+)             | 1000                    |
-| Poly Brominated Biphenyls (PBB)        | 1000                    |
-| Poly Brominated Diphenyl ethers (PBDE) | 1000                    |
-| Bis(2-Ethylhexyl} phthalate (DEHP)     | 1000                    |
-| Benzyl butyl phthalate (BBP)           | 1000                    |
-| Dibutyl phthalate (DBP)                | 1000                    |
-| Diisobutyl phthalate (DIBP)            | 1000                    |
-
-Exemptions : No exemptions are claimed. 
-
-Arduino Boards are fully compliant with the related requirements of European Union Regulation (EC) 1907 /2006 concerning the Registration, Evaluation, Authorization and Restriction of Chemicals (REACH). We declare none of the SVHCs (https://echa.europa.eu/web/guest/candidate-list-table), the Candidate List of Substances of Very High Concern for authorization currently released by ECHA, is present in all products (and also package) in quantities totaling in a concentration equal or above 0.1%. To the best of our knowledge, we also declare that our products do not contain any of the substances listed on the "Authorization List" (Annex XIV of the REACH regulations) and Substances of Very High Concern (SVHC) in any significant amounts as specified by the Annex XVII of Candidate list published by ECHA (European Chemical Agency) 1907 /2006/EC.
 
 ### Conflict Minerals Declaration 
+
 As a global supplier of electronic and electrical components, Arduino is aware of our obligations with regards to laws and regulations regarding Conflict Minerals, specifically the Dodd-Frank Wall Street Reform and Consumer Protection Act, Section 1502. Arduino does not directly source or process conflict minerals such as Tin, Tantalum, Tungsten, or Gold. Conflict minerals are contained in our products in the form of solder, or as a component in metal alloys. As part of our reasonable due diligence Arduino has contacted component suppliers within our supply chain to verify their continued compliance with the regulations. Based on the information received thus far we declare that our products contain Conflict Minerals sourced from conflict-free areas. 
 
 ## FCC Caution
+
 Any Changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate the equipment.
 
 This device complies with part 15 of the FCC Rules. Operation is subject to the following two conditions: 
@@ -283,11 +289,13 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 863-870Mhz      | 5.47 dBm                   |
 
 ## Company Information
+
 | Company name    | Arduino S.r.l                           |
 | --------------- | --------------------------------------- |
 | Company Address | Via Andrea Appiani 25 20900 MONZA Italy |
 
 ## Reference Documentation
+
 | Reference                              | **Link**                                                     |
 | -------------------------------------- | ------------------------------------------------------------ |
 | Arduino IDE (Desktop)                  | https://www.arduino.cc/en/software                           |
@@ -307,7 +315,7 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | LSM6DSL Library                        | https://github.com/stm32duino/LSM6DSL                        |
 
 
-## Revision History
+## Change Log
 
 | Date       | **Revision** | **Changes**                           |
 | ---------- | ------------ | ------------------------------------- |
@@ -315,3 +323,4 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 | 03/08/2022 | 2            | Reference documentation links updates |
 | 25/04/2024 | 3            | Updated link to new Cloud Editor      |
 | 20/10/2026 |       4      | Added note for Intended Use |
+| 10/12/2026 |       5      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|

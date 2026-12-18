@@ -24,6 +24,7 @@ Arduino Hardware Products are primarily intended for development and prototyping
 Visit [docs.arduino.cc/tutorials/security/intended-use-and-security-model/](https://docs.arduino.cc/tutorials/security/intended-use-and-security-model/) for the complete Arduino Hardware Products: Intended use and Security model.
 
 # CONTENTS
+
 ## Application Examples
 
 <p style="text-align: justify;">The Arduino Matter Discovery Bundle is designed for rapid prototyping of Matter-compatible smart home devices. With built-in Thread connectivity and seamless integration with major smart home ecosystems, this bundle enables developers to create interoperable IoT solutions quickly.</p>
@@ -384,7 +385,7 @@ The table below summarizes the dimensions of each component included in the kit:
 |    12   |           Arduino Library Reference           | https://docs.arduino.cc/language-reference/                      |
 |    13   |     Silicon Labs Matter Developer Journey     | https://www.silabs.com/support/training/matter-developer-journey |
 
-## Document Revision History
+## Change Log
 
 |  **Date**  | **Revision** |       **Changes**      |
 |:----------:|:------------:|:----------------------:|

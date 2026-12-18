@@ -1,6 +1,6 @@
 ---
 title: Nano 33 BLE Rev2
-url_shop: https://store.arduino.cc/products/nano-33-ble-rev2
+# url_shop: https://store.arduino.cc/products/nano-33-ble-rev2
 primary_button_url: /software/ide-v2/tutorials/ide-v2-board-manager#mbed-os-nano
 primary_button_title: Get Started
 core: arduino:mbed_nano

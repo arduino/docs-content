@@ -97,7 +97,9 @@ Inspirations and examples can only be viewed in Arduino App Lab when connected t
 | Edge Dictation Assistant | A simple dictation assistant that converts your speech to text and displays it on a UI. | [GitHub](https://github.com/arduino/app-bricks-examples/tree/main/inspirational/platform_ventunoq/edge-dictation-assistant) |
 | Edge Speech Assistant | A text-to-speech assistant that converts text input into spoken audio. | [GitHub](https://github.com/arduino/app-bricks-examples/tree/main/inspirational/platform_ventunoq/edge-speech-assistant) |
 | Face Detector on Camera | This example showcases face detection within a live feed from a camera. | [GitHub](https://github.com/arduino/app-bricks-examples/tree/main/inspirational/platform_ventunoq/video-face-detection) |
+| Feed the Mascot | Bring objects into the feed zone to make the mascot grow | [GitHub](https://github.com/arduino/app-bricks-examples/tree/main/inspirational/platform_ventunoq/feed-the-mascot) |
 | Gesture Booth | Detects gesture and provide feedback to the user. | [GitHub](https://github.com/arduino/app-bricks-examples/tree/main/inspirational/platform_ventunoq/gesture-booth) |
+| People Counter | Count the people who walk past the camera. Each person in view is counted once, and the counter also shows how many there are right now. | [GitHub](https://github.com/arduino/app-bricks-examples/tree/main/inspirational/platform_ventunoq/people-counter) |
 | Pose Detection | Match all the poses in front of the camera to win the game | [GitHub](https://github.com/arduino/app-bricks-examples/tree/main/inspirational/platform_ventunoq/pose-detection) |
 | Smart Mirror | Control a smart mirror with a web interface | [GitHub](https://github.com/arduino/app-bricks-examples/tree/main/inspirational/platform_ventunoq/smart-mirror) |
 

@@ -15,7 +15,7 @@ A command-line tool used to access the board's Linux shell over a USB connection
 
 ## Agent Mode
 
-The AI coding agent built into App Lab. The agent can edit App files, manage Bricks and AI models, run Apps, and read their logs, asking for your approval before any change. It runs on your computer with **Claude Code** or **OpenCode**. **Agent mode** also refers to the full-screen view of the agent, opened from the status bar. See [Agent Mode](../../integrations/agent-mode/).
+The AI coding agent built into App Lab. The agent can edit App files, manage Bricks and AI models, run Apps, and read their logs, asking for your approval before any change. It runs on your computer with **Claude Code**, **OpenCode**, or **Codex**. **Agent mode** also refers to the full-screen view of the agent, opened from the status bar. See [Agent Mode](../../integrations/agent-mode/).
 
 ## Agent Panel
 
@@ -27,7 +27,7 @@ The simulation of human intelligence by machines. In App Lab, AI models typicall
 
 ## AI Model
 
-The trained file that an AI Brick uses to make predictions, such as an object detector or a language model. Models are downloaded to the board and selected per Brick in the **AI Models** tab. See [AI Models](../../integrations/models/).
+The trained file that an AI Brick uses to make predictions, such as an object detector or a language model. Models are downloaded to the board and selected per Brick in the **AI models** tab. See [AI Models](../../integrations/models/).
 
 ## API (Application Programming Interface)
 
@@ -103,7 +103,7 @@ A low-level boot mode used when flashing a new Linux image. You enter it by shor
 
 ## Edge Impulse
 
-A platform for training custom machine learning models. App Lab integrates with Edge Impulse Studio so you can train models for vision, audio, and sensor Bricks. See [Custom AI Models](../../integrations/ai-models/).
+A platform for training custom machine learning models. App Lab integrates with Edge Impulse Studio so you can train models for vision, audio, and sensor Bricks. See [Train Models on Edge Impulse](../../integrations/models/#train-models-on-edge-impulse).
 
 ## Examples
 

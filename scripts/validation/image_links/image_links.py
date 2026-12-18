@@ -367,8 +367,11 @@ def main(argv=None):
                     has_errors = True
             if ledger_changed and isinstance(ledger, dict):
                 import json
+                meta_keys = sorted(k for k in ledger if k.startswith('_'))
+                img_keys = sorted(k for k in ledger if not k.startswith('_'))
+                ordered = {k: ledger[k] for k in meta_keys + img_keys}
                 with open(ledger_path, 'w', encoding='utf-8') as lf:
-                    json.dump(dict(sorted(ledger.items())), lf, indent=2)
+                    json.dump(ordered, lf, indent=2)
                     lf.write('\n')
         else:
             print("No unlinked images to remove.")
