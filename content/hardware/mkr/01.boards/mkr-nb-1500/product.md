@@ -1,6 +1,6 @@
 ---
 title: MKR NB 1500
-url_shop: https://store.arduino.cc/arduino-mkr-nb-1500
+# url_shop: https://store.arduino.cc/arduino-mkr-nb-1500
 url_guide: /software/ide-v2/tutorials/ide-v2-board-manager#samd
 primary_button_url: /software/ide-v2/tutorials/ide-v2-board-manager#samd
 primary_button_title: Get Started

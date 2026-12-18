@@ -1,6 +1,6 @@
 ---
 title: Nano Motor Carrier
-url_shop: https://store.arduino.cc/nano-motor-carrier
+# url_shop: https://store.arduino.cc/nano-motor-carrier
 forumCategorySlug: '/hardware/12'
 sku: [ABX00041]
 useCases: [prototyping, robotics]
