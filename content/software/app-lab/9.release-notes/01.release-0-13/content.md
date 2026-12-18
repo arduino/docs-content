@@ -10,7 +10,7 @@ author: Arduino Team
 
 This page contains release notes for Arduino App Lab. Download the latest version from the [Arduino Software page](https://www.arduino.cc/en/software/#app-lab-section).
 
-## Release 0.13.0 [2026.12.15]
+## Release 0.13.0 [2026.12.17]
 
 This release adds **Reload** for running Apps, **Codex** in Agent Mode, **Search in files**, a redesigned Editor sidebar with **Community** Bricks from the **Arduino Brick Registry** and version management, a revamped **AI models** table, automatic board disconnect handling, smart App reloads and signed Arduino Brick Registry support in Arduino App CLI 0.15, four new AI Bricks, and 19 new AI models.
 
