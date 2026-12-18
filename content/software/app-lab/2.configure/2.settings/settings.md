@@ -118,7 +118,13 @@ This section details the Linux image installed on the board.
 - **Linux distribution**: The active Linux distribution and version.
 - **Kernel version**: The active Linux kernel version.
 - **Release date**: The release date of the installed OS image.
-- **Install another OS version (flash)**: Select **Flash board** to reinstall the current image or install another compatible operating system image. On the UNO Q, you can keep your personal data or perform a complete wipe. On the VENTUNO Q, flashing erases all personal data, so back it up first. See [Flash a Linux Image](../flash/).
+- **Install another OS version (flash)**: Select **Flash board** to reinstall the current image or install another compatible operating system image. 
+
+<Alert type="warning">
+
+On the UNO Q, you can keep your personal data or perform a complete wipe. On the VENTUNO Q, flashing erases all personal data, so back it up first. See [Flash a Linux Image](../flash/).
+
+</Alert>
 
 ![Screenshot of the Operating system section in the Arduino App Lab settings, highlighting the Flash board button.](../../assets/playwright/settings/settings-flash-board-hl.png)
 
