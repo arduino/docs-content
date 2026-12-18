@@ -1,6 +1,6 @@
 ---
 title: MKR IoT Carrier
-url_shop: https://store.arduino.cc/mkr-iot-carrier
+# url_shop: https://store.arduino.cc/mkr-iot-carrier
 url_guide: https://opla.arduino.cc/
 primary_button_url: https://opla.arduino.cc/
 primary_button_title: Get Started
