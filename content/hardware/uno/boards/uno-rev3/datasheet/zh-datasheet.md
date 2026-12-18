@@ -93,9 +93,12 @@ UNO 电路板是 Arduino 的旗舰产品。无论您是初次接触电路板产�
 
 | 符号  | 描述                              | 最小值  | 典型值  | 最大值  | 单位 |
 | ------- | ---------------------------------------- | ---- | ---- | ---- | ---- |
-| VINMax  | 来自 VIN 焊盘的最大输入电压       | 6    | -    | 20   | V    |
-| VUSBMax | 来自 USB 连接器的最大输入电压 |      | -    | 5.5  | V    |
-| PMax    | 最大功耗                | -    | -    | xx   | mA   |
+| V<sub>USB</sub> | USB 连接器电压（推荐） |        | -      | 5.5    | V    |
+| V<sub>IN</sub>  | 直流圆柱插孔电压范围   | 7      | -      | 12     | V    |
+|  | 工作温度 | -40 | - | 85 | °C |
+
+>[!注]
+>在极端温度下，EEPROM、稳压器和晶体振荡器可能无法按预期工作。
 
 ## 功能概述
 
@@ -248,7 +251,7 @@ Lors de l’ installation et de l’ exploitation de ce dispositif, la distance 
 **Important:** The operating temperature of the EUT can’t exceed 85℃ and shouldn’t be lower than -40℃.
 
 Hereby, Arduino S.r.l. declares that this product is in compliance with essential requirements and other relevant provisions of Directive 2014/53/EU. This product is allowed to be used in all EU member states. 
- 
+
 ## Company Information
 
 | Company name    | Arduino S.r.l                           |
@@ -269,10 +272,11 @@ Hereby, Arduino S.r.l. declares that this product is in compliance with essentia
 
 ## Change Log
 
-| Date       | **Revision** | **Changes**                      |
-| ---------- | ------------ | -------------------------------- |
-| 06/2021    | 1            | Datasheet release                |
-| 26/07/2023 | 2            | General Update                   |
-| 25/04/2024 | 3            | Updated link to new Cloud Editor |
+| Date       | **Revision** | **Changes**                                       |
+| ---------- | ------------ | ------------------------------------------------- |
+| 06/2021    | 1            | Datasheet release                                 |
+| 26/07/2023 | 2            | General Update                                    |
+| 25/04/2024 | 3            | Updated link to new Cloud Editor                  |
 | 20/10/2026 | 4            | Added note for Intended Use, and divided language |
-| 10/12/2026 |       5      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
+| 17/11/2026 | 5            | Recommended Power table updated                   |
+| 18/12/2026 |       6      | Removed general information on RoHS and REACH. Details available at docs.arduino.cc/certifications|
