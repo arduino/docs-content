@@ -118,7 +118,7 @@ This section details the Linux image installed on the board.
 - **Linux distribution**: The active Linux distribution and version.
 - **Kernel version**: The active Linux kernel version.
 - **Release date**: The release date of the installed OS image.
-- **Install another OS version (flash)**: Select **Flash board** to reinstall the current image or install another compatible operating system image. 
+- **Install another OS version (flash)**: Select **Flash board** to reinstall the current image or install another compatible operating system image.
 
 <Alert type="warning">
 
