@@ -44,10 +44,9 @@ Arduino 硬件产品主要用于开发和原型制作，但也可能支持生产
   * 最高12位DAC
   * 运算放大器 (OPAMP)
 * **电源**
+  * 通过USB-C®供电,电压为5V （推荐） 
   * RA4M1的工作电压为5V
-  * 建议输入电压(VIN)为6-24 V
   * 桶形插孔连接至VIN引脚（6-24 V）
-  * 通过USB-C®供电,电压为5V
 * **通信**
   * 1个UART（引脚D0、D1）
   * 1个SPI（引脚D10-D13，ICSP针座）
@@ -102,9 +101,9 @@ UNO R4 WiFi是第一代32位开发板的一部分, 之前基于8位AVR微控制�
 
 | 符号            | 描述                           | 最小值 | 典型值 | 最大值 | 单位 |
 | --------------- | ------------------------------ | ------ | ------ | ------ | ---- |
-| V<sub>IN</sub>  | VIN 引脚 / DC 插孔的输入电压 | 6      | 7.0    | 24     | V    |                | V<sub>IN</sub> | 从 VIN 焊盘/直流插孔输入的电压 | 7.0 | 24 | V |
-| V<sub>USB</sub> | USB 连接器的输入电压             | 4.8    | 5.0    | 5.5    | V    | T<sub>OP       |
-| T<sub>OP</sub>  | 工作温度                       | -40    | 25     | 85     | °C   | T<sub>OP</sub> | 操作温度       |
+| V<sub>USB</sub> | USB 连接器的输入电压  （推荐） | 4.8 | 5.0 | 5.5 | V |
+| V<sub>IN</sub>  | VIN 引脚 / DC 插孔的输入电压 | 6      | 7.0    | 24     | V    |
+| T<sub>OP</sub>  | 工作温度                       | -40    | 25     | 85     | °C   |
 
 **注：** V<sub>DD</sub> 控制逻辑电平，并连接到5V电源轨。V<sub>AREF</sub> 用于模拟逻辑。
 
@@ -503,3 +502,4 @@ Arduino S.r.l. 特此声明，本产品符合《2014/53/EU 指令》的基本要
 | 10/29/2025 | 8            | Mechanical drawing update            |
 | 20/10/2026 |       9      | Added note for Intended Use, and divided language |
 | 06/11/2026 |      10      | Removed SRRC sentence, and translated certifications |
+| 17/11/2026 | 11 | Recommended Power table updated |
