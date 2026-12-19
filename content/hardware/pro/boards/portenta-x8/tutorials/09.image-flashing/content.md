@@ -39,11 +39,10 @@ In this tutorial, you will learn the different methods to update your Portenta X
 
 ## Instructions
 
-It is recommended to periodically check if your Portenta X8 image version is up to date to ensure you have the latest security updates. Four methods are available for updating your Portenta X8:
+It is recommended to periodically check if your Portenta X8 image version is up to date to ensure you have the latest security updates. Three methods are available for updating your Portenta X8:
 
 * [Update for OS release V.399](#update-for-os-release-v399)
 * [Update through Arduino Linux Wizard experience](#update-through-arduino-linux-wizard-experience)
-* [Update through Portenta X8 Manager in your Arduino Cloud for Business account (available for all OS releases)](#update-with-portenta-x8-board-manager)
 * [Update using the `uuu` tool (compatible with custom images)](#update-using-uuu-tool)
 
 ## Check Portenta X8 OS Release
@@ -141,16 +140,6 @@ If your Portenta X8 is already running the latest image, you will see the follow
 If something goes wrong during the update, you can manually flash your Portenta X8 with the latest Linux image provided at [this link](https://github.com/arduino/lmp-manifest/releases).
 
 You can follow [this section](#update-using-uuu-tool) to learn to use the `uuu` tool and update your device manually with the latest OS Image version.
-
-## Update With Portenta X8 Board Manager
-
-If you have an **Arduino Cloud for Business** account with the Portenta X8 Manager, check if the target installed on your Portenta X8 is the latest one available in your FoundriesFactory.  
-
-![FoundriesFactory device overview](assets/web_board_manager_factory_device-overview.png "FoundriesFactory device overview")
-
-If your device is not up to date, you can update it using the FoundriesFactory **Waves** functionality. For detailed instructions, refer to [this tutorial](https://docs.arduino.cc/tutorials/portenta-x8/waves-fleet-managment).
-
-For more information about **Waves**, you can visit the official *Foundries* documentation at [this link](https://docs.foundries.io/latest/reference-manual/factory/fioctl/fioctl_waves.html?highlight=wave).
 
 ## Update Using `uuu` Flashing Tool
 

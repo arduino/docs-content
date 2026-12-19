@@ -235,7 +235,6 @@ The Arduino Linux Wizard, hosted on the Portenta X8, allows a user to leverage t
 - [Configure Portenta X8 Wi-Fi®](#wi-fi-configuration)
 - [Interact with the board through the embedded Python® Alpine Shell](#portenta-x8-with-python-alpine-shell)
 - [Provision your device to Arduino Cloud](#portenta-x8-with-arduino-cloud)
-- Manage the Linux distribution with the dedicated [Portenta X8 Board Manager](#portenta-x8-board-manager)
 - [Update the board's operating system](#portenta-x8-os-image-update)
 
 #### Portenta X8 with Python Alpine Shell
@@ -254,11 +253,10 @@ It is recommended that you check every now and then to see if your Portenta X8 i
 
 ***To review the image version history, refer to the [__Portenta X8 firmware release notes__](https://docs.arduino.cc/tutorials/portenta-x8/x8-firmware-release-notes/).***
 
-There are four ways to update your Portenta X8 are described:
+There are three ways to update your Portenta X8:
 
 * [Update for OS release V.399](https://docs.arduino.cc/tutorials/portenta-x8/image-flashing/#update-for-os-release-v399)
 * [Update through Arduino Linux Wizard experience](https://docs.arduino.cc/tutorials/portenta-x8/image-flashing/#update-through-arduino-linux-wizard-experience)
-* [Update through Portenta X8 Manager in your Arduino Cloud for Business account (available for all OS releases)](https://docs.arduino.cc/tutorials/portenta-x8/image-flashing/#update-with-portenta-x8-board-manager)
 * [Update using the `uuu` tool (compatible with custom images)](https://docs.arduino.cc/tutorials/portenta-x8/image-flashing/#update-using-uuu-tool)
 
 You can find more details in the dedicated tutorial here: [**How To Update Your Portenta X8**](https://docs.arduino.cc/tutorials/portenta-x8/image-flashing).
@@ -364,78 +362,6 @@ Now, you can navigate to your dashboard [here](https://create.arduino.cc/iot/das
 ***If you face any issues during the provisioning of your Portenta X8, feel free to repeat the procedure above.***
 
 ***If you would like to customize your Portenta X8 Things/Dashboards with your custom data, check [this section](#working-with-arduino-cloud) of the user manual.***
-
-## Portenta X8 Board Manager
-
-***__Note:__ This is an optional step that enables the possibility of performing remote over-the-air updates on your Portenta X8 OS and applications. The Portenta X8 Board Manager is a paid add-on available to Arduino Cloud for Business plans (Team and Enterprise). For pricing details and to get access, please contact our PRO support team using this [form](https://www.arduino.cc/pro/contact-us/).***
-
-Now, you can start connecting your Portenta X8 to the Portenta X8 Board Manager. You need an Arduino Cloud for your business account to leverage this feature.
-
-Check the Arduino Cloud for business plan with Portenta X8 Manager [here](https://cloud.arduino.cc/plans#business) and create your Arduino Cloud account in a couple of steps (see the dedicated documentation at [this link](https://docs.arduino.cc/arduino-cloud/)).
-
-Once access has been granted, log into your Arduino Cloud for Business account [here](https://cloud.arduino.cc/home/) and click on **Portenta X8 Board Manager**. The feature is located within the **Integrations** section of the Cloud.
-
-![Arduino Cloud homepage with Portenta X8 Manager](assets/web_board_manager_cloud_integration.png "Arduino Cloud homepage with Portenta X8 Manager")
-
-At this point, you will be asked to create a new account on [Foundries.io](https://foundries.io/) platform. It is recommended to register with the same email address you are currently using in your Arduino Cloud for business account.
-
-![Foundries.io login](assets/web_board_manager_foundries_login.png "Foundries.io login")
-
-Add all your credentials and click on **Sign up**.
-
-![Foundries.io sign up](assets/web_board_manager_signup.png "Foundries.io sign up")
-
-So, let's create your brand new FoundriesFactory. Select **Arduino Portenta X8**, define a **Factory name** for your Factory, and then click on **Create Factory**.
-
-![FoundriesFactory name](assets/web_board_manager_factory_name.png "FoundriesFactory name")
-
-Your FoundriesFactory is correctly set up. As you can see, the Factory does not have any device connected to it.
-
-![FoundriesFactory homepage with no devices](assets/web_board_manager_factory_overview.png "FoundriesFactory homepage with no devices")
-
-To provision your Portenta X8, go back to your Arduino Linux Wizard webpage and click on the **Portenta X8 Manager** button.
-
-![Arduino Linux Wizard Portenta X8 Manager](assets/OOTB_homepage_portenta_x8_manager.png "Arduino Linux Wizard Portenta X8 Manager")
-
-Enter the Factory name you have just registered, in this case, *user-test*, and assign a Board Name to your Portenta X8. This Board Name will be used to correctly identify your Portenta X8 in your FoundriesFactory. You can now click on **REGISTER**.
-
-![Arduino Linux Wizard Factory and device registration](assets/OOTB_board_manager_factory_registration.png "Arduino Linux Wizard Factory and device registration")
-
-To complete the registration of the Board with the FoundriesFactory, copy the code that appeared in your Arduino Linux Wizard.
-
-![Arduino Linux Wizard Factory code challenge](assets/OOTB_board_manager_factory_challenge.png "Arduino Linux Wizard Factory code challenge")
-
-Click on **COMPLETE REGISTRATION** to be re-directed to the *Foundries.io* activation page.
-
-Paste your token in the text box and press **Next**.
-
-***The token code is valid for __15 minutes__. If you do not use it in this time span, you will have to repeat all the above registration steps in your Arduino Linux Wizard to generate a new code.***
-
-![FoundriesFactory pasted token](assets/web_board_manager_factory_challenge.png "FoundriesFactory pasted token")
-
-Confirm the addition of your Portenta X8 by pressing **Connect**.
-
-![FoundriesFactory device confirmation](assets/web_board_manager_factory_challange_connect.png "FoundriesFactory device confirmation")
-
-Go to your FoundriesFactory by clicking on **Factories Page**.
-
-![FoundriesFactory device registration completed](assets/web_board_manager_factory_challenge_approved.png "FoundriesFactory device registration completed")
-
-Now you will see the number of devices associated with your FoundriesFactory to be equal to 1.
-
-![FoundriesFactory with 1 device](assets/web_board_manager_factory_device.png "FoundriesFactory with 1 device")
-
-Your Portenta X8 is correctly provisioned into your FoundriesFactory.
-
-To verify your device status, click on your FoundriesFactory, go to the **Devices** section, and check its target update and the installed containers Apps.
-
-![FoundriesFactory device overview](assets/web_board_manager_factory_device-overview.png "FoundriesFactory device overview")
-
-You can also check within the Arduino Linux Wizard home screen for factory registration if it was successfully registered.
-
-![Arduino Linux Wizard Factory registration confirmation](assets/OOTB_board_manager_factory_confirm.png "Arduino Linux Wizard Factory registration confirmation")
-
-***If you want to learn more about Portenta X8 Manager features, check the dedicated section of this user manual called [Working with Portenta X8 Board Manager](#working-with-portenta-x8-board-manager).***
 
 ## Working with Linux
 
@@ -785,14 +711,12 @@ docker compose up --detach
 
 And you are ready to go! Your Portenta X8 Dashboards and Things can be customized using the same process multiple times.
 
-***If you are using the Portenta X8 Manager, go to [this documentation](https://docs.foundries.io/latest/tutorials/getting-started-with-docker/getting-started-with-docker.html) to learn how to upload the newly created container in your FoundriesFactory.***
-
 #### In-Depth Docker Container Management On Portenta X8
 
 We created dedicated tutorials covering this topic. Go check them out:
 
 * [Managing Containers with Docker on Portenta X8](https://docs.arduino.cc/tutorials/portenta-x8/docker-container)
-* [Deploy a Custom Container with Portenta X8 Manager](https://docs.arduino.cc/tutorials/portenta-x8/custom-container)
+* [Deploy a Custom Container on Portenta X8](https://docs.arduino.cc/tutorials/portenta-x8/custom-container)
 * [Running Wordpress & Database Containers on Portenta X8](https://docs.arduino.cc/tutorials/portenta-x8/wordpress-webserver)
 
 ### Output Video Content On A Screen
@@ -935,85 +859,6 @@ Build Arduino sketches for real-time tasks like sensor communication and Fieldbu
 For example, the [Data Exchange Between Python® on Linux and an Arduino Sketch](https://docs.arduino.cc/tutorials/portenta-x8/python-arduino-data-exchange) tutorial will help you understand how to exchange sensor data between the Python® container embedded on Portenta X8 and an Arduino sketch.
 
 If you are a more advanced user, you can check [Multi-Protocol Gateway With Portenta X8 & Max Carrier](https://docs.arduino.cc/tutorials/portenta-x8/multi-protocol-gateway) tutorial on developing your multi-protocol gateway. It aims to receive data from a sensor with the Arduino layer via MQTT protocol, take advantage of RPC to establish communication between Arduino and Linux, and then send the acquired data to *The Things Network* via *LoRa®-based network* managed by the Linux layer.
-
-## Working With Portenta X8 Board Manager
-
-The Portenta X8 Board Manager helps you keep your Portenta X8 Linux image and containers up to date, even remotely, using Over-The-Air (OTA) updates via wireless connectivity.
-
-The Portenta X8 Board Manager is a paid add-on available to Arduino Cloud for Business plans (Team and Enterprise). For pricing details and to get access, please contact our Sales team using this [form](https://www.arduino.cc/pro/contact-us/).
-
-***__Using the Portenta X8 Board Manager is optional and not required for the Portenta X8 to function.__ It leverages Foundries.io's infrastructure to enable features like secure Over-The-Air (OTA) updates for the Portenta X8 OS and applications. __While it simplifies development and management processes, it is not a mandatory component__.***
-
-**For more information on configuration and environment exploration, please refer to the [Portenta X8 Board Manager](#portenta-x8-board-manager) section at the beginning of the user manual.**
-
-### Device And Fleet Management With Portenta X8 Board Manager
-
-Verify that your Portenta X8 is correctly added to your FoundriesFactory by checking if it is listed among the available devices under the **Devices** section.
-
-![FoundriesFactory device overview](assets/web_board_manager_factory_device-overview.png "FoundriesFactory device overview")
-
-If you want to check if your Portenta X8 is updated according to the latest available Target (i.e., update), you can check the bulb's color under the status column. There are three main color options:
-
-| **Bulb color** | **Meaning**                    |
-|----------------|--------------------------------|
-| Green          | Device online and updated      |
-| Yellow         | Device online and not updated  |
-| Red            | Device offline and not updated |
-
-In this case, the Portenta X8 is connected to the network (and to the FoundriesFactory) but has not been updated.
-
-You can see the Target uploaded on your device under the Target column, i.e., *portenta-x8-lmp-569*, and get additional information about what is included in this specific Target by clicking on it.
-
-![FoundriesFactory device target specs](assets/web_board_manager_factory_device_specs.png "FoundriesFactory device target specs")
-
-The above window also shows you all the container apps you have installed on your device, and you can start using them.
-
-If you scroll down in the same window, you can also look at the update history of that specific device.
-
-![FoundriesFactory device update history](assets/web_board_manager_factory_update_history.png "FoundriesFactory update history")
-
-You can now compare the Target uploaded on your Portenta X8 with the Target available in the **Targets** section and decide whether to update your device.
-
-![FoundriesFactory target overview](assets/web_board_manager_factory_target.png "FoundriesFactory target overview")
-
-***Learn how to update your Portenta X8 with your FoundriesFactory by checking the [dedicated section](#portenta-x8-os-image-update) of this user manual.***
-
-This **Target** page contains the Linux images built each time something is committed in the repositories available under the **Source** section. In this section, you can find the four repositories that are used to customize the images:
-
-* **ci-scripts.git:** Scripts that define the platform and container build jobs on the FoundriesFactory system.
-* **containers.git:** This is where containers and docker-compose apps are defined. It allows you to define which containers to build/deploy and how to orchestrate them on the platform.
-* **lmp-manifest.git:** The repo manifest for the platform build. It defines which layer versions are included in the platform image. This includes [**meta-partner-arduino**](https://github.com/arduino/meta-partner-arduino/), the layer containing Arduino-specific customizations (machine definition, device drivers, etc.).
-* **meta-subscriber-overrides.git:** *OE* layer that defines what is included in your FoundriesFactory image. You can add board-specific customizations and overrides or add and remove packages provided in the default Linux microPlatform.
-
-Committing to **lmp-manifest.git** or **meta-subscriber-overrides.git** repositories will create a platform Target, i.e. base Linux platform image. On the other hand, committing to **containers.git** will create a container Target, including all the containers and docker-compose apps you would like to upload on your Portenta X8.
-
-Both these Targets will generate the artifacts specified in the **ci-scripts.git**, which includes all the required files to program the Target in case of platform build.  
-
-### RBAC With Portenta X8 Board Manager
-
-You do not have to be the only one in your organization with permission to update your Portenta X8 devices. The FoundriesFactory integrates a Role-Based-Access-Control functionality (RBAC) to allow users to add multiple teams with multiple members each.
-
-You can start defining a new team by clicking the **Teams** section.
-
-![FoundriesFactory Teams](assets/web_board_manager_team.png "FoundriesFactory Teams")
-
-The level of access and specific permissions are defined by the team’s role in the FoundriesFactory. As you can notice from the image below, multiple roles and permissions are available.
-
-![FoundriesFactory Team roles and permissions](assets/web_board_manager_factory_team_roles.png "FoundriesFactory Team roles and permissions")
-
-Once you created the team, you can go to the **Members** section of your FoundriesFactory to invite new members to the team.
-
-![FoundriesFactory new member](assets/web_board_manager_factory_member.png "FoundriesFactory new member")
-
-You can type the email addresses of your teammates, and they will receive an automatic email with the invitation to join the corresponding team in your FoundriesFactory.
-
-### FoundriesFactory FIOCTL
-
-The FoundriesFactory includes a command line tool called [FIOCTL](https://docs.foundries.io/latest/getting-started/install-fioctl/index.html), which allows you to manage your Portenta X8 through your CLI.
-
-With this tool, you can easily upload containers to a board linked to your FoundriesFactory just by stating the FoundriesFactory name, the board name, and the app you would like to upload.
-
-***Learn how to use this tool by checking the dedicated tutorial at [this link](https://docs.arduino.cc/tutorials/portenta-x8/custom-container) or the corresponding [Foundries documentation](https://docs.foundries.io/latest/getting-started/install-fioctl/index.html).***
 
 ## Pins
 

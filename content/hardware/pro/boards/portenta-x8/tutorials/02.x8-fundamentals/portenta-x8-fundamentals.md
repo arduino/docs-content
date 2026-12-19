@@ -1,9 +1,8 @@
 ---
 title: '02. Portenta X8 Fundamentals'
-
 difficulty: beginner
 tags: [Linux, containers, factories, foundries]
-description: 'Learn about the fundamentals of the Portenta X8 and how to use the Portenta X8 Manager.'
+description: 'Learn about the fundamentals of the Portenta X8, including its Linux environment, containers, and Arduino integration.'
 author: Benjamin Dannegård
 hardware:
   - hardware/04.pro/board/portenta-x8
@@ -168,15 +167,13 @@ Containers go through various states during their lifecycle, including **Created
 
 Docker's isolation model means that containers run independently of each other, providing additional security and minimizing the risk of cross-container issues. This portability ensures that once a container is created, it can be moved and run on any environment without reconfiguring the application, streamlining the deployment process.
 
-### Portenta X8 Manager
+### Foundries.io
 
-With Arduino Cloud's integration with **Foundries.io** via the **Portenta X8 Manager**, you can create a **Foundries.io Factory** to manage Portenta X8 devices and containers as an optional feature. A *Factory* helps manage, organize, and update devices while simplifying container deployment and team management.
+With **Foundries.io**, you can create a **Foundries.io Factory** to manage Portenta X8 devices and containers as an optional feature. A *Factory* helps manage, organize, and update devices while simplifying container deployment and team management.
 
 ![Factory page](assets/factory-page.png "Factory page")
 
-***__Using Foundries.io and its features, including the Portenta X8 Manager, is optional and not required for the Portenta X8 to function.__ It is an enhancement option designed to simplify development, provide secure over-the-air updates, and add additional management capabilities.***
-
-***For more information on configuration and environment exploration, please refer to the [Portenta X8 Board Manager](https://docs.arduino.cc/tutorials/portenta-x8/user-manual/#portenta-x8-board-manager) section of the [Portenta X8 User Manual](https://docs.arduino.cc/tutorials/portenta-x8/user-manual/).***
+***__Using Foundries.io and its features is optional and not required for the Portenta X8 to function.__ It is an enhancement option designed to simplify development, provide secure over-the-air updates, and add additional management capabilities.***
 
 #### Benefits of Foundries.io
 
