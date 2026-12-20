@@ -115,8 +115,8 @@ Using this connection it's possible to use Nicla as a shield for MKR or Nicla as
 | J2-5 | LPIO3 | RESET   | Low Power IO                    |
 | J2-4 | LPIO2 | D14/TX  | Low Power IO/UART               |
 | J2-3 | LPIO1 | D13/RX  | Low Power IO/UART               |
-| J2-2 | SCL   | D12/SDA | GPIO/I2C SDA, shared with ESLOV |
-| J2-1 | SDA   | D11/SDA | GPIO/I2C SCL, shared with ESLOV |
+| J2-2 | SCL   | D12/SCL | GPIO/I2C SCL, shared with ESLOV |
+| J2-1 | SDA   | D11/SDA | GPIO/I2C SDA, shared with ESLOV |
 
 | Pin  | Name | MKR pin | Description                                                |
 | ---- | ---- | ------- | ---------------------------------------------------------- |
