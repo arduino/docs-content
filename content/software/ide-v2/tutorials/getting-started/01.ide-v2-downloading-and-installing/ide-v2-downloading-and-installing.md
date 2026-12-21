@@ -125,9 +125,12 @@ Starting with Ubuntu 24.04, only applications with an AppArmor profile can creat
 
 </Alert>
 
-To enable the Arduino IDE to access the serial port and upload code to your board, the following rule can be added to `/etc/udev/rules.d/99-arduino.rules`. 
+To enable the Arduino IDE to access the serial port and upload code to your board, the following rules can be added to `/etc/udev/rules.d/99-arduino.rules`.
 ```
 SUBSYSTEMS=="usb", ATTRS{idVendor}=="2341", GROUP="plugdev", MODE="0666"
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="2a03", GROUP="plugdev", MODE="0666"
 ```
+
+Most Arduino boards use the USB vendor ID `2341`. Some older boards, such as UNO Rev3 units made by arduino.org, use `2a03`. If your board still can't be accessed, run `lsusb` with the board connected: the first part of its ID (for example `2a03` in `ID 2a03:0043`) is the vendor ID to use in the rule.
 
 ***Make sure you've run the `post_install.sh` script to set the correct udev rules. You can find full instructions and download links in our [Help Center article](https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux) on fixing udev rules.***
