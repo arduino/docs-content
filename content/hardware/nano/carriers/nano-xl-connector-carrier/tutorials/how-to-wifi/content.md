@@ -38,6 +38,7 @@ software:
 ### Software Requirements
 
 - [Arduino IDE 2.0+](https://www.arduino.cc/en/software)
+- [Arduino Cloud](https://cloud.arduino.cc/)
 
 ## Wi-Fi Module
 
@@ -64,7 +65,7 @@ To ensure stable communication, the ESP-01 module plugged into the carrier **mus
 
 The ESP8266 can be flashed with the required **AT Firmware** using the `SerialBridge` sketch available in the **WiFi** examples in the Arduino IDE.
 
-![SerialBridge example](assets/)
+![SerialBridge example](assets/serialbridge-ex.png)
 
 With the Nano XL Link and the ESP8266 mounted on the carrier, upload the sketch to the board and follow the steps below:
 
@@ -102,7 +103,7 @@ Before connecting to Arduino Cloud, verify that the Nano XL Link and the ESP-01 
 2. Upload the sketch to your board and open the **Serial Monitor**.
 3. If the setup is working correctly, the board will list all nearby Wi-Fi networks along with their signal strength (RSSI) and encryption type, as shown below:
 
-![Network scanning example](assets/wifi-scan-example.png)
+![Network scanning example output](assets/wifi-scan.png)
 
 Once the available networks appear in the Serial Monitor, you are ready to connect your board to Arduino Cloud. If you encounter any issues, refer to the [Troubleshooting](#troubleshooting) section.
 
