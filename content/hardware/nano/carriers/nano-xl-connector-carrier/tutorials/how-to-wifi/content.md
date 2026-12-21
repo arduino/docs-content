@@ -20,7 +20,14 @@ software:
 
 ## Overview
 
+In this tutorial, you will learn how to add wireless connectivity to the **Nano XL Link** using an **ESP8266 (ESP-01)** Wi-Fi module. You will flash the required AT firmware onto the module, verify network connectivity, and build a complete IoT application that reads temperature data from a **Modulino Thermo** sensor and streams it live to **Arduino Cloud** over MQTT.
+
 ### Goals
+
+- Flash the ESP-01 module with AT firmware v1.7.x+ using the `SerialBridge` sketch and `esptool`.
+- Verify Wi-Fi communication between the Nano XL Link and the ESP-01 module using the Zephyr `WiFi` library.
+- Configure a Manual Device, Thing, and live Dashboard in Arduino Cloud.
+- Stream real-time temperature readings from a Modulino Thermo sensor to Arduino Cloud over TLS/MQTT.
 
 ## Hardware and Software Requirements
 
@@ -118,6 +125,10 @@ Because the ESP-01 is configured as a custom Wi-Fi interface rather than a nativ
 Connect the **Modulino Thermo** to the **Qwiic (I2C)** connector on the Nano XL Link Connector Carrier using a standard Qwiic cable. Ensure the ESP-01 Wi-Fi module (flashed with AT firmware) is seated in the carrier's 2x4 Wi-Fi header.
 
 ![Nano XL Link Connector Carrier with ESP-01 and Modulino Thermo Wiring Diagram](assets/example-wiring.png)
+
+#### Powering the System
+
+Once your sketch is uploaded, the Nano XL Link Connector Carrier can be powered either through the **Nano XL Link's USB-C® port** (ideal for development and Serial Monitor debugging) or via the carrier's **7–24 VDC screw terminal block** for standalone and industrial deployments.
 
 ### Prerequisites
 
@@ -344,4 +355,20 @@ After uploading the sketch to the Nano XL Link, open the **Serial Monitor** at `
    * **Chart** (Graph) widget (plots temperature trends over time).
 
 ![Dashboard with Value and Chart Widgets](assets/dashboard.png)
+
+## Troubleshooting
+
+* **Wi-Fi network not found or fails to connect:** The ESP8266 (ESP-01) module only supports **2.4 GHz** Wi-Fi networks. Verify that your router has a 2.4 GHz band enabled and that your SSID and password are entered correctly.
+* **Serial Monitor prints `ESP-01 module not detected!`:** This usually indicates that the ESP-01 is not flashed with the required AT firmware (`v1.7.x` or newer) or is not firmly seated in header **J5**. Double-check the module orientation and repeat the [Module Firmware Flashing](#module-firmware-flashing) steps.
+* **Serial Monitor prints `Error: Modulino Thermo not found!`:** The board cannot detect the sensor on the Qwiic (`Wire1`) I2C bus. Check that the Qwiic cable is securely plugged into both the carrier and the Modulino Thermo module.
+* **MQTT broker connection fails or Dashboard does not update:** Verify that your `deviceId` (Client ID), `secretKey` (Client Secret), and `thingId` match your Arduino Cloud configuration, and confirm that your manual device is properly attached to the Thing.
+
+## Conclusion
+
+With the ESP-01 module flashed and connected to Arduino Cloud via MQTT, your Nano XL Link is now capable of secure, real-time cloud telemetry. This setup provides a reliable foundation for remote monitoring applications while keeping the carrier's industrial interfaces and Qwiic expansion bus available for additional sensors and actuators.
+
+### Next Steps
+
+* **Monitor Humidity Readings:** The Modulino Thermo also measures relative humidity. Create a second variable (e.g., `humidity`) in your Arduino Cloud Thing and call `publishSenMLFloat("humidity", thermo.getHumidity())` inside your `loop()` to track both metrics on your Dashboard.
+* **Connect to Smart Assistants (Google Home / Alexa):** Because the `temperature` variable uses the **Smart Home > Temperature Sensor** type, you can link your Arduino Cloud account to **Google Home** or **Amazon Alexa** to check live temperature readings by voice or directly from your smartphone app.
 
