@@ -44,7 +44,7 @@ The default TX/RX pins on an Arduino board are the D0(RX) and D1(TX) pins. Some 
 
 | Form Factor | RX  | TX  | RX1 | TX1 | RX2 | TX2 | RX3 | TX3 |
 | ----------- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MKR         | D0  | D1  |     |     |     |     |     |     |
+| MKR         | D13 | D14 |     |     |     |     |     |     |
 | UNO         | D0  | D1  |     |     |     |     |     |     |
 | Nano        | D0  | D1  |     |     |     |     |     |     |
 | Mega        | D0  | D1  | D19 | D18 | D17 | D16 | D15 | D14 |
@@ -68,7 +68,7 @@ The key components of UART include the transmitter, receiver, and baud rate. The
 
 ### Timing and Synchronization
 
-Timing and synchronization are crucial aspects of UART communication. Unlike synchronous serial communication protocols such as SPI and I2C, UART operates operates asynchronously, meaning it doesn't rely on a shared clock signal to coordinate data transmission. Instead, it uses predefined baud rates to determine the timing of data bits.
+Timing and synchronization are crucial aspects of UART communication. Unlike synchronous serial communication protocols such as SPI and I2C, UART operates asynchronously, meaning it doesn't rely on a shared clock signal to coordinate data transmission. Instead, it uses predefined baud rates to determine the timing of data bits.
 
 **Baud Rate**
 
@@ -276,7 +276,7 @@ char receivedChar = Serial1.read();
 
 If a newline character `'\n'` is encountered, the received message is processed and printed to the Arduino serial monitor. The `receivedMessage` is then reset to an empty string to prepare for the next incoming message.
 
-***In programming, the newline character ('\n') is like pressing "Enter" key. It's a special character that tells the computer, "Move to the next line." In our case we know that a message is sent after pressing enter which equals the newline character ('n').***
+***In programming, the newline character ('\n') is like pressing "Enter" key. It's a special character that tells the computer, "Move to the next line." In our case we know that a message is sent after pressing enter which equals the newline character ('\n').***
 
 ```arduino
  if (receivedChar == '\n') {
@@ -327,7 +327,7 @@ void setup() {
   Serial1.begin(9600);            // initialize UART with baud rate of 9600
 }
 void loop() {
-  while (Serial1.available() >= 0) {
+  while (Serial1.available() > 0) {
     char receivedData = Serial1.read();   // read one byte from serial buffer and save to receivedData
     if (receivedData == '1') {
       digitalWrite(LED_BUILTIN, HIGH); // switch LED On
@@ -350,15 +350,18 @@ void setup() {
   Serial1.begin(9600);            // initialize UART with baud rate of 9600
 }
 void loop() {
-  if (Serial.read() == '1'){
-    Serial1.println('1');
-    digitalWrite(LED_BUILTIN, HIGH);
-    Serial.println("LEDS ON");
-  }
-  else if (Serial.read() == '0'){
-    Serial1.println('0');
-    digitalWrite(LED_BUILTIN, LOW);
-    Serial.print("LEDS OFF");
+  if (Serial.available() > 0) {
+    char command = Serial.read();
+    if (command == '1') {
+      Serial1.println('1');
+      digitalWrite(LED_BUILTIN, HIGH);
+      Serial.println("LEDS ON");
+    }
+    else if (command == '0') {
+      Serial1.println('0');
+      digitalWrite(LED_BUILTIN, LOW);
+      Serial.println("LEDS OFF");
+    }
   }
 }
 ``` 
@@ -418,14 +421,16 @@ Serial.begin(9600);
 Serial1.begin(9600);
  ```
 
- Inside `loop()` we check if the written message inside the IDE serial monitor (`Serial`) equals '1' and if so we print the same message to `Serial1`, turning the built-in LED on.
+ Inside `loop()` we check if data is available on `Serial`, read one byte into `command`, and if it equals `'1'` we print the same message to `Serial1`, turning the built-in LED on.
 
  ```arduino
-   if (Serial.read() == '1'){
-    Serial1.println('1');
-    digitalWrite(LED_BUILTIN, HIGH);
-    Serial.println("LEDS ON");
-  }
+  if (Serial.available() > 0) {
+    char command = Serial.read();
+    if (command == '1') {
+      Serial1.println('1');
+      digitalWrite(LED_BUILTIN, HIGH);
+      Serial.println("LEDS ON");
+    }
  ```
 
- If the written message inside the IDE serial monitor (`Serial`) equals '0', we print the same message to `Serial1`, turning the built-in LED off.
+ If `command` equals `'0'`, we print the same message to `Serial1`, turning the built-in LED off.
