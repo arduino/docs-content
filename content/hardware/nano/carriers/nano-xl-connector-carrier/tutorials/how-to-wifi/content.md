@@ -137,35 +137,25 @@ Once your sketch is uploaded, the Nano XL Link Connector Carrier can be powered 
 
 ### Step 1: Configure Arduino Cloud
 
-1. **Create a Thing**
-   * Log in to [Arduino Cloud](https://app.arduino.cc/) and navigate to **Things** in the left sidebar.
-   * Click **+ CREATE THING** to create a new Thing (call it for example, `Nano XL Link Sensor`).
-  
-   ![Thing Creation](assets/create-thing.png)
+1. **Create a Thing:** Log in to [Arduino Cloud](https://app.arduino.cc/) and navigate to **Things** in the left sidebar. Click **+ CREATE THING** to create a new Thing (for example, `Nano XL Link Sensor`).
 
-2. **Add the `temperature` Variable**
-   * Inside your new Thing, click **+ Variable > Smart Home > Temperature Sensor** to create a cloud variable.
-   * Set the **Name** to `temperature`.
+![Thing Creation](assets/create-thing.png)
 
-   ![Variable Configuration](assets/variable-create.gif)
+2. **Add the `temperature` Variable:** Inside your new Thing, click **+ Variable > Smart Home > Temperature Sensor** to create a cloud variable and set the **Name** to `temperature`.
 
-3. **Create a Manual Device ("Any Device")**
-   * In the left sidebar, go to **Devices** and click **New Device**.
-   * Select **Any Device** (manually configured / third-party device).
-   * Give your device a name (for example, `Nano XL Link`) and click **Continue**.
+![Variable Configuration](assets/variable-create.gif)
 
-   ![Arduino Cloud Select Any Device](assets/device-create.gif)
+3. **Create a Manual Device ("Any Device"):** In the left sidebar, go to **Devices** and click **New Device**. Select **Any Device** (manually configured / third-party device), give your device a name (for example, `Nano XL Link`), and click **Continue**.
 
-4. **Save Your Device Credentials**
-   * Arduino Cloud will generate a **Device ID** and a **Secret Key**.
-   * **Important:** Save both keys immediately or download the generated **PDF** file. The Client Secret is only displayed once and cannot be retrieved later.
+![Arduino Cloud Select Any Device](assets/device-create.gif)
 
-   ![Device Credentials](assets/credentials.png)
+4. **Save Your Device Credentials:** Arduino Cloud will generate a **Device ID** and a **Secret Key**. **Important:** Save both keys immediately or download the generated **PDF** file, as the Client Secret is only displayed once and cannot be retrieved later.
 
-5. **Copy Your Thing ID**
-   * While inside your Thing, click the **Info `(i)`** icon in the left panel and copy the **Thing ID**. You will need this value for the sketch.
+![Device Credentials](assets/credentials.png)
 
-   ![Thing ID Info Panel](assets/thing-id.png)
+5. **Copy Your Thing ID:** While inside your Thing, click the **Info `(i)`** icon in the left panel and copy the **Thing ID**. You will need this value for the sketch.
+
+![Thing ID Info Panel](assets/thing-id.png)
 
 ### Step 2: Configure and Upload the Sketch
 
@@ -350,9 +340,7 @@ After uploading the sketch to the Nano XL Link, open the **Serial Monitor** at `
 
 1. Navigate to **Dashboards** in the left sidebar and click **+ Dashboard**.
 2. Name your dashboard (for example, `Nano XL Link Monitor`).
-3. Click **Add** and insert the following two widgets, linking both to the `temperature` variable from your Thing:
-   * **Value** widget (displays the latest temperature reading).
-   * **Chart** (Graph) widget (plots temperature trends over time).
+3. Click **Add** and insert a **Value** widget (to display the latest temperature reading) and a **Chart** widget (to plot temperature trends over time), linking both to the `temperature` variable from your Thing.
 
 ![Dashboard with Value and Chart Widgets](assets/dashboard.png)
 
