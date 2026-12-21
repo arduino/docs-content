@@ -117,7 +117,7 @@ float readVoltage() {
     // Response handler
     uint16_t word1 = ModbusRTUClient.read();  // Read word1 from buffer
     uint16_t word2 = ModbusRTUClient.read();  // Read word2 from buffer
-    uint32_t millivolt = word1 << 16 | word2; // Join word1 and word2 to retrieve voltage value in millivolts
+    uint32_t millivolt = ((uint32_t)word1 << 16) | word2; // Join word1 and word2 to retrieve voltage value in millivolts
     volt = millivolt/1000.0;                  // Convert to volts
   }
 
