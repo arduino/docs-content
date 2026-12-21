@@ -155,23 +155,13 @@ Connect the **Modulino Thermo** to the **Qwiic (I2C)** connector on the Nano XL 
 
    ![Thing ID Info Panel](assets/thing-id.png)
 
-### Step 2: Create a Live Dashboard
-
-1. Navigate to **Dashboards** in the left sidebar and click **+ Dashboard**.
-2. Name your dashboard (for example, `Nano XL Link Monitor`).
-3. Click **Add** and insert the following two widgets, linking both to the `temperature` variable from your Thing:
-   * **Value** widget (displays the latest temperature reading).
-   * **Chart** (Graph) widget (plots temperature trends over time).
-
-![Arduino Cloud Dashboard with Value and Chart Widgets](assets/cloud-dashboard-temperature.png)
-
-### Step 3: Configure and Upload the Sketch
+### Step 2: Configure and Upload the Sketch
 
 Copy the sketch below into the Arduino IDE and update the credential placeholders before uploading:
 
 * **`ssid`** and **`pass`**: Your local Wi-Fi network credentials.
-* **`deviceId`**: Paste the **Client ID** from your Manual Device PDF.
-* **`secretKey`**: Paste the **Client Secret** from your Manual Device PDF.
+* **`deviceId`**: Paste the **Client ID** of your Manual Device.
+* **`secretKey`**: Paste the **Client Secret** of your Manual Device.
 * **`thingId`**: Paste the **Thing ID** copied from the Thing info `(i)` panel.
 * **`variableName`**: Confirm it is set to `"temperature"` to match the variable name in your Thing.
 
@@ -339,3 +329,18 @@ void publishSenMLFloat(const char* name, float value) {
   mqttClient.endMessage();
 }
 ```
+
+After uploading the sketch to the Nano XL Link, open the **Serial Monitor** at `115200` baud to monitor the connection and measurement process. The board will print its assigned IP address and confirm once it successfully connects to the Arduino Cloud MQTT broker. Every 60 seconds, it will sample the temperature from the Modulino Thermo and publish the reading to Arduino Cloud.
+
+![Serial Monitor](assets/sketch-monitor.png)
+
+### Step 3: Create a Live Dashboard
+
+1. Navigate to **Dashboards** in the left sidebar and click **+ Dashboard**.
+2. Name your dashboard (for example, `Nano XL Link Monitor`).
+3. Click **Add** and insert the following two widgets, linking both to the `temperature` variable from your Thing:
+   * **Value** widget (displays the latest temperature reading).
+   * **Chart** (Graph) widget (plots temperature trends over time).
+
+![Dashboard with Value and Chart Widgets](assets/dashboard.png)
+
