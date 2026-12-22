@@ -137,9 +137,22 @@ jobs:
       - name: Install Netlify
         run: npm install netlify-cli@17.23.2 -g
 
+      # Same alias on every deploy of the PR, so its preview URL never changes
+      - name: Compute Preview Alias
+        id: preview_alias
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          slug=$(printf '%s' "$HEAD_REF" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//')
+          # Netlify caps aliases at 37 characters
+          alias=$(printf 'pr-%s-%s' "$PR_NUMBER" "$slug" | cut -c1-37 | sed -E 's/-+$//')
+          echo "PREVIEW_ALIAS=$alias" >> "$GITHUB_OUTPUT"
+
       - name: Deploy to Netlify Preview
         run: |
           netlify deploy \
+            --alias ${{ steps.preview_alias.outputs.PREVIEW_ALIAS }} \
             --dir public \
             --site ${{ secrets.NETLIFY_SITE_ID }} \
             --auth ${{ secrets.NETLIFY_AUTH_TOKEN }} \
@@ -148,8 +161,10 @@ jobs:
 
       - name: Generate URL Preview
         id: url_preview
+        env:
+          PREVIEW_ALIAS: ${{ steps.preview_alias.outputs.PREVIEW_ALIAS }}
         run: |
-          NETLIFY_PREVIEW_URL=$(jq -r '.deploy_url' deploy_output.json)
+          NETLIFY_PREVIEW_URL="https://${PREVIEW_ALIAS}--$(jq -r '.site_name' deploy_output.json).netlify.app"
           echo "NETLIFY_PREVIEW_URL=$NETLIFY_PREVIEW_URL" >> "$GITHUB_OUTPUT"
 
       - name: Create PR Preview Comment
