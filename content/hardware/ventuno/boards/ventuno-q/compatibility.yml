@@ -1,21 +1,6 @@
 software:
   - app-lab
   - cloud-editor
-operating-systems:
-  - id: arduino-debian
-    title: Arduino Debian
-  - id: arduino-ubuntu
-    title: Arduino Ubuntu
-  - id: arduino-yocto
-    title: Arduino Yocto (QLI)
-  - id: torizon-os
-    title: Torizon OS
-  - id: clea-os
-    title: Clea OS
-  - id: nerves
-    title: Nerves
-  - id: digi-particle-os
-    title: Digi / Particle OS
 hardware:
   boards: ~
   carriers: ~
