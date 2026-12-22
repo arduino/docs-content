@@ -74,17 +74,17 @@ The ESP8266 can be flashed with the required **AT Firmware** using the `SerialBr
 
 ![SerialBridge example](assets/serialbridge-ex.png)
 
-With the Nano XL Link and the ESP8266 mounted on the carrier, upload the sketch to the board and follow the steps below:
+With the Nano XL Link and the ESP8266 mounted on the carrier, upload the `SerialBridge` sketch to the board. First, download the following firmware files from the SDK's `v3.0.5` release and save them in a dedicated folder:
 
-1. Download the following firmware files from the SDK's `v3.0.5` release and save them in a dedicated folder:
+- [bin/boot_v1.7.bin](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/boot_v1.7.bin)
+- [bin/at/512+512/user1.1024.new.2.bin](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/at/512%2B512/user1.1024.new.2.bin)
+- [bin/esp_init_data_default_v08.bin](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/esp_init_data_default_v08.bin)
+- [bin/blank.bin](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/blank.bin)
 
-- [`bin/boot_v1.7.bin`](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/boot_v1.7.bin)
-- [`bin/at/512+512/user1.1024.new.2.bin`](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/at/512%2B512/user1.1024.new.2.bin)
-- [`bin/esp_init_data_default_v08.bin`](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/esp_init_data_default_v08.bin)
-- [`bin/blank.bin`](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/blank.bin)
+Then, follow these steps to flash the module:
 
-2. Download the latest [`esptool`](https://github.com/espressif/esptool/releases) release for your operating system, extract the archive, and place the executable in the same folder as the firmware files.
-3. Open a terminal in that folder and run the following command to flash the module (replace `<PORT>` with your board's actual serial port, e.g., `COM5` on Windows or `/dev/ttyACM0` on Linux/macOS):
+1. Download the latest [`esptool`](https://github.com/espressif/esptool/releases) release for your operating system, extract the archive, and place the executable in the same folder as the firmware files.
+2. Open a terminal in that folder and run the following command to flash the module (replace `<PORT>` with your board's actual serial port, e.g., `COM5` on Windows or `/dev/ttyACM0` on Linux/macOS):
 
 ```bash
 esptool --chip esp8266 --port <PORT> --baud 115200 --before default-reset --after hard-reset \
@@ -138,24 +138,15 @@ Once your sketch is uploaded, the Nano XL Link Connector Carrier can be powered 
 ### Step 1: Configure Arduino Cloud
 
 1. **Create a Thing:** Log in to [Arduino Cloud](https://app.arduino.cc/) and navigate to **Things** in the left sidebar. Click **+ CREATE THING** to create a new Thing (for example, `Nano XL Link Sensor`).
-
-![Thing Creation](assets/create-thing.png)
-
+  ![Thing Creation](assets/create-thing.png)
 2. **Add the `temperature` Variable:** Inside your new Thing, click **+ Variable > Smart Home > Temperature Sensor** to create a cloud variable and set the **Name** to `temperature`.
-
-![Variable Configuration](assets/variable-create.gif)
-
+  ![Variable Configuration](assets/variable-create.gif)
 3. **Create a Manual Device ("Any Device"):** In the left sidebar, go to **Devices** and click **New Device**. Select **Any Device** (manually configured / third-party device), give your device a name (for example, `Nano XL Link`), and click **Continue**.
-
-![Arduino Cloud Select Any Device](assets/device-create.gif)
-
+  ![Arduino Cloud Select Any Device](assets/device-create.gif)
 4. **Save Your Device Credentials:** Arduino Cloud will generate a **Device ID** and a **Secret Key**. **Important:** Save both keys immediately or download the generated **PDF** file, as the Client Secret is only displayed once and cannot be retrieved later.
-
-![Device Credentials](assets/credentials.png)
-
+  ![Device Credentials](assets/credentials.png)
 5. **Copy Your Thing ID:** While inside your Thing, click the **Info `(i)`** icon in the left panel and copy the **Thing ID**. You will need this value for the sketch.
-
-![Thing ID Info Panel](assets/thing-id.png)
+  ![Thing ID Info Panel](assets/thing-id.png)
 
 ### Step 2: Configure and Upload the Sketch
 
