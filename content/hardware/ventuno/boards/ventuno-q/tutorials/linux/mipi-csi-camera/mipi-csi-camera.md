@@ -27,14 +27,17 @@ This guide covers how to connect, detect and stream video from a **MIPI-CSI came
 
 The following camera sensors are currently supported and tested on the VENTUNO Q:
 
-| Sensor | Example module                                                                                                | Sensor name in `dmesg` | Tested resolution (30 fps) |
-| ------ | ------------------------------------------------------------------------------------------------------------- | ---------------------- | -------------------------- |
-| IMX577 | [Arducam IMX577 Mini](https://www.arducam.com/arducam-imx577-mini-camera-module-for-qualcomm-rb3g2.html)      | `cmk_imx577`           | Up to 3840x2160            |
-| IMX219 | IMX219-based modules (2-lane and 4-lane variants)                                                             | `rpi_imx219`           | 1280x720                   |
+| Sensor | Example module                                                                                                | Sensor name in `dmesg` | Tested modes                        |
+| ------ | ------------------------------------------------------------------------------------------------------------- | ---------------------- | ----------------------------------- |
+| IMX577 | [Arducam IMX577 Mini](https://www.arducam.com/arducam-imx577-mini-camera-module-for-qualcomm-rb3g2.html)      | `cmk_imx577`           | Up to 3840x2160 @ 30 fps            |
+| IMX219 | IMX219-based modules (2-lane and 4-lane variants)                                                             | `rpi_imx219`           | 1280x720 @ 30 fps                   |
+| OV5647 | OV5647-based modules                                                                                          | `rpi_ov5647`           | Up to 2592x1944 @ 15 fps (max)      |
+
+All of the supported sensors can capture at **1280x720 @ 15 fps**. The recording commands and scripts in this guide use this mode by default, so they work with any of the cameras above. See [Supported Resolutions](#supported-resolutions) to use a higher resolution or framerate with your sensor.
 
 <Alert type="info">
 
-**Note:** Support for the IMX219 sensor requires the latest version of the camera packages. If you installed the camera support before, follow the steps in [Update an Existing Installation](#update-an-existing-installation).
+**Note:** Support for the IMX219 and OV5647 sensors requires the latest version of the camera packages. If you installed the camera support before, follow the steps in [Update an Existing Installation](#update-an-existing-installation).
 
 </Alert>
 
@@ -68,7 +71,7 @@ The camera hardware is managed by a single background service, `cam-server` (the
 
 - [Arduino® VENTUNO™ Q](https://store.arduino.cc/products/ventuno-q) (1x)
 - [Arduino® USB-C Power Supply (65W)](https://store.arduino.cc/products/usb-c-power-supply-65w) (1x)
-- MIPI-CSI camera module based on a [compatible sensor](#compatible-camera-modules) (IMX577 or IMX219) (1x)
+- MIPI-CSI camera module based on a [compatible sensor](#compatible-camera-modules) (IMX577, IMX219 or OV5647) (1x)
 - HDMI display + cable (only required for the [Local Display Stream](#local-display-stream) section)
 - A second computer or phone on the same network as the VENTUNO Q (only required for the [VLC Stream](#vlc-stream-rtsp) and [Browser Stream](#browser-stream-mjpeg) sections)
 
@@ -188,10 +191,11 @@ You should see something akin to:
 
 Look for the `Probe success` line (in this case, the 4th entry). This means the camera is identified and is working.
 
-The sensor name in the `Probe success` line tells you which camera was detected. For example, an IMX219 camera module shows up as:
+The sensor name in the `Probe success` line tells you which camera was detected (see the `dmesg` names in [Compatible Camera Modules](#compatible-camera-modules)). For example, an IMX219 and an OV5647 camera module show up as:
 
 ```bash
 [   27.117409] CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1290: Probe success for rpi_imx219 slot:24,slave_addr:0x20,sensor_id:0x219
+[   23.906322] CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1290: Probe success for rpi_ov5647 slot:27,slave_addr:0x6c,sensor_id:0x5647
 ```
 
 <Alert type="note">
@@ -208,14 +212,24 @@ If the output contains a line with `kobject_add_internal failed ... with -EEXIST
 
 ## Supported Resolutions
 
-The camera is configured through the **caps filter** in each GStreamer pipeline (for example `video/x-raw,format=NV12,width=1280,height=720,framerate=30/1`). The resolution you request must be one the sensor supports, as requesting an unsupported resolution does not produce a clean error. Instead, the pipeline typically hangs or the camera server crashes, and a reboot may be needed to recover (see [Troubleshooting](#pipeline-hangs-or-un-recoverable-error)).
+The camera is configured through the **caps filter** in each GStreamer pipeline (for example `video/x-raw,format=NV12,width=1280,height=720,framerate=15/1`). The resolution and framerate you request must be supported by the sensor:
 
-| Sensor | Recommended caps                                              | Notes                                                                                     |
-| ------ | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| IMX577 | `width=1920,height=1080,framerate=30/1` or `width=3840,height=2160,framerate=30/1` | 1280x720 can also be used.                                           |
-| IMX219 | `width=1280,height=720,framerate=30/1`                        | Both `NV12` and `NV12_Q08C` formats can be used. **1920x1080 is not supported**, and causes the camera to stop with an `un-recovarable error`. |
+- A **framerate** above the sensor's maximum fails immediately with a `can't handle caps` error (see [Troubleshooting](#unsupported-framerate-or-resolution-error)). This does not affect the camera stack, so you can simply correct the command and run it again.
+- An unsupported **resolution** within the sensor's range does not always produce a clean error. Instead, the pipeline may hang or the camera server may crash, and a reboot may be needed to recover (see [Troubleshooting](#pipeline-hangs-or-un-recoverable-error)).
 
-The scripts in this guide are set to **1280x720** by default, which works with all supported sensors. If you use an IMX577, you can increase the resolution by changing the `WIDTH` and `HEIGHT` values at the top of each script.
+| Sensor | Max framerate | Recommended caps                                                                   | Notes                                                                                                                                          |
+| ------ | ------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| IMX577 | 30 fps        | `width=1920,height=1080,framerate=30/1` or `width=3840,height=2160,framerate=30/1` | 1280x720 can also be used.                                                                                                                     |
+| IMX219 | 30 fps        | `width=1280,height=720,framerate=30/1`                                             | Both `NV12` and `NV12_Q08C` formats can be used. **1920x1080 is not supported**, and causes the camera to stop with an `un-recovarable error`. |
+| OV5647 | **15 fps**    | `width=1280,height=720,framerate=15/1`                                             | 640x480, 1920x1080 and the full 2592x1944 also work. Both `NV12` and `NV12_Q08C` formats can be used. **`framerate=30/1` is not supported.**   |
+
+The recording commands and scripts in this guide use **1280x720 @ 15 fps** by default, which works with all supported sensors. To get a smoother stream with an IMX577 or IMX219, change the framerate to `30/1` (in the scripts, set `FRAMERATE = 30` at the top of the file). With an IMX577 or OV5647, you can also increase the resolution by changing the `WIDTH` and `HEIGHT` values.
+
+<Alert type="info">
+
+To check the limits of the connected camera, run `gst-inspect-1.0 qtiqmmfsrc` and look at the `video_%u` pad template. The `width`, `height` and `framerate` ranges listed there are the ones the connected sensor accepts, for example `framerate: [ 0/1, 15/1 ]` for the OV5647.
+
+</Alert>
 
 <Alert type="info">
 
@@ -227,18 +241,32 @@ When using more than one camera, the `camera=N` index does not necessarily match
 
 To test the camera, we can record a video stream sample, and save it locally.
 
-Run the command for your camera sensor, which will start a recording. End the recording with `CTRL + C`. The video file will be found in the same directory the command was run from (or in a different location if specified with the `location` flag).
+Run the following command to start a recording. End the recording with `CTRL + C`. The video file will be found in the same directory the command was run from (or in a different location if specified with the `location` flag).
 
-**IMX577 (4K):**
+**Any supported camera (720p @ 15 fps):**
+
+```bash
+gst-launch-1.0 -e qtiqmmfsrc camera=0 ! video/x-raw,format=NV12,width=1280,height=720,framerate=15/1 ! queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! queue ! h264parse ! mp4mux ! queue ! filesink location=capture.mp4
+```
+
+Once the recording works, you can use a higher resolution or framerate supported by your sensor (see [Supported Resolutions](#supported-resolutions)):
+
+**IMX577 (4K @ 30 fps):**
 
 ```bash
 gst-launch-1.0 -e qtiqmmfsrc camera=0 name=camsrc video_0::type=preview ! video/x-raw,format=NV12_Q08C,width=3840,height=2160,framerate=30/1,interlace-mode=progressive,colorimetry=bt601 ! queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! h264parse ! mp4mux ! queue ! filesink location=capture.mp4
 ```
 
-**IMX219 (720p):**
+**IMX219 (720p @ 30 fps):**
 
 ```bash
 gst-launch-1.0 -e qtiqmmfsrc camera=0 ! video/x-raw,format=NV12,width=1280,height=720,framerate=30/1 ! queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! queue ! h264parse ! mp4mux ! queue ! filesink location=capture.mp4
+```
+
+**OV5647 (full resolution 2592x1944 @ 15 fps):**
+
+```bash
+gst-launch-1.0 -e qtiqmmfsrc camera=0 ! video/x-raw,format=NV12,width=2592,height=1944,framerate=15/1 ! queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! queue ! h264parse ! mp4mux ! queue ! filesink location=capture.mp4
 ```
 
 Always stop the recording with `CTRL + C` and wait for the `Freeing pipeline ...` message. The `-e` flag makes GStreamer finish the file properly when you press `CTRL + C`, otherwise the MP4 file cannot be played.
@@ -339,14 +367,17 @@ else:
     )
     _SINK = "fakesink name=sink sync=false"
 
-# Capture resolution. 1280x720 works with all supported sensors.
-# An IMX577 can also use 1920x1080. The IMX219 does NOT support 1920x1080.
+# Capture resolution and framerate. 1280x720 @ 15 fps works with all
+# supported sensors. The IMX577 and IMX219 can use FRAMERATE = 30, the
+# OV5647 is limited to 15. The IMX577 and OV5647 can also use 1920x1080,
+# the IMX219 does NOT support 1920x1080.
 WIDTH = 1280
 HEIGHT = 720
+FRAMERATE = 15
 
 PIPELINE_DESC = (
     "qtiqmmfsrc camera=0 name=camsrc video_0::type=preview ! "
-    f"video/x-raw,format=NV12_Q08C,width={WIDTH},height={HEIGHT},framerate=30/1,"
+    f"video/x-raw,format=NV12_Q08C,width={WIDTH},height={HEIGHT},framerate={FRAMERATE}/1,"
     "interlace-mode=progressive,colorimetry=bt601 ! "
     "queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! h264parse ! "
     "v4l2h264dec ! video/x-raw,format=NV12 ! "
@@ -492,17 +523,20 @@ from gi.repository import Gst, GstRtspServer, GLib
 RTSP_PORT = "8554"
 RTSP_MOUNT = "/test"
 
-# Capture resolution. 1280x720 works with all supported sensors.
-# An IMX577 can also use 1920x1080. The IMX219 does NOT support 1920x1080.
+# Capture resolution and framerate. 1280x720 @ 15 fps works with all
+# supported sensors. The IMX577 and IMX219 can use FRAMERATE = 30, the
+# OV5647 is limited to 15. The IMX577 and OV5647 can also use 1920x1080,
+# the IMX219 does NOT support 1920x1080.
 WIDTH = 1280
 HEIGHT = 720
+FRAMERATE = 15
 
 # Same qtiqmmfsrc capture + hardware h264 encode as camera_test.py, but
 # payloaded as RTP instead of decoded back to a local waylandsink — the
 # remote client does its own decoding.
 PIPELINE_DESC = (
     "qtiqmmfsrc camera=0 name=camsrc video_0::type=preview ! "
-    f"video/x-raw,format=NV12_Q08C,width={WIDTH},height={HEIGHT},framerate=30/1,"
+    f"video/x-raw,format=NV12_Q08C,width={WIDTH},height={HEIGHT},framerate={FRAMERATE}/1,"
     "interlace-mode=progressive,colorimetry=bt601 ! "
     "queue ! v4l2h264enc capture-io-mode=4 output-io-mode=5 ! h264parse ! "
     "rtph264pay name=pay0 pt=96"
@@ -521,6 +555,12 @@ def main():
     # instead of trying to open the camera again per client.
     factory.set_shared(True)
 
+    # Keep track of the running media, so it can be stopped cleanly on exit.
+    # Otherwise cam-server keeps the camera session open after the script
+    # ends, and the next camera client fails with "Failed to Open Camera!".
+    medias = []
+    factory.connect("media-configure", lambda _factory, media: medias.append(media))
+
     mounts = server.get_mount_points()
     mounts.add_factory(RTSP_MOUNT, factory)
 
@@ -530,6 +570,8 @@ def main():
 
     def shutdown(*_):
         print("\nstopping...")
+        for media in medias:
+            media.unprepare()
         loop.quit()
         return GLib.SOURCE_REMOVE
 
@@ -572,7 +614,7 @@ hostname -I
 
    ![VLC playing the RTSP camera stream](assets/cam-vlc-access-2.png)
 
-The camera only starts when the first client connects, so the first second of the stream may look distorted (color banding or wrong colors) while the camera adjusts its exposure and white balance. The image settles after a moment.
+The camera only starts when the first client connects, so the first second of the stream may look dark or distorted (color banding or wrong colors) while the camera adjusts its exposure and white balance. The image settles after a moment.
 
 <Alert type="info">
 
@@ -646,13 +688,14 @@ BOUNDARY = "frame"
 # qtiqmmfsrc's video pad can emit hardware-encoded JPEG directly — no
 # software jpegenc/videoconvert needed. Lower framerate than the H264
 # pipelines since each MJPEG frame is a full independent JPEG.
-# 1280x720 works with all supported sensors.
+# 1280x720 @ 15 fps works with all supported sensors.
 WIDTH = 1280
 HEIGHT = 720
+FRAMERATE = 15
 
 PIPELINE_DESC = (
     "qtiqmmfsrc camera=0 name=camsrc video_0::type=preview ! "
-    f"image/jpeg,width={WIDTH},height={HEIGHT},framerate=15/1 ! "
+    f"image/jpeg,width={WIDTH},height={HEIGHT},framerate={FRAMERATE}/1 ! "
     "appsink name=sink emit-signals=true max-buffers=1 drop=true sync=false"
 )
 
@@ -792,7 +835,19 @@ If you cannot find a `Probe success` line, verify that:
 - The camera module is based on one of the [compatible sensors](#compatible-camera-modules). Other sensors are not currently supported (more modules will be added)
 - The flex cable is fully inserted and locked in the connector's latch. Note that even the slightest misalignment may be enough for a faulty connection. Also, ensure the orientation of the cable is correct.
 - The board was rebooted **after** installing `gstreamer1.0-plugins-qcom`.
-- The camera packages are up to date. Support for the IMX219 was added in a later package version, see [Update an Existing Installation](#update-an-existing-installation).
+- The camera packages are up to date. Support for the IMX219 and OV5647 was added in a later package version, see [Update an Existing Installation](#update-an-existing-installation).
+
+### Unsupported Framerate or Resolution Error
+
+If a recording command fails immediately with an error like:
+
+```bash
+WARNING: erroneous pipeline: could not link qmmfsrc0 to queue0, qmmfsrc0 can't handle caps video/x-raw, format=(string)NV12, width=(int)1280, height=(int)720, framerate=(fraction)30/1
+```
+
+or a script fails with `could not link camsrc to queue0 ... can't handle caps`, the requested framerate or resolution is outside the range of the connected sensor. The most common cause is requesting `framerate=30/1` with an OV5647, which is limited to 15 fps. With the RTSP script, the same problem shows up on the client side as a `503 (Service Unavailable)` error when connecting.
+
+Lower the framerate (or `FRAMERATE` value in the scripts) to `15/1`, or check the limits of your sensor in [Supported Resolutions](#supported-resolutions). This error does not affect the camera stack, so no restart is needed.
 
 ### Pipeline Hangs or "Un-Recoverable Error"
 
