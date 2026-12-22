@@ -1,6 +1,5 @@
 software:
   - app-lab
-  - cloud-editor
 hardware:
   boards: ~
   carriers: ~
