@@ -21,6 +21,11 @@ software:
 
 In this tutorial, we will learn how to control a DC motor, using the [Motor Shield Rev3](https://store.arduino.cc/arduino-motor-shield-rev3), a shield compatible with the [Arduino UNO](https://store.arduino.cc/arduino-uno-rev3). We will take a look at three different pins: **brake, pwm & direction**, where we will create a simple sketch that uses all three of them. In addition we will also take a look at how we can power our project, using an external power source.
 
+<Alert type="warning">
+
+This tutorial is **not** fully compatible with VENTUNO Q. If you want to use it, be mindful to not externally power the Motor Shield Rev3. Instead draw power from the VENTUNO Q automatically (it is capped at 1A~), but note that the motor will draw the same voltage as is provided (so e.g. 12/24V or 20V if powered from USB-C).
+
+</Alert>
 
 ## Goals
 
