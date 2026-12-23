@@ -22,6 +22,8 @@ software:
 
 In this tutorial, you will learn how to add wireless connectivity to the **Nano XL Link** using an **ESP8266 (ESP-01)** Wi-Fi module. You will flash the required AT firmware onto the module, verify network connectivity, and build a complete IoT application that reads temperature data from a **Modulino Thermo** sensor and streams it live to **Arduino Cloud** over MQTT.
 
+![How to use Wi-Fi?](assets/thumbnail.png)
+
 ### Goals
 
 - Flash the ESP-01 module with AT firmware v1.7.x+ using the `SerialBridge` sketch and `esptool`.
