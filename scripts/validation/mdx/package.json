@@ -9,5 +9,10 @@
   "dependencies": {
     "@babel/parser": "7.27.0",
     "@mdx-js/mdx": "1.6.22"
+  },
+  "overrides": {
+    "@babel/core": "^7.29.6",
+    "semver@5.7.2": "^5.7.3",
+    "trim": "^0.0.3"
   }
 }
