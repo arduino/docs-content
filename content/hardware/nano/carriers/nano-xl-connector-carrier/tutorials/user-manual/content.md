@@ -665,13 +665,7 @@ While the Nano XL Link host board does not feature built-in wireless connectivit
 
 The header directly interfaces the ESP-01 module with the microcontroller's `UART1` bus. The Zephyr core natively includes a `WiFi` library tailored to communicate with this module seamlessly, translating standard Arduino networking commands into the AT commands required by the ESP8266.
 
-**Hardware Prerequisites:**
-
-To ensure stable communication, the ESP-01 module plugged into the carrier **must** be flashed with an **AT firmware version of 1.6.2 or newer**. Older firmware versions may not support the full AT command set used by the Zephyr core's Wi-Fi library, which can cause connection timeouts or initialization failures.
-
-![ESP-01 Installation](assets/wifi-module.png)
-
-The header **J5** provides connections to an ESP-01 Wi-Fi module via UART1 and GPIOs.
+The header **J5** provides connections to the ESP-01 Wi-Fi module via UART1 and GPIOs.
 
 | Pin | Function | Pin | Function |
 | --- | -------- | --- | -------- |
@@ -680,148 +674,139 @@ The header **J5** provides connections to an ESP-01 Wi-Fi module via UART1 and G
 | 5   | D7       | 6   | D2       |
 | 7   | +3V3     | 8   | UART1_TX |
 
-**Leveraging the Wi-Fi Library:**
+### Module Firmware Flashing
 
-Because the underlying Zephyr architecture handles the UART-to-AT command translation internally, you can use the familiar `ZephyrServer.h`, `ZephyrClient.h` and the standard `WiFi.h` libraries just as you would on any native Wi-Fi Arduino board.
+To ensure stable communication, the ESP-01 module plugged into the carrier **must** be flashed with an **AT firmware version of 1.7.x or newer**. Older firmware versions may not support the full AT command set used by the Zephyr core's Wi-Fi library, which can cause connection timeouts or initialization failures.
 
-#### Web Server Example
+![ESP-01 Installation](assets/wifi-module.png)
 
-Just like the Ethernet interface, you can host a responsive HTML web server over Wi-Fi. This example shows how to connect your ESP-01 module to a local WPA/WPA2 network and serve a control panel that lets you toggle the onboard LED from any web browser on the same network.
+The ESP8266 can be flashed with the required **AT Firmware** using the `SerialBridge` sketch available in the **WiFi** examples in the Arduino IDE.
 
-By using `WiFi.begin()` and keeping the `ZephyrServer` and `ZephyrClient` objects, the underlying logic remains virtually identical.
+![SerialBridge example](assets/serialbridge-ex.png)
+
+With the Nano XL Link and the ESP8266 mounted on the carrier, upload the `SerialBridge` sketch to the board. First, download the following firmware files from the SDK's `v3.0.5` release and save them in a dedicated folder:
+
+- [bin/boot_v1.7.bin](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/boot_v1.7.bin)
+- [bin/at/512+512/user1.1024.new.2.bin](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/at/512%2B512/user1.1024.new.2.bin)
+- [bin/esp_init_data_default_v08.bin](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/esp_init_data_default_v08.bin)
+- [bin/blank.bin](https://github.com/espressif/ESP8266_NONOS_SDK/raw/v3.0.5/bin/blank.bin)
+
+Then, follow these steps to flash the module:
+
+1. Download the latest [`esptool`](https://github.com/espressif/esptool/releases) release for your operating system, extract the archive, and place the executable in the same folder as the firmware files.
+2. Open a terminal in that folder and run the following command to flash the module (replace `<PORT>` with your board's actual serial port, e.g., `COM5` on Windows or `/dev/ttyACM0` on Linux/macOS):
+
+```bash
+esptool --chip esp8266 --port <PORT> --baud 115200 --before default-reset --after hard-reset \
+    write-flash --flash-mode dout --flash-freq 40m --flash-size 1MB \
+    0x00000 boot_v1.7.bin \
+    0x01000 user1.1024.new.2.bin \
+    0x7e000 blank.bin \
+    0xfc000 esp_init_data_default_v08.bin \
+    0xfe000 blank.bin
+```
+
+Once the flashing process completes successfully, your ESP8266 module is ready to provide Wi-Fi connectivity.
+
+#### Network Time (NTP) Client Example
+
+A fast and practical way to validate Wi-Fi connectivity is to query a public Network Time Protocol (NTP) server. This sketch connects to your local Wi-Fi network, sends a lightweight UDP request to `pool.ntp.org` on port `123`, and prints the current UTC time to the Serial Monitor every 10 seconds.
 
 ```cpp
-#include <ZephyrServer.h>
-#include <ZephyrClient.h>
 #include <WiFi.h>
+#include <WiFiUdp.h>
 
-// Network credentials (replace with your actual network details)
+// Replace with your network credentials
 const char ssid[] = "YOUR_NETWORK_SSID";
 const char pass[] = "YOUR_NETWORK_PASSWORD";
 
-// Initialize the Wi-Fi server on port 80 (Default HTTP)
-ZephyrServer server(80);
+const char* ntpServer = "pool.ntp.org";
+const unsigned int localPort = 2390;
+const int NTP_PACKET_SIZE = 48;
 
-// Variable to track the LED state
-bool ledState = false;
-String httpHeader;
+byte packetBuffer[NTP_PACKET_SIZE];
+WiFiUDP udp;
 
 void setup() {
   Serial.begin(115200);
   while (!Serial);
 
-  pinMode(LED_BUILTIN, OUTPUT);
-  digitalWrite(LED_BUILTIN, LOW);
-
-  Serial.println("Starting Wi-Fi Web Server...");
-
-  // Check if the ESP-01 module is properly seated and responding
   if (WiFi.status() == WL_NO_SHIELD) {
-    Serial.println("Communication with WiFi module failed! Check connection and AT firmware.");
-    while (true) delay(1); // Halt execution
+    Serial.println("ESP-01 module not detected. Check connection and AT firmware.");
+    while (true) delay(1);
   }
 
-  // Attempt to connect to the Wi-Fi network
-  Serial.print("Attempting to connect to SSID: ");
+  Serial.print("Connecting to ");
   Serial.println(ssid);
-  
-  while (WiFi.status() != WL_CONNECTED) {
-    WiFi.begin(ssid, pass);
-    delay(3000);
+
+  while (WiFi.begin(ssid, pass) != WL_CONNECTED) {
     Serial.print(".");
+    delay(3000);
   }
 
-  Serial.println("\nConnected to Wi-Fi successfully!");
-
-  // Start the web server
-  server.begin();
-  
-  Serial.print("Server is active at IP: ");
+  Serial.println("\nWi-Fi connected!");
+  Serial.print("IP Address: ");
   Serial.println(WiFi.localIP());
+
+  udp.begin(localPort);
 }
 
 void loop() {
-  // Listen for incoming clients
-  ZephyrClient client = server.accept();
-  
-  if (client) {
-    Serial.println("New client connected.");
-    String currentLine = "";
-    
-    while (client.connected()) {
-      if (client.available()) {
-        char c = client.read();
-        httpHeader += c;
-        
-        // If newline is received and the line is blank, the HTTP request ends
-        if (c == '\n' && currentLine.length() == 0) {
-          
-          // Parse the HTTP Header to toggle the LED
-          if (httpHeader.indexOf("GET /?led=on") >= 0) {
-            digitalWrite(LED_BUILTIN, HIGH);
-            ledState = true;
-          } else if (httpHeader.indexOf("GET /?led=off") >= 0) {
-            digitalWrite(LED_BUILTIN, LOW);
-            ledState = false;
-          }
-          
-          // Send a standard HTTP response header
-          client.println("HTTP/1.1 200 OK");
-          client.println("Content-Type: text/html");
-          client.println("Connection: close");
-          client.println();
-          
-          // Generate the HTML and CSS for the Web UI
-          client.println("<!DOCTYPE html><html>");
-          client.println("<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">");
-          client.println("<style>");
-          client.println("body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; margin-top: 50px; background-color: #f4f4f9; color: #333;}");
-          client.println(".button { background-color: #4CAF50; border: none; color: white; padding: 16px 40px; text-decoration: none; font-size: 20px; margin: 20px; cursor: pointer; border-radius: 8px; transition: background 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);}");
-          client.println(".button-off { background-color: #f44336; }");
-          client.println(".button:active { transform: translateY(2px); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }");
-          client.println("</style></head>");
-          
-          // Generate Web Page Content
-          client.println("<body>");
-          client.println("<h2>Nano XL Link Control Panel</h2>");
-          
-          if (ledState) {
-            client.println("<p>Current Status: <strong>ON</strong></p>");
-            client.println("<a href=\"/?led=off\"><button class=\"button button-off\">Turn OFF</button></a>");
-          } else {
-            client.println("<p>Current Status: <strong>OFF</strong></p>");
-            client.println("<a href=\"/?led=on\"><button class=\"button\">Turn ON</button></a>");
-          }
-          
-          client.println("</body></html>");
-          
-          // Clear the header for the next connection
-          httpHeader = "";
-          break; // Break out of the while loop to close the connection
-        }
-        
-        if (c == '\n') {
-          currentLine = ""; // Start a new line
-        } else if (c != '\r') {
-          currentLine += c; // Append characters to the current line
-        }
-      }
+  sendNTPRequest(ntpServer);
+
+  // Wait up to 2 seconds for a response
+  unsigned long startTime = millis();
+  while (millis() - startTime < 2000) {
+    if (udp.parsePacket()) {
+      udp.read(packetBuffer, NTP_PACKET_SIZE);
+
+      // Extract the 32-bit transmit timestamp (bytes 40-43, big-endian)
+      unsigned long secsSince1900 =
+        ((unsigned long)packetBuffer[40] << 24) |
+        ((unsigned long)packetBuffer[41] << 16) |
+        ((unsigned long)packetBuffer[42] << 8)  |
+        ((unsigned long)packetBuffer[43]);
+
+      // Convert NTP time (since 1900) to Unix epoch (since 1970)
+      const unsigned long seventyYears = 2208988800UL;
+      unsigned long epoch = secsSince1900 - seventyYears;
+
+      // Calculate UTC hours, minutes, and seconds
+      int hours   = (epoch % 86400L) / 3600;
+      int minutes = (epoch % 3600) / 60;
+      int seconds = epoch % 60;
+
+      Serial.print("Current UTC Time: ");
+      if (hours < 10) Serial.print('0');
+      Serial.print(hours);
+      Serial.print(':');
+      if (minutes < 10) Serial.print('0');
+      Serial.print(minutes);
+      Serial.print(':');
+      if (seconds < 10) Serial.print('0');
+      Serial.println(seconds);
+      break;
     }
-    
-    // Give the web browser time to receive the data
-    delay(1);
-    client.stop();
-    Serial.println("Client disconnected.");
+    delay(10);
   }
+
+  delay(10000); // Query every 10 seconds
+}
+
+void sendNTPRequest(const char* address) {
+  memset(packetBuffer, 0, NTP_PACKET_SIZE);
+  // Set LI = 0, Version = 3, Mode = 3 (Client)
+  packetBuffer[0] = 0x1B;
+
+  udp.beginPacket(address, 123);
+  udp.write(packetBuffer, NTP_PACKET_SIZE);
+  udp.endPacket();
 }
 ```
 
-Once the code is uploaded, check for the assigned IP address on the Serial Monitor and open it in your browser:
+Once the code is uploaded, the Serial Monitor will confirm the Wi-Fi connection and print the synchronized UTC time every 10 seconds.
 
-![Wi-Fi LED Control Webserver](assets/wifi-webserver-example.png)
-
-Now you can control the Nano XL Link onboard LED by clicking on the Web UI button.
-
+![NTP Wi-Fi example](assets/ntp-wifi.png)
 
 ## Headers and Connectors
 
