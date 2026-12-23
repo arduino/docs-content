@@ -327,7 +327,7 @@ To capture images directly from the terminal, we use **GStreamer**. Install it w
 
 ```bash
 sudo apt update
-sudo apt install gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libcamera
+sudo apt install gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libcamera libcamera-ipa
 ```
 
 To take a snapshot with the first detected camera and specific resolution (1280x720), use:
