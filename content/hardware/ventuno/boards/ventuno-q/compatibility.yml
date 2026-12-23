@@ -5,7 +5,9 @@ hardware:
   carriers: ~
   shields: 
     - 4-relays-shield
-    - motor-shield-rev3
+    - id: motor-shield-rev3
+      limited: true 
+      note: Special wiring required.
     - spe-shield
     - 9-axis-motion-shield
   accessories:
