@@ -11,5 +11,9 @@
   "license": "ISC",
   "dependencies": {
     "datasheet-renderer": "git+https://github.com/arduino/datasheet-renderer.git#97e240e01be744e5e34ea13613f0c69c48100cd9"
+  },
+  "overrides": {
+    "tar-fs": "^3.1.1",
+    "ws@8.16.0": "^8.23.0"
   }
 }
